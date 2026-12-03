@@ -1498,9 +1498,6 @@ button:disabled {
    Substitua os valores abaixo pelos do seu projeto no console.firebase.google.com
 ===================================================================== */
 
-
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
   apiKey: "AIzaSyCK2P7BDavOdQwKwGII3Vt1TwmLhp8espg",
   authDomain: "receituario-reginopolis.firebaseapp.com",
@@ -1515,6 +1512,7 @@ let db = null;
 let firebaseAtivo = false;
 let cachePacientes = [];
 let cacheACS = [];
+let cacheMedicamentos = [];
 
 function gerarIdDocumento(texto) {
   return texto
@@ -1562,6 +1560,23 @@ try {
       });
       cacheACS.sort((a, b) => (a.nome || '').localeCompare(b.nome || '', 'pt-BR'));
     });
+
+    // Listener em tempo real da lista/catálogo de medicamentos no Firestore
+    db.collection("catalogo_medicamentos").onSnapshot(snapshot => {
+      const lista = [];
+      snapshot.forEach(doc => {
+        const data = doc.data();
+        const nomeMed = (data && data.nome) ? String(data.nome).trim() : "";
+        if (nomeMed) {
+          lista.push(nomeMed);
+        }
+      });
+      lista.sort((a, b) => a.localeCompare(b, 'pt-BR'));
+      cacheMedicamentos = lista;
+    }, erro => {
+      console.error("Erro Firestore catalogo_medicamentos:", erro);
+      atualizarStatusNuvem("⚠ Erro ao carregar medicamentos", "erro");
+    });
   } else {
     atualizarStatusNuvem("⚠ Configure firebaseConfig no código", "erro");
   }
@@ -1571,36 +1586,6 @@ try {
 }
 
 let tipoReceitaAtiva = 'comum';
-
-const medicamentos = [
-	"Entresto 200 mg","Ezetimiba 10 mg","Clopidogrel 75 mg","Espironolactona 25 mg", "Amitriptilina 10 mg", "Amitriptilina 12 mg", "Amitriptilina 15 mg",
-	"Corus 50 mg", "Ablok 50 mg", "Puran T4 175 mcg", "Rivaroxabana 20 mg", "Paracetamol 750 mg", "Alopurinol 300 mg", "Flunarizina 8 mg",
-	"Ibuprofeno 600 mg", "Formoterol 6mcg + Budesonida 200 mcg", "Carbonato de Cálcio + Colecalciferol 500 mg + 400 ui", "Propranolol 30 mg",
-	"Betaistina 24 mg", "Dipirona 500 mg", "Dipirona 1 g", "Dipirona 500 mg/ml", "Paracetamol 500 mg",
-	"Ibuprofeno 300 mg", "Ibuprofeno 400 mg", "Domperidona 10 mg", "Nimesulida 100 mg", "Omeprazol 20 mg", 
-	"Pantoprazol 20 mg", "Pantoprazol 40 mg", "Losartana 50 mg", "Losartana 100 mg", "Metformina 850 mg", 
-	"Metformina 500 mg", "Sinvastatina 20 mg", "Sinvastatina 40 mg", "Rosuvastatina 10 mg", "Rosuvastatina 20 mg", "Flunarizina 5 mg",
-	"Azitromicina 500 mg", "Cefalexina 500 mg", "Anlodipino 5 mg", "Anlodipino 10 mg", "Hidroclorotiazida 25 mg", 
-	"Furosemida 40 mg", "Atenolol 25 mg", "Atenolol 50 mg", "Glifage XR 500 mg", "Glimepirida 4 mg", 
-	"Dapagliflozina 10 mg", "Forxiga 10 mg", "Aspirina Prevent 100 mg", "Cloridrato de Betaistina 16 mg", "Clobazam 20 mg",
-	"Metoprolol 25 mg", "Metoprolol 50 mg", "Rivaroxabana 10 mg", "Rivaroxabana 15 mg", "Diosmina + Hesperidina 450 + 50 mg", 
-	"Levotiroxina Sódica 25 mcg", "Levotiroxina Sódica 50 mcg", "Levotiroxina Sódica 75 mcg", "Levotiroxina Sódica 88 mcg", 
-	"Levotiroxina Sódica 100 mcg", "Levotiroxina Sódica 112 mcg", "Levotiroxina Sódica 125 mcg", "Levotiroxina Sódica 150 mcg", 
-	"Levotiroxina Sódica 175 mcg", "Ácido Acetilsalicílico(AAS) 50 mg", "Prednisona 20 mg", "Paroxetina 20 mg", 
-	"Hidróxido de Alumínio", "Amoxicilina 500 mg", "Fluoxetina 20 mg", "Sertralina 50 mg", "Escitalopram 10 mg", "Escitalopram 15 mg",
-	"Escitalopram 20 mg", "Cetirizina 10 mg", "Pregabalina 75 mg", "Pregabalina 150 mg", "Metilfenidato 10 mg", 
-	"Lisdexanfetamina 30 mg", "Codeína 30 mg", "Tramadol 50 mg", "Morfina 10 mg", "Rivastigmina 1,5 mg", 
-	"Donaren Retard 150 mg", "Duloxetina 60 mg", "Metadona 10 mg", "Fentanil 25 mcg/h", "Lamotrigina 25 mg", 
-	"Oxicodona 10 mg", "Amoxicilina + Clavulanato 875 mg + 125 mg", "Claritromicina 500 mg", "Amitriptilina 25 mg", 
-	"Ciprofloxacino 500 mg", "Levofloxacino 500 mg", "Nitrofurantoína 100 mg", "Metronidazol 250 mg", "Valsartana 40 mg", "Valsartana 80 mg", "Valsartana 160 mg", 
-	"Valsartana 320 mg", "Semente de Uva",
-	"Clindamicina 300 mg", "Doxiciclina 100 mg", "Lamotrigina 100 mg", "Topiramato 25 mg", "Topiramato 50 mg", "Medroxiprogesterona 150mg",
-	"Topiramato 100 mg", "Fenobarbital Gotas", "Kepra 250 mg", "Trazodona 50 mg", "Venlafaxina 75 mg","Ibuprofeno 100 mg/ml", 
-	"Venlafaxina 150 mg", "Quetiapina 25 mg", "Mirtazapina 30 mg", "Bupropiona 150 mg", "Carbamazepina 200 mg", "Desvenlafaxina 100 mg", "Desvenlafaxina 50 mg",
-	"Citalopram 20 mg", "Fenobarbital 100 mg", "Duloxetina 30 mg", "Nutren Senior mg", "Cetoprofeno 100 mg", "Cetoprofeno 150 mg", "Metoprolol 100 mg",
-	"Levodopa + Cloridrato de Benserazida 200 + 50 mg", "Quadriderm", "Maleato de Dexclorfeniramina + Betametasona Xarope", "Salbutamol 100 mcg/aerosol 200 doses",
-	"Ondansetrona 8mg", "Ácido Valpróico 250 mg", "Tansulosina 0,4 mg"
-];
 
 const posologias = [
 		"Tomar 1 cp ao dia", "Tomar 1 cp pela manhã", "Tomar 1 cp à noite", "Tomar 1 cp a cada 12 horas", "Tomar 4 cps ao dia", "Aplicar 1 ampola IM a cada 3 meses",
@@ -1622,6 +1607,97 @@ const posologias = [
 		"Usar 1 ampola IM dose única", "Usar 1 ampola IV conforme orientação", "Tomar 1 capsula ao dia", 
 		"Tomar 1 capsula a cada 12 horas", "Tomar 1 capsula a cada 8 horas", "Tomar 2 capsulas ao dia", "Tomar 1 capsula ao deitar"
 ];
+
+/* =========================================
+   CATÁLOGO DE MEDICAMENTOS NO FIRESTORE
+========================================= */
+function obterListaMedicamentosCatalogo() {
+  return cacheMedicamentos;
+}
+
+function normalizarNomeMedicamento(nomeBruto) {
+  if (!nomeBruto) return "";
+
+  // 1. Limpa espaços extras e garante espaço entre número e "mg" (ex.: 10mg -> 10 mg, 0,5MG -> 0,5 mg)
+  let texto = String(nomeBruto)
+    .trim()
+    .replace(/\s+/g, " ")
+    .replace(/(\d+(?:[.,]\d+)?)\s*mg\b/gi, "$1 mg");
+
+  // 2. Converte a primeira letra para maiúscula mantendo o restante intacto
+  if (texto.length > 0) {
+    texto = texto.charAt(0).toUpperCase() + texto.slice(1);
+  }
+
+  return texto;
+}
+
+function chaveComparacaoMedicamento(nome) {
+  return normalizarNomeMedicamento(nome)
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+async function sincronizarMedicamentosCatalogoNaImpressao() {
+  if (!firebaseAtivo || !db) return;
+
+  const nomesNaTela = [];
+  document.querySelectorAll('.grupo .nome').forEach(input => {
+    const bruto = input.value.trim();
+    if (!bruto) return;
+
+    const normalizado = normalizarNomeMedicamento(bruto);
+    input.value = normalizado;
+    if (normalizado) {
+      nomesNaTela.push(normalizado);
+    }
+  });
+
+  if (nomesNaTela.length === 0) return;
+
+  // Conjunto de chaves já existentes no banco de dados (e já adicionadas nesta varredura)
+  const chavesExistentes = new Set(
+    obterListaMedicamentosCatalogo().map(item => chaveComparacaoMedicamento(item))
+  );
+
+  const novosParaSalvar = [];
+  for (const nomeMed of nomesNaTela) {
+    const chave = chaveComparacaoMedicamento(nomeMed);
+    if (!chave) continue;
+
+    // Se já existe na lista do banco, não salva nada para evitar duplicidade
+    if (!chavesExistentes.has(chave)) {
+      chavesExistentes.add(chave);
+      novosParaSalvar.push(nomeMed);
+    }
+  }
+
+  if (novosParaSalvar.length === 0) return;
+
+  try {
+    atualizarStatusNuvem("⟳ Salvando novos medicamentos...", "sincronizando");
+    const batch = db.batch();
+
+    novosParaSalvar.forEach(nomeMed => {
+      const docId = gerarIdDocumento(nomeMed);
+      const ref = db.collection("catalogo_medicamentos").doc(docId);
+      batch.set(ref, {
+        nome: nomeMed,
+        chaveBusca: chaveComparacaoMedicamento(nomeMed),
+        criadoEm: firebase.firestore.FieldValue.serverTimestamp()
+      }, { merge: true });
+    });
+
+    await batch.commit();
+    sinalizarSalvamento();
+  } catch (e) {
+    console.error("Erro ao salvar medicamentos no catalogo_medicamentos:", e);
+    atualizarStatusNuvem("⚠ Erro ao salvar medicamento", "erro");
+  }
+}
 
 function sinalizarSalvamento() {
   if (!firebaseAtivo) return;
@@ -2015,7 +2091,6 @@ function restaurarBackup(input) {
           contadorNovos++;
           opsNoBatch++;
 
-          // Limite de 500 operações por batch no Firestore
           if (opsNoBatch === 450) {
             await batch.commit();
             batch = db.batch();
@@ -2122,7 +2197,7 @@ function buscarMedicamento(input){
   let termo = input.value.toLowerCase().trim();
   let box = input.parentElement.querySelector('.sugestoes');
   if(termo.length < 2){ box.innerHTML = ''; return; }
-  let resultados = medicamentos.filter(item => item.toLowerCase().includes(termo));
+  let resultados = obterListaMedicamentosCatalogo().filter(item => item.toLowerCase().includes(termo));
   box.innerHTML = '';
   resultados.slice(0,10).forEach(item=>{
     let div = document.createElement('div');
@@ -2950,6 +3025,7 @@ async function imprimir(){
     return;
   }
 
+  await sincronizarMedicamentosCatalogoNaImpressao();
   atualizarEndereco();
   await salvarPaciente();
 
