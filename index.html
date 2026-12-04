@@ -16,34 +16,33 @@
 
 <style>
 :root {
-  --brand: #b45309;
-  --brand-hover: #92400e;
-  --brand-gold: #d97706;
-  --brand-gold-light: #f59e0b;
-  --brand-soft: #fffbeb;
-  --brand-border: #fde68a;
+  --rainbow-grad: linear-gradient(90deg, #ef4444, #f97316, #eab308, #22c55e, #06b6d4, #3b82f6, #8b5cf6);
+  --rainbow-diag: linear-gradient(135deg, #ef4444 0%, #f97316 20%, #eab308 40%, #22c55e 60%, #3b82f6 80%, #8b5cf6 100%);
+  --rainbow-soft: linear-gradient(135deg, rgba(239, 68, 68, 0.08), rgba(249, 115, 22, 0.08), rgba(234, 179, 8, 0.08), rgba(34, 197, 94, 0.08), rgba(59, 130, 246, 0.08), rgba(139, 92, 246, 0.08));
+  --brand: #7c3aed;
+  --brand-hover: #6d28d9;
+  --brand-soft: #f5f3ff;
+  --brand-border: #ddd6fe;
   --panel-blue-border: #3b82f6;
-  --panel-blue-glow: rgba(59, 130, 246, 0.12);
-  --accent-indigo: #1d4ed8;
+  --panel-blue-glow: rgba(59, 130, 246, 0.14);
+  --accent-indigo: #2563eb;
   --accent-indigo-soft: #eff6ff;
-  --bg-canvas: #f6f5f2;
+  --bg-canvas: #f4f6fb;
   --bg-surface: #ffffff;
-  --bg-subtle: #fafaf9;
-  --border-light: #e7e5e4;
-  --border-strong: #d6d3d1;
-  --text-primary: #1c1917;
-  --text-secondary: #57534e;
-  --text-muted: #a8a29e;
+  --bg-subtle: #f8fafc;
+  --border-light: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
   --danger: #e11d48;
   --danger-hover: #be123c;
   --danger-soft: #fff1f2;
   --success: #059669;
   --success-hover: #047857;
-  --warning: #d97706;
-  --warning-hover: #b45309;
-  --shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.04);
-  --shadow-md: 0 8px 24px -4px rgba(30, 58, 138, 0.08), 0 2px 6px -1px rgba(180, 83, 9, 0.04);
-  --shadow-lg: 0 20px 40px -10px rgba(28, 25, 23, 0.16);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 8px 24px -4px rgba(30, 58, 138, 0.08), 0 2px 6px -1px rgba(124, 58, 237, 0.05);
+  --shadow-lg: 0 20px 40px -10px rgba(15, 23, 42, 0.18);
 }
 
 @page {
@@ -56,26 +55,66 @@
 }
 
 /* =========================================
-   ESTILOS DA INTERFACE (DOURADO + BORDAS AZUIS)
+   ANIMAÇÕES DO PAINEL E ELEMENTOS ARCO-ÍRIS
+========================================= */
+@keyframes painelSurge {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.96);
+    filter: blur(4px);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.005);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes medCardEnter {
+  0% {
+    opacity: 0;
+    transform: translateX(-14px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes rainbowFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* =========================================
+   ESTILOS DA INTERFACE (ARCO-ÍRIS + BORDAS AZUIS)
 ========================================= */
 body {
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   margin: 0;
-  padding: 0 0 88px 0;
+  padding: 0 0 86px 0;
   background: var(--bg-canvas);
   background-image: 
-    radial-gradient(at 0% 0%, rgba(217, 119, 6, 0.08) 0px, transparent 50%),
-    radial-gradient(at 100% 0%, rgba(59, 130, 246, 0.07) 0px, transparent 50%);
+    radial-gradient(at 0% 0%, rgba(239, 68, 68, 0.06) 0px, transparent 40%),
+    radial-gradient(at 50% 0%, rgba(34, 197, 94, 0.06) 0px, transparent 45%),
+    radial-gradient(at 100% 0%, rgba(139, 92, 246, 0.07) 0px, transparent 45%);
   color: var(--text-primary);
   min-height: 100vh;
 }
 
 /* TOP BAR / HEADER WORKSPACE */
 .topbar-sistema {
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1.5px solid #dbeafe;
+  border-bottom: 2px solid transparent;
+  border-image: var(--rainbow-grad) 1;
   position: sticky;
   top: 0;
   z-index: 1000;
@@ -99,18 +138,20 @@ body {
 }
 
 .brand-logo-badge {
-  width: 34px;
-  height: 34px;
+  width: 35px;
+  height: 35px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
+  background: var(--rainbow-diag);
+  background-size: 200% 200%;
+  animation: rainbowFlow 6s ease infinite;
   color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 800;
   font-size: 16px;
-  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.32);
-  border: 1px solid #fde68a;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 4px 14px rgba(139, 92, 246, 0.32);
 }
 
 .brand-textos h1 {
@@ -118,21 +159,23 @@ body {
   font-size: 15px;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: var(--text-primary);
+  background: linear-gradient(90deg, #dc2626, #ea580c, #16a34a, #2563eb, #7c3aed);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .brand-textos span {
   display: block;
   font-size: 11px;
   color: var(--text-secondary);
-  font-weight: 500;
+  font-weight: 600;
 }
 
-/* SEGMENTED CONTROL (ABAS) */
+/* SEGMENTED CONTROL (ABAS ARCO-ÍRIS) */
 .abas-container {
   display: inline-flex;
-  background: #fef3c7;
-  border: 1px solid #fde68a;
+  background: var(--rainbow-soft);
+  border: 1.5px solid #cbd5e1;
   padding: 3px;
   border-radius: 11px;
   gap: 4px;
@@ -145,37 +188,41 @@ body {
   font-weight: 700;
   border: none;
   background: transparent;
-  color: #92400e;
+  color: var(--text-secondary);
   border-radius: 8px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.22s ease;
   display: flex;
   align-items: center;
   gap: 6px;
 }
 
 .tab-btn:hover {
-  color: #78350f;
-  background: rgba(255, 255, 255, 0.6);
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.75);
 }
 
 .tab-btn.active {
-  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  background: var(--rainbow-diag);
+  background-size: 200% 200%;
+  animation: rainbowFlow 5s ease infinite;
   color: #fff;
-  box-shadow: 0 2px 8px rgba(180, 83, 9, 0.28);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 3px 10px rgba(59, 130, 246, 0.28);
 }
 
 #tabEspecial.active {
-  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  background: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 35%, #10b981 70%, #f59e0b 100%);
+  background-size: 200% 200%;
+  animation: rainbowFlow 5s ease infinite;
   color: #fff;
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.28);
 }
 
 .status-salvamento {
   font-size: 11.5px;
-  color: #92400e;
-  background: #fef3c7;
-  border: 1px solid #fcd34d;
+  color: #065f46;
+  background: #ecfdf5;
+  border: 1px solid #6ee7b7;
   padding: 4px 11px;
   border-radius: 999px;
   font-weight: 600;
@@ -198,7 +245,7 @@ body {
 /* WORKSPACE SPLIT-VIEW */
 .formulario {
   max-width: 1400px;
-  margin: 14px auto;
+  margin: 12px auto;
   padding: 0 24px;
   background: transparent;
   box-shadow: none;
@@ -225,13 +272,39 @@ body {
   border: 2px solid var(--panel-blue-border);
   box-shadow: 0 0 0 3px var(--panel-blue-glow), var(--shadow-md);
   padding: 20px;
+  position: relative;
+  overflow: visible;
+}
+
+/* EFEITO DE ENTRADA E BRILHO NO PAINEL DE MEDICAMENTOS PRESCRITOS */
+.painel-prescricao-animado {
+  animation: painelSurge 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.painel-prescricao-animado::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 18px;
+  right: 18px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--rainbow-grad);
+  background-size: 200% 200%;
+  animation: rainbowFlow 4s linear infinite;
+}
+
+.painel-prescricao-animado:hover {
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.18), 0 16px 36px -6px rgba(124, 58, 237, 0.14);
 }
 
 /* LATERAL DO PACIENTE COMPACTA PARA CABER NA TELA SEM SCROLL */
 .painel-paciente-sticky {
   position: sticky;
-  top: 66px;
-  padding: 14px 16px;
+  top: 64px;
+  padding: 12px 15px;
+  animation: painelSurge 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @media (max-width: 1060px) {
@@ -241,8 +314,8 @@ body {
 }
 
 .painel-paciente-sticky .cabecalho-form {
-  margin-bottom: 10px;
-  padding-bottom: 8px;
+  margin-bottom: 8px;
+  padding-bottom: 7px;
 }
 
 .cabecalho-form {
@@ -262,20 +335,22 @@ body {
 }
 
 .section-tag {
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--brand);
-  background: var(--brand-soft);
-  border: 1px solid var(--brand-border);
+  color: #fff;
+  background: var(--rainbow-diag);
+  background-size: 200% 200%;
+  animation: rainbowFlow 6s ease infinite;
   padding: 3px 9px;
   border-radius: 6px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 
 .cabecalho-form h3 {
   margin: 0;
-  font-size: 15.5px;
+  font-size: 15px;
   font-weight: 800;
   letter-spacing: -0.01em;
   color: var(--text-primary);
@@ -286,7 +361,7 @@ body {
   color: var(--danger);
   border: 1px solid #fecdd3;
   padding: 4px 10px;
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
   border-radius: 7px;
   cursor: pointer;
@@ -299,11 +374,11 @@ body {
   border-color: var(--danger);
 }
 
-/* GRID COMPACTO DE CAMPOS DO PACIENTE (6 COLUNAS PARA ALINHAMENTO PRECISO) */
+/* GRID COMPACTO DE CAMPOS DO PACIENTE (LOGRADOURO E NÚMERO EM LINHA INTEIRA) */
 .grid {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  gap: 7px 8px;
+  gap: 5px 8px;
 }
 
 .col-full {
@@ -312,10 +387,6 @@ body {
 
 .col-half {
   grid-column: span 3;
-}
-
-.col-4 {
-  grid-column: span 4;
 }
 
 .col-2 {
@@ -329,18 +400,18 @@ body {
 }
 
 .campo-label {
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 700;
   color: var(--text-secondary);
   padding-left: 2px;
-  line-height: 1.15;
+  line-height: 1.1;
 }
 
 @media (max-width: 640px) {
   .grid {
     grid-template-columns: 1fr;
   }
-  .col-full, .col-half, .col-4, .col-2 {
+  .col-full, .col-half, .col-2 {
     grid-column: span 1;
   }
   .linha-med {
@@ -363,8 +434,8 @@ input, select {
 
 .painel-paciente-sticky input,
 .painel-paciente-sticky select {
-  padding: 6px 10px;
-  font-size: 12.5px;
+  padding: 5px 9px;
+  font-size: 12px;
   border-radius: 8px;
 }
 
@@ -374,19 +445,19 @@ input::placeholder {
 }
 
 input:hover:not([readonly]), select:hover {
-  border-color: #f59e0b;
+  border-color: #8b5cf6;
   background: #fff;
 }
 
 input:focus, select:focus {
   outline: none;
   background: #fff;
-  border-color: var(--brand-gold);
-  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.16);
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.16);
 }
 
 input[readonly] {
-  background: #f5f5f4;
+  background: #f1f5f9;
   color: var(--text-secondary);
   border-style: dashed;
   cursor: not-allowed;
@@ -402,41 +473,44 @@ input[readonly] {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 6px;
-  margin-top: 10px;
-  padding-top: 10px;
+  margin-top: 8px;
+  padding-top: 8px;
   border-top: 1px solid #dbeafe;
 }
 
 #btnMedicamentos {
   grid-column: span 2;
-  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  background: var(--rainbow-diag);
+  background-size: 200% 200%;
+  animation: rainbowFlow 6s ease infinite;
   color: #fff;
   font-weight: 700;
-  font-size: 12.5px;
-  padding: 8px 12px;
+  font-size: 12px;
+  padding: 7px 12px;
   border-radius: 9px;
-  box-shadow: 0 3px 10px rgba(180, 83, 9, 0.22);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 3px 10px rgba(124, 58, 237, 0.24);
 }
 
 #btnMedicamentos:hover:not(:disabled) {
-  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-  box-shadow: 0 5px 14px rgba(217, 119, 6, 0.3);
+  filter: brightness(1.06);
+  box-shadow: 0 5px 14px rgba(59, 130, 246, 0.32);
 }
 
 .btn-util {
   background: var(--brand-soft) !important;
   color: var(--brand) !important;
   border: 1.5px solid var(--brand-border) !important;
-  font-size: 11.5px !important;
+  font-size: 11px !important;
   font-weight: 700 !important;
-  padding: 6px 8px !important;
+  padding: 5px 8px !important;
   border-radius: 8px !important;
 }
 
 .btn-util:hover {
-  border-color: var(--brand-gold) !important;
+  border-color: #8b5cf6 !important;
   color: var(--brand-hover) !important;
-  background: #fef3c7 !important;
+  background: #ede9fe !important;
 }
 
 /* PAINEL DIREITO: PRESCRIÇÃO E CARTÕES DE MEDICAMENTOS */
@@ -472,9 +546,9 @@ input[readonly] {
   gap: 6px;
   margin: 0;
   padding: 4px;
-  background: var(--brand-soft);
+  background: var(--rainbow-soft);
   border-radius: 11px;
-  border: 1px solid var(--brand-border);
+  border: 1px solid #cbd5e1;
 }
 
 .opcao-tipo-prescricao .radio-group {
@@ -482,14 +556,15 @@ input[readonly] {
   border-radius: 8px;
   font-size: 12.5px;
   font-weight: 700;
-  color: var(--brand-hover);
+  color: var(--text-primary);
   transition: all 0.15s ease;
 }
 
 .opcao-tipo-prescricao .radio-group:has(input:checked) {
-  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  background: var(--rainbow-diag);
   color: #fff;
-  box-shadow: 0 2px 6px rgba(180, 83, 9, 0.22);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 2px 6px rgba(124, 58, 237, 0.25);
 }
 
 .container-qtd-unica {
@@ -498,12 +573,13 @@ input[readonly] {
   gap: 10px;
   margin-bottom: 14px;
   padding: 14px;
-  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  background: var(--rainbow-soft);
   border-radius: 14px;
-  border: 1.5px solid #fcd34d;
+  border: 1.5px solid #93c5fd;
+  animation: medCardEnter 0.35s ease both;
 }
 
-/* CARTÕES DE MEDICAMENTOS COM CONTADOR AUTOMÁTICO DOURADO */
+/* CARTÕES DE MEDICAMENTOS COM CORES DO ARCO-ÍRIS POR ORDEM E ANIMAÇÃO */
 #medContainer {
   counter-reset: medCounter;
   display: flex;
@@ -520,7 +596,8 @@ input[readonly] {
   border-radius: 14px;
   background: var(--bg-surface);
   box-shadow: var(--shadow-sm);
-  transition: all 0.2s ease;
+  animation: medCardEnter 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .grupo::before {
@@ -531,29 +608,45 @@ input[readonly] {
   width: 25px;
   height: 25px;
   border-radius: 8px;
-  background: var(--brand-soft);
-  color: var(--brand);
-  border: 1px solid var(--brand-border);
+  color: #fff;
   font-size: 12px;
   font-weight: 800;
   display: flex;
   align-items: center;
   justify-content: center;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease;
 }
 
+/* Sequência das 7 cores do arco-íris nos cartões */
+.grupo:nth-child(7n+1)::before { background: #ef4444; box-shadow: 0 2px 6px rgba(239, 68, 68, 0.35); }
+.grupo:nth-child(7n+2)::before { background: #f97316; box-shadow: 0 2px 6px rgba(249, 115, 22, 0.35); }
+.grupo:nth-child(7n+3)::before { background: #eab308; box-shadow: 0 2px 6px rgba(234, 179, 8, 0.35); }
+.grupo:nth-child(7n+4)::before { background: #22c55e; box-shadow: 0 2px 6px rgba(34, 197, 94, 0.35); }
+.grupo:nth-child(7n+5)::before { background: #06b6d4; box-shadow: 0 2px 6px rgba(6, 182, 212, 0.35); }
+.grupo:nth-child(7n+6)::before { background: #3b82f6; box-shadow: 0 2px 6px rgba(59, 130, 246, 0.35); }
+.grupo:nth-child(7n+7)::before { background: #8b5cf6; box-shadow: 0 2px 6px rgba(139, 92, 246, 0.35); }
+
+.grupo:nth-child(7n+1):hover, .grupo:nth-child(7n+1):focus-within { border-color: #ef4444; }
+.grupo:nth-child(7n+2):hover, .grupo:nth-child(7n+2):focus-within { border-color: #f97316; }
+.grupo:nth-child(7n+3):hover, .grupo:nth-child(7n+3):focus-within { border-color: #eab308; }
+.grupo:nth-child(7n+4):hover, .grupo:nth-child(7n+4):focus-within { border-color: #22c55e; }
+.grupo:nth-child(7n+5):hover, .grupo:nth-child(7n+5):focus-within { border-color: #06b6d4; }
+.grupo:nth-child(7n+6):hover, .grupo:nth-child(7n+6):focus-within { border-color: #3b82f6; }
+.grupo:nth-child(7n+7):hover, .grupo:nth-child(7n+7):focus-within { border-color: #8b5cf6; }
+
 .grupo:hover {
-  border-color: #fcd34d;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px -6px rgba(15, 23, 42, 0.1);
 }
 
 .grupo:focus-within {
-  border-color: var(--brand-gold);
-  box-shadow: 0 6px 18px -4px rgba(217, 119, 6, 0.16);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -4px rgba(59, 130, 246, 0.16);
 }
 
 .grupo:focus-within::before {
-  background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
-  color: #fff;
-  border-color: var(--brand-gold);
+  transform: scale(1.1);
 }
 
 .linha-med {
@@ -616,16 +709,16 @@ input[readonly] {
 }
 
 .radio-group:has(input:checked) {
-  background: var(--brand-soft);
-  border-color: #fcd34d;
-  color: var(--brand-hover);
+  background: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 100%);
+  border-color: #8b5cf6;
+  color: #5b21b6;
 }
 
 .radio-group input[type="radio"] {
   width: auto;
   margin: 0;
   cursor: pointer;
-  accent-color: var(--brand-gold);
+  accent-color: #7c3aed;
 }
 
 .tempo-determinado-input {
@@ -650,7 +743,8 @@ input[readonly] {
 button {
   padding: 10px 16px;
   border: none;
-  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  background: var(--rainbow-diag);
+  background-size: 200% 200%;
   color: #fff;
   border-radius: 11px;
   cursor: pointer;
@@ -661,7 +755,7 @@ button {
 }
 
 button:hover:not(:disabled) {
-  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  filter: brightness(1.06);
   transform: translateY(-1px);
 }
 
@@ -670,27 +764,29 @@ button:active:not(:disabled) {
 }
 
 button:disabled {
-  background: #e7e5e4 !important;
-  color: #a8a29e !important;
-  border-color: #e7e5e4 !important;
+  background: #e2e8f0 !important;
+  color: #94a3b8 !important;
+  border-color: #e2e8f0 !important;
   cursor: not-allowed;
   box-shadow: none !important;
+  animation: none !important;
 }
 
 .btn-add-medicamento {
   width: 100%;
   margin-top: 12px;
-  background: var(--brand-soft) !important;
-  color: var(--brand) !important;
-  border: 2px dashed #fcd34d !important;
+  background: var(--rainbow-soft) !important;
+  color: #4f46e5 !important;
+  border: 2px dashed #93c5fd !important;
   padding: 11px !important;
   font-size: 13.5px !important;
   border-radius: 13px !important;
 }
 
 .btn-add-medicamento:hover {
-  background: #fef3c7 !important;
-  border-color: var(--brand-gold) !important;
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.14), rgba(34, 197, 94, 0.14), rgba(139, 92, 246, 0.14)) !important;
+  border-color: #8b5cf6 !important;
+  color: #6d28d9 !important;
 }
 
 .btn-excluir-linha {
@@ -712,7 +808,7 @@ button:disabled {
   border-color: var(--danger);
 }
 
-/* DOCK FLUTUANTE DE IMPRESSÃO COM DETALHES DOURADOS E BORDA AZUL */
+/* DOCK FLUTUANTE DE IMPRESSÃO COM DETALHES ARCO-ÍRIS E BORDA AZUL */
 .botoes-principais-impressao {
   position: fixed;
   bottom: 14px;
@@ -726,34 +822,37 @@ button:disabled {
   gap: 10px;
   margin: 0;
   padding: 9px 11px;
-  background: rgba(28, 25, 23, 0.94);
+  background: rgba(15, 23, 42, 0.94);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1.5px solid var(--panel-blue-border);
+  border: 2px solid var(--panel-blue-border);
   border-radius: 16px;
-  box-shadow: 0 18px 36px -8px rgba(28, 25, 23, 0.45);
+  box-shadow: 0 18px 36px -8px rgba(15, 23, 42, 0.48);
 }
 
 .btn-imprimir-principal {
-  background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%) !important;
+  background: var(--rainbow-diag) !important;
+  background-size: 200% 200% !important;
+  animation: rainbowFlow 5s ease infinite !important;
   color: #fff !important;
   font-size: 14px !important;
   font-weight: 800 !important;
   flex: 1.4;
   padding: 11px 16px !important;
   border-radius: 11px !important;
-  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
-  border: 1px solid rgba(253, 230, 138, 0.4) !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 16px rgba(139, 92, 246, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
 }
 
 .btn-imprimir-principal:hover {
-  background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%) !important;
+  filter: brightness(1.08);
 }
 
 .btn-receita-branco {
   background: rgba(255, 255, 255, 0.1) !important;
-  color: #fef3c7 !important;
-  border: 1px solid rgba(253, 230, 138, 0.25) !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(147, 197, 253, 0.3) !important;
   font-size: 12.5px !important;
   font-weight: 600 !important;
   flex: 1;
@@ -766,7 +865,7 @@ button:disabled {
 }
 
 .btn-declaracao-dock {
-  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+  background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 50%, #8b5cf6 100%) !important;
   color: #fff !important;
   font-size: 12.5px !important;
   font-weight: 700 !important;
@@ -777,7 +876,7 @@ button:disabled {
 
 .btn-declaracao-dock:disabled {
   background: rgba(255, 255, 255, 0.06) !important;
-  color: #78716c !important;
+  color: #64748b !important;
   border: 1px solid rgba(255, 255, 255, 0.06) !important;
 }
 
@@ -806,7 +905,7 @@ button:disabled {
   left: 0;
   width: 100%;
   background: #fff;
-  border: 1.5px solid #fcd34d;
+  border: 1.5px solid #93c5fd;
   z-index: 9999;
   max-height: 220px;
   overflow-y: auto;
@@ -821,7 +920,7 @@ button:disabled {
 .item-sugestao {
   padding: 9px 13px;
   cursor: pointer;
-  border-bottom: 1px solid #f5f5f4;
+  border-bottom: 1px solid #f1f5f9;
   font-size: 13px;
   transition: background 0.12s ease;
 }
@@ -831,8 +930,8 @@ button:disabled {
 }
 
 .item-sugestao:hover, .item-sugestao.ativo {
-  background: var(--brand-soft);
-  color: var(--brand-hover);
+  background: var(--rainbow-soft);
+  color: #5b21b6;
 }
 
 .loading {
@@ -841,7 +940,7 @@ button:disabled {
   font-size: 12.5px;
 }
 
-/* MODAIS COM BORDAS AZUIS E ACENTOS DOURADOS */
+/* MODAIS COM BORDAS AZUIS E ACENTOS ARCO-ÍRIS */
 @keyframes modalPop {
   from {
     opacity: 0;
@@ -856,7 +955,7 @@ button:disabled {
 .modal {
   position: fixed;
   inset: 0;
-  background: rgba(28, 25, 23, 0.62);
+  background: rgba(15, 23, 42, 0.62);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   display: none;
@@ -875,7 +974,7 @@ button:disabled {
   border-radius: 20px;
   padding: 26px;
   border: 2px solid var(--panel-blue-border);
-  box-shadow: 0 25px 50px -12px rgba(28, 25, 23, 0.35);
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.35);
   animation: modalPop 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -931,7 +1030,7 @@ button:disabled {
   left: 12px;
   top: 50%;
   transform: translateY(-50%);
-  color: var(--brand-gold);
+  color: #7c3aed;
   font-size: 14px;
   pointer-events: none;
 }
@@ -963,14 +1062,14 @@ button:disabled {
 }
 
 .item-relacao:hover {
-  border-color: var(--brand-gold);
-  background: var(--brand-soft);
+  border-color: #8b5cf6;
+  background: var(--rainbow-soft);
 }
 
 .item-relacao:has(input[type="checkbox"]:checked) {
-  border-color: var(--brand-gold);
-  background: var(--brand-soft);
-  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.12);
+  border-color: #3b82f6;
+  background: var(--rainbow-soft);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.12);
 }
 
 .item-relacao.manipulado-agrupado {
@@ -995,7 +1094,7 @@ button:disabled {
   cursor: pointer;
   margin-top: 2px;
   flex-shrink: 0;
-  accent-color: var(--brand-gold);
+  accent-color: #7c3aed;
 }
 
 .card-conteudo {
@@ -1035,8 +1134,8 @@ button:disabled {
 }
 
 .tag {
-  background: #f5f5f4;
-  border: 1px solid #e7e5e4;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
   border-radius: 999px;
   padding: 4px 10px;
   font-size: 11.5px;
@@ -1054,15 +1153,15 @@ button:disabled {
 }
 
 .tag-posologia {
-  background: var(--brand-soft);
-  border-color: #fcd34d;
-  color: var(--brand-hover);
+  background: #f5f3ff;
+  border-color: #ddd6fe;
+  color: #5b21b6;
 }
 
 .tag-data {
-  background: #fef3c7;
-  border-color: #fde68a;
-  color: #92400e;
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #065f46;
 }
 
 .btn-remover-med {
@@ -1782,7 +1881,7 @@ button:disabled {
 <div class="formulario">
   <div class="workspace-grid">
 
-    <!-- COLUNA ESQUERDA: FICHA DO PACIENTE COMPACTA (SEM SCROLL) -->
+    <!-- COLUNA ESQUERDA: FICHA DO PACIENTE COMPACTA (LOGRADOURO E NÚMERO EM LINHA INTEIRA) -->
     <aside class="painel-card painel-paciente-sticky">
       <div class="cabecalho-form">
         <div class="cabecalho-esquerda">
@@ -1825,7 +1924,7 @@ button:disabled {
           >
         </div>
 
-        <div class="auto-wrapper col-4 campo-wrapper">
+        <div class="auto-wrapper col-full campo-wrapper">
           <label class="campo-label" for="buscaRua">Logradouro (Reginópolis)</label>
           <input
             id="buscaRua"
@@ -1836,11 +1935,11 @@ button:disabled {
           <div class="sugestoes" id="sugestoesRua"></div>
         </div>
 
-        <div class="col-2 campo-wrapper">
+        <div class="col-full campo-wrapper">
           <label class="campo-label" for="numero">Número</label>
           <input
             id="numero"
-            placeholder="Nº"
+            placeholder="Nº da residência"
           >
         </div>
 
@@ -1912,8 +2011,8 @@ button:disabled {
       </div>
     </aside>
 
-    <!-- COLUNA DIREITA: PRESCRIÇÃO MÉDICA -->
-    <main class="painel-card">
+    <!-- COLUNA DIREITA: PRESCRIÇÃO MÉDICA COM EFEITOS DE SURGIMENTO -->
+    <main class="painel-card painel-prescricao-animado">
       <div class="prescricao-topbar">
         <div class="prescricao-titulo-grupo">
           <span class="section-tag">Prescrição</span>
@@ -1933,7 +2032,7 @@ button:disabled {
       </div>
 
       <div class="container-qtd-unica" id="containerQtdUnica">
-        <div style="display: flex; align-items: center; font-size: 13.5px; font-weight: 800; color: #92400e;">Qtd Única da Fórmula:</div>
+        <div style="display: flex; align-items: center; font-size: 13.5px; font-weight: 800; color: #5b21b6;">Qtd Única da Fórmula:</div>
         <input placeholder="Qtd" id="qtdFormula" type="number">
         <select id="formaFormula" onchange="toggleOutroFormula(this)">
           <option value="">Forma</option>
@@ -2371,7 +2470,7 @@ function renderizarSugestoesACS(lista) {
   lista.forEach(item => {
     let div = document.createElement('div');
     div.className = 'item-sugestao';
-    let cpfHtml = item.cpf ? `<div style="color: #57534e; font-size: 11.5px; margin-top: 2px;">${item.cpf}</div>` : '';
+    let cpfHtml = item.cpf ? `<div style="color: #475569; font-size: 11.5px; margin-top: 2px;">${item.cpf}</div>` : '';
     div.innerHTML = `<strong>${item.nome}</strong>${cpfHtml}`;
     div.onclick = function() {
       document.getElementById('nomeACS').value = item.nome;
@@ -2707,7 +2806,7 @@ function renderizarSugestoesPaciente(lista){
     let div = document.createElement('div');
     div.className = 'item-sugestao';
     
-    let cpfHtml = item.cpf ? `<div style="color: #57534e; font-size: 11.5px; margin-top: 2px;">${item.cpf}</div>` : '';
+    let cpfHtml = item.cpf ? `<div style="color: #475569; font-size: 11.5px; margin-top: 2px;">${item.cpf}</div>` : '';
     div.innerHTML = `<strong>${item.nome || ''}</strong>${cpfHtml}`;
 
     div.onclick = function(){
