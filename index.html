@@ -10,21 +10,43 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+<!-- Aplica tema salvo imediatamente antes de renderizar -->
+<script>
+(function() {
+  try {
+    const temaSalvo = localStorage.getItem('receituario_tema_cor') || 'arco-iris';
+    document.documentElement.setAttribute('data-tema', temaSalvo);
+  } catch (e) {
+    document.documentElement.setAttribute('data-tema', 'arco-iris');
+  }
+})();
+</script>
+
 <!-- SDKs do Google Firebase (Compat v10 para rodar direto em arquivo local) -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <style>
 :root {
-  --rainbow-grad: linear-gradient(90deg, #ef4444, #f97316, #eab308, #22c55e, #06b6d4, #3b82f6, #8b5cf6);
-  --rainbow-diag: linear-gradient(135deg, #ef4444 0%, #f97316 20%, #eab308 40%, #22c55e 60%, #3b82f6 80%, #8b5cf6 100%);
-  --rainbow-soft: linear-gradient(135deg, rgba(239, 68, 68, 0.08), rgba(249, 115, 22, 0.08), rgba(234, 179, 8, 0.08), rgba(34, 197, 94, 0.08), rgba(59, 130, 246, 0.08), rgba(139, 92, 246, 0.08));
+  /* Tema Padrão: Arco-Íris */
+  --theme-grad: linear-gradient(90deg, #ef4444, #f97316, #eab308, #22c55e, #06b6d4, #3b82f6, #8b5cf6);
+  --theme-diag: linear-gradient(135deg, #ef4444 0%, #f97316 20%, #eab308 40%, #22c55e 60%, #3b82f6 80%, #8b5cf6 100%);
+  --theme-soft: linear-gradient(135deg, rgba(239, 68, 68, 0.08), rgba(249, 115, 22, 0.08), rgba(234, 179, 8, 0.08), rgba(34, 197, 94, 0.08), rgba(59, 130, 246, 0.08), rgba(139, 92, 246, 0.08));
+  --theme-title-grad: linear-gradient(90deg, #dc2626, #ea580c, #16a34a, #2563eb, #7c3aed);
+  --theme-bg-radial:
+    radial-gradient(at 0% 0%, rgba(239, 68, 68, 0.06) 0px, transparent 40%),
+    radial-gradient(at 50% 0%, rgba(34, 197, 94, 0.06) 0px, transparent 45%),
+    radial-gradient(at 100% 0%, rgba(139, 92, 246, 0.07) 0px, transparent 45%);
+  --theme-header-border: var(--theme-grad);
+  --theme-anim-speed: 6s;
+
   --brand: #7c3aed;
   --brand-hover: #6d28d9;
   --brand-soft: #f5f3ff;
   --brand-border: #ddd6fe;
-  --panel-blue-border: #3b82f6;
-  --panel-blue-glow: rgba(59, 130, 246, 0.14);
+  --panel-border: #3b82f6;
+  --panel-glow: rgba(59, 130, 246, 0.14);
+  --panel-divider: #dbeafe;
   --accent-indigo: #2563eb;
   --accent-indigo-soft: #eff6ff;
   --bg-canvas: #f4f6fb;
@@ -45,6 +67,144 @@
   --shadow-lg: 0 20px 40px -10px rgba(15, 23, 42, 0.18);
 }
 
+/* =========================================
+   PALETAS DE CORES PERSONALIZÁVEIS
+========================================= */
+[data-tema="azul-claro"] {
+  --theme-grad: linear-gradient(90deg, #38bdf8, #0ea5e9, #0284c7);
+  --theme-diag: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 50%, #0284c7 100%);
+  --theme-soft: rgba(14, 165, 233, 0.09);
+  --theme-title-grad: linear-gradient(90deg, #0284c7, #0ea5e9);
+  --theme-bg-radial: radial-gradient(at 50% 0%, rgba(56, 189, 248, 0.13) 0px, transparent 55%);
+  --brand: #0284c7;
+  --brand-hover: #0369a1;
+  --brand-soft: #f0f9ff;
+  --brand-border: #bae6fd;
+  --panel-border: #38bdf8;
+  --panel-glow: rgba(56, 189, 248, 0.16);
+  --panel-divider: #e0f2fe;
+}
+
+[data-tema="azul-escuro"] {
+  --theme-grad: linear-gradient(90deg, #1e3a8a, #1d4ed8, #2563eb);
+  --theme-diag: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #2563eb 100%);
+  --theme-soft: rgba(30, 58, 138, 0.09);
+  --theme-title-grad: linear-gradient(90deg, #1e3a8a, #2563eb);
+  --theme-bg-radial: radial-gradient(at 50% 0%, rgba(30, 64, 175, 0.11) 0px, transparent 55%);
+  --brand: #1e40af;
+  --brand-hover: #1e3a8a;
+  --brand-soft: #eff6ff;
+  --brand-border: #bfdbfe;
+  --panel-border: #1d4ed8;
+  --panel-glow: rgba(29, 78, 216, 0.15);
+  --panel-divider: #dbeafe;
+}
+
+[data-tema="verde"] {
+  --theme-grad: linear-gradient(90deg, #16a34a, #22c55e, #10b981);
+  --theme-diag: linear-gradient(135deg, #15803d 0%, #16a34a 50%, #10b981 100%);
+  --theme-soft: rgba(22, 163, 74, 0.09);
+  --theme-title-grad: linear-gradient(90deg, #15803d, #059669);
+  --theme-bg-radial: radial-gradient(at 50% 0%, rgba(34, 197, 94, 0.11) 0px, transparent 55%);
+  --brand: #15803d;
+  --brand-hover: #166534;
+  --brand-soft: #f0fdf4;
+  --brand-border: #bbf7d0;
+  --panel-border: #16a34a;
+  --panel-glow: rgba(22, 163, 74, 0.15);
+  --panel-divider: #dcfce7;
+}
+
+[data-tema="vermelho"] {
+  --theme-grad: linear-gradient(90deg, #dc2626, #ef4444, #e11d48);
+  --theme-diag: linear-gradient(135deg, #b91c1c 0%, #dc2626 50%, #e11d48 100%);
+  --theme-soft: rgba(220, 38, 38, 0.08);
+  --theme-title-grad: linear-gradient(90deg, #b91c1c, #e11d48);
+  --theme-bg-radial: radial-gradient(at 50% 0%, rgba(239, 68, 68, 0.11) 0px, transparent 55%);
+  --brand: #dc2626;
+  --brand-hover: #b91c1c;
+  --brand-soft: #fef2f2;
+  --brand-border: #fecaca;
+  --panel-border: #dc2626;
+  --panel-glow: rgba(220, 38, 38, 0.14);
+  --panel-divider: #fee2e2;
+}
+
+[data-tema="rosa"] {
+  --theme-grad: linear-gradient(90deg, #db2777, #ec4899, #f472b6);
+  --theme-diag: linear-gradient(135deg, #be185d 0%, #db2777 50%, #ec4899 100%);
+  --theme-soft: rgba(236, 72, 153, 0.09);
+  --theme-title-grad: linear-gradient(90deg, #be185d, #ec4899);
+  --theme-bg-radial: radial-gradient(at 50% 0%, rgba(236, 72, 153, 0.12) 0px, transparent 55%);
+  --brand: #db2777;
+  --brand-hover: #be185d;
+  --brand-soft: #fdf2f8;
+  --brand-border: #fbcfe8;
+  --panel-border: #ec4899;
+  --panel-glow: rgba(236, 72, 153, 0.15);
+  --panel-divider: #fce7f3;
+}
+
+[data-tema="marrom"] {
+  --theme-grad: linear-gradient(90deg, #78350f, #92400e, #b45309);
+  --theme-diag: linear-gradient(135deg, #5c280b 0%, #78350f 50%, #92400e 100%);
+  --theme-soft: rgba(120, 53, 15, 0.09);
+  --theme-title-grad: linear-gradient(90deg, #5c280b, #92400e);
+  --theme-bg-radial: radial-gradient(at 50% 0%, rgba(146, 64, 14, 0.11) 0px, transparent 55%);
+  --brand: #78350f;
+  --brand-hover: #5c280b;
+  --brand-soft: #fefce8;
+  --brand-border: #fde68a;
+  --panel-border: #92400e;
+  --panel-glow: rgba(146, 64, 14, 0.15);
+  --panel-divider: #fef3c7;
+}
+
+[data-tema="laranja"] {
+  --theme-grad: linear-gradient(90deg, #ea580c, #f97316, #fb923c);
+  --theme-diag: linear-gradient(135deg, #c2410c 0%, #ea580c 50%, #f97316 100%);
+  --theme-soft: rgba(249, 115, 22, 0.09);
+  --theme-title-grad: linear-gradient(90deg, #c2410c, #f97316);
+  --theme-bg-radial: radial-gradient(at 50% 0%, rgba(249, 115, 22, 0.12) 0px, transparent 55%);
+  --brand: #ea580c;
+  --brand-hover: #c2410c;
+  --brand-soft: #fff7ed;
+  --brand-border: #fed7aa;
+  --panel-border: #f97316;
+  --panel-glow: rgba(249, 115, 22, 0.15);
+  --panel-divider: #ffedd5;
+}
+
+[data-tema="cinza-escuro"] {
+  --theme-grad: linear-gradient(90deg, #1e293b, #334155, #475569);
+  --theme-diag: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+  --theme-soft: rgba(51, 65, 85, 0.09);
+  --theme-title-grad: linear-gradient(90deg, #0f172a, #334155);
+  --theme-bg-radial: radial-gradient(at 50% 0%, rgba(51, 65, 85, 0.11) 0px, transparent 55%);
+  --brand: #334155;
+  --brand-hover: #1e293b;
+  --brand-soft: #f1f5f9;
+  --brand-border: #cbd5e1;
+  --panel-border: #334155;
+  --panel-glow: rgba(51, 65, 85, 0.15);
+  --panel-divider: #e2e8f0;
+}
+
+[data-tema="roxo"] {
+  --theme-grad: linear-gradient(90deg, #6d28d9, #7c3aed, #9333ea);
+  --theme-diag: linear-gradient(135deg, #5b21b6 0%, #7c3aed 50%, #9333ea 100%);
+  --theme-soft: rgba(124, 58, 237, 0.09);
+  --theme-title-grad: linear-gradient(90deg, #5b21b6, #9333ea);
+  --theme-bg-radial: radial-gradient(at 50% 0%, rgba(139, 92, 246, 0.12) 0px, transparent 55%);
+  --brand: #7c3aed;
+  --brand-hover: #6d28d9;
+  --brand-soft: #f5f3ff;
+  --brand-border: #ddd6fe;
+  --panel-border: #7c3aed;
+  --panel-glow: rgba(124, 58, 237, 0.15);
+  --panel-divider: #ede9fe;
+}
+
 @page {
   size: A4 landscape;
   margin: 5mm;
@@ -55,7 +215,7 @@
 }
 
 /* =========================================
-   ANIMAÇÕES DO PAINEL E ELEMENTOS ARCO-ÍRIS
+   ANIMAÇÕES DO PAINEL E ELEMENTOS TEMÁTICOS
 ========================================= */
 @keyframes painelSurge {
   0% {
@@ -93,28 +253,26 @@
 }
 
 /* =========================================
-   ESTILOS DA INTERFACE (ARCO-ÍRIS + BORDAS AZUIS)
+   ESTILOS DA INTERFACE
 ========================================= */
 body {
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   margin: 0;
   padding: 0 0 86px 0;
   background: var(--bg-canvas);
-  background-image: 
-    radial-gradient(at 0% 0%, rgba(239, 68, 68, 0.06) 0px, transparent 40%),
-    radial-gradient(at 50% 0%, rgba(34, 197, 94, 0.06) 0px, transparent 45%),
-    radial-gradient(at 100% 0%, rgba(139, 92, 246, 0.07) 0px, transparent 45%);
+  background-image: var(--theme-bg-radial);
   color: var(--text-primary);
   min-height: 100vh;
+  transition: background-image 0.3s ease;
 }
 
 /* TOP BAR / HEADER WORKSPACE */
 .topbar-sistema {
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-bottom: 2px solid transparent;
-  border-image: var(--rainbow-grad) 1;
+  border-bottom: 2.5px solid transparent;
+  border-image: var(--theme-grad) 1;
   position: sticky;
   top: 0;
   z-index: 1000;
@@ -127,7 +285,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
@@ -141,7 +299,7 @@ body {
   width: 35px;
   height: 35px;
   border-radius: 10px;
-  background: var(--rainbow-diag);
+  background: var(--theme-diag);
   background-size: 200% 200%;
   animation: rainbowFlow 6s ease infinite;
   color: #fff;
@@ -151,7 +309,7 @@ body {
   font-weight: 800;
   font-size: 16px;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
-  box-shadow: 0 4px 14px rgba(139, 92, 246, 0.32);
+  box-shadow: 0 4px 14px var(--panel-glow);
 }
 
 .brand-textos h1 {
@@ -159,7 +317,7 @@ body {
   font-size: 15px;
   font-weight: 800;
   letter-spacing: -0.02em;
-  background: linear-gradient(90deg, #dc2626, #ea580c, #16a34a, #2563eb, #7c3aed);
+  background: var(--theme-title-grad);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -171,11 +329,58 @@ body {
   font-weight: 600;
 }
 
-/* SEGMENTED CONTROL (ABAS ARCO-ÍRIS) */
+/* SELETOR DE CORES DO CABEÇALHO */
+.seletor-temas {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-subtle);
+  border: 1.5px solid var(--border-light);
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.btn-cor-tema {
+  width: 19px;
+  height: 19px;
+  min-width: 19px;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  border: 2px solid #ffffff !important;
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.22);
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  animation: none !important;
+}
+
+.btn-cor-tema:hover {
+  transform: scale(1.22) !important;
+  filter: none !important;
+}
+
+.btn-cor-tema.ativo {
+  transform: scale(1.22);
+  box-shadow: 0 0 0 2px #0f172a, 0 2px 6px rgba(15, 23, 42, 0.35);
+}
+
+.btn-cor-tema[data-cor="arco-iris"] {
+  background: conic-gradient(from 0deg, #ef4444, #f97316, #eab308, #22c55e, #06b6d4, #3b82f6, #8b5cf6, #ef4444);
+}
+.btn-cor-tema[data-cor="azul-claro"] { background: #38bdf8; }
+.btn-cor-tema[data-cor="azul-escuro"] { background: #1e3a8a; }
+.btn-cor-tema[data-cor="verde"] { background: #16a34a; }
+.btn-cor-tema[data-cor="vermelho"] { background: #dc2626; }
+.btn-cor-tema[data-cor="rosa"] { background: #ec4899; }
+.btn-cor-tema[data-cor="marrom"] { background: #78350f; }
+.btn-cor-tema[data-cor="laranja"] { background: #f97316; }
+.btn-cor-tema[data-cor="cinza-escuro"] { background: #334155; }
+.btn-cor-tema[data-cor="roxo"] { background: #7c3aed; }
+
+/* SEGMENTED CONTROL (ABAS) */
 .abas-container {
   display: inline-flex;
-  background: var(--rainbow-soft);
-  border: 1.5px solid #cbd5e1;
+  background: var(--theme-soft);
+  border: 1.5px solid var(--border-strong);
   padding: 3px;
   border-radius: 11px;
   gap: 4px;
@@ -183,7 +388,7 @@ body {
 }
 
 .tab-btn {
-  padding: 7px 18px;
+  padding: 7px 16px;
   font-size: 13px;
   font-weight: 700;
   border: none;
@@ -203,19 +408,12 @@ body {
 }
 
 .tab-btn.active {
-  background: var(--rainbow-diag);
+  background: var(--theme-diag);
   background-size: 200% 200%;
   animation: rainbowFlow 5s ease infinite;
   color: #fff;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
-  box-shadow: 0 3px 10px rgba(59, 130, 246, 0.28);
-}
-
-#tabEspecial.active {
-  background: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 35%, #10b981 70%, #f59e0b 100%);
-  background-size: 200% 200%;
-  animation: rainbowFlow 5s ease infinite;
-  color: #fff;
+  box-shadow: 0 3px 10px var(--panel-glow);
 }
 
 .status-salvamento {
@@ -265,18 +463,19 @@ body {
   }
 }
 
-/* PAINÉIS COM BORDAS AZUIS */
+/* PAINÉIS COM BORDAS TEMÁTICAS */
 .painel-card {
   background: var(--bg-surface);
   border-radius: 18px;
-  border: 2px solid var(--panel-blue-border);
-  box-shadow: 0 0 0 3px var(--panel-blue-glow), var(--shadow-md);
+  border: 2px solid var(--panel-border);
+  box-shadow: 0 0 0 3px var(--panel-glow), var(--shadow-md);
   padding: 20px;
   position: relative;
   overflow: visible;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-/* EFEITO DE ENTRADA E BRILHO NO PAINEL DE MEDICAMENTOS PRESCRITOS */
+/* EFEITO DE ENTRADA E BARRA SUPERIOR NO PAINEL DE MEDICAMENTOS PRESCRITOS */
 .painel-prescricao-animado {
   animation: painelSurge 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
@@ -290,13 +489,13 @@ body {
   right: 18px;
   height: 4px;
   border-radius: 999px;
-  background: var(--rainbow-grad);
+  background: var(--theme-grad);
   background-size: 200% 200%;
   animation: rainbowFlow 4s linear infinite;
 }
 
 .painel-prescricao-animado:hover {
-  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.18), 0 16px 36px -6px rgba(124, 58, 237, 0.14);
+  box-shadow: 0 0 0 4px var(--panel-glow), 0 16px 36px -6px var(--panel-glow);
 }
 
 /* LATERAL DO PACIENTE COMPACTA PARA CABER NA TELA SEM SCROLL */
@@ -325,7 +524,7 @@ body {
   gap: 10px;
   margin-bottom: 16px;
   padding-bottom: 12px;
-  border-bottom: 1px solid #dbeafe;
+  border-bottom: 1px solid var(--panel-divider);
 }
 
 .cabecalho-esquerda {
@@ -340,7 +539,7 @@ body {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: #fff;
-  background: var(--rainbow-diag);
+  background: var(--theme-diag);
   background-size: 200% 200%;
   animation: rainbowFlow 6s ease infinite;
   padding: 3px 9px;
@@ -374,7 +573,7 @@ body {
   border-color: var(--danger);
 }
 
-/* GRID COMPACTO DE CAMPOS DO PACIENTE (LOGRADOURO E NÚMERO EM LINHA INTEIRA) */
+/* GRID COMPACTO DE CAMPOS DO PACIENTE */
 .grid {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
@@ -445,15 +644,15 @@ input::placeholder {
 }
 
 input:hover:not([readonly]), select:hover {
-  border-color: #8b5cf6;
+  border-color: var(--brand);
   background: #fff;
 }
 
 input:focus, select:focus {
   outline: none;
   background: #fff;
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.16);
+  border-color: var(--panel-border);
+  box-shadow: 0 0 0 3px var(--panel-glow);
 }
 
 input[readonly] {
@@ -475,12 +674,12 @@ input[readonly] {
   gap: 6px;
   margin-top: 8px;
   padding-top: 8px;
-  border-top: 1px solid #dbeafe;
+  border-top: 1px solid var(--panel-divider);
 }
 
 #btnMedicamentos {
   grid-column: span 2;
-  background: var(--rainbow-diag);
+  background: var(--theme-diag);
   background-size: 200% 200%;
   animation: rainbowFlow 6s ease infinite;
   color: #fff;
@@ -489,12 +688,12 @@ input[readonly] {
   padding: 7px 12px;
   border-radius: 9px;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
-  box-shadow: 0 3px 10px rgba(124, 58, 237, 0.24);
+  box-shadow: 0 3px 10px var(--panel-glow);
 }
 
 #btnMedicamentos:hover:not(:disabled) {
   filter: brightness(1.06);
-  box-shadow: 0 5px 14px rgba(59, 130, 246, 0.32);
+  box-shadow: 0 5px 14px var(--panel-glow);
 }
 
 .btn-util {
@@ -508,9 +707,9 @@ input[readonly] {
 }
 
 .btn-util:hover {
-  border-color: #8b5cf6 !important;
+  border-color: var(--brand) !important;
   color: var(--brand-hover) !important;
-  background: #ede9fe !important;
+  filter: brightness(0.97);
 }
 
 /* PAINEL DIREITO: PRESCRIÇÃO E CARTÕES DE MEDICAMENTOS */
@@ -522,7 +721,7 @@ input[readonly] {
   gap: 12px;
   margin-bottom: 16px;
   padding-bottom: 12px;
-  border-bottom: 1px solid #dbeafe;
+  border-bottom: 1px solid var(--panel-divider);
 }
 
 .prescricao-titulo-grupo {
@@ -546,9 +745,9 @@ input[readonly] {
   gap: 6px;
   margin: 0;
   padding: 4px;
-  background: var(--rainbow-soft);
+  background: var(--theme-soft);
   border-radius: 11px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--border-strong);
 }
 
 .opcao-tipo-prescricao .radio-group {
@@ -561,10 +760,10 @@ input[readonly] {
 }
 
 .opcao-tipo-prescricao .radio-group:has(input:checked) {
-  background: var(--rainbow-diag);
+  background: var(--theme-diag);
   color: #fff;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
-  box-shadow: 0 2px 6px rgba(124, 58, 237, 0.25);
+  box-shadow: 0 2px 6px var(--panel-glow);
 }
 
 .container-qtd-unica {
@@ -573,13 +772,13 @@ input[readonly] {
   gap: 10px;
   margin-bottom: 14px;
   padding: 14px;
-  background: var(--rainbow-soft);
+  background: var(--theme-soft);
   border-radius: 14px;
-  border: 1.5px solid #93c5fd;
+  border: 1.5px solid var(--panel-border);
   animation: medCardEnter 0.35s ease both;
 }
 
-/* CARTÕES DE MEDICAMENTOS COM CORES DO ARCO-ÍRIS POR ORDEM E ANIMAÇÃO */
+/* CARTÕES DE MEDICAMENTOS */
 #medContainer {
   counter-reset: medCounter;
   display: flex;
@@ -608,6 +807,7 @@ input[readonly] {
   width: 25px;
   height: 25px;
   border-radius: 8px;
+  background: var(--theme-diag);
   color: #fff;
   font-size: 12px;
   font-weight: 800;
@@ -615,34 +815,32 @@ input[readonly] {
   align-items: center;
   justify-content: center;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 2px 6px var(--panel-glow);
   transition: transform 0.2s ease;
 }
 
-/* Sequência das 7 cores do arco-íris nos cartões */
-.grupo:nth-child(7n+1)::before { background: #ef4444; box-shadow: 0 2px 6px rgba(239, 68, 68, 0.35); }
-.grupo:nth-child(7n+2)::before { background: #f97316; box-shadow: 0 2px 6px rgba(249, 115, 22, 0.35); }
-.grupo:nth-child(7n+3)::before { background: #eab308; box-shadow: 0 2px 6px rgba(234, 179, 8, 0.35); }
-.grupo:nth-child(7n+4)::before { background: #22c55e; box-shadow: 0 2px 6px rgba(34, 197, 94, 0.35); }
-.grupo:nth-child(7n+5)::before { background: #06b6d4; box-shadow: 0 2px 6px rgba(6, 182, 212, 0.35); }
-.grupo:nth-child(7n+6)::before { background: #3b82f6; box-shadow: 0 2px 6px rgba(59, 130, 246, 0.35); }
-.grupo:nth-child(7n+7)::before { background: #8b5cf6; box-shadow: 0 2px 6px rgba(139, 92, 246, 0.35); }
+/* Sequência das 7 cores do arco-íris ativa exclusivamente no tema Arco-Íris */
+[data-tema="arco-iris"] .grupo:nth-child(7n+1)::before { background: #ef4444; box-shadow: 0 2px 6px rgba(239, 68, 68, 0.35); }
+[data-tema="arco-iris"] .grupo:nth-child(7n+2)::before { background: #f97316; box-shadow: 0 2px 6px rgba(249, 115, 22, 0.35); }
+[data-tema="arco-iris"] .grupo:nth-child(7n+3)::before { background: #eab308; box-shadow: 0 2px 6px rgba(234, 179, 8, 0.35); }
+[data-tema="arco-iris"] .grupo:nth-child(7n+4)::before { background: #22c55e; box-shadow: 0 2px 6px rgba(34, 197, 94, 0.35); }
+[data-tema="arco-iris"] .grupo:nth-child(7n+5)::before { background: #06b6d4; box-shadow: 0 2px 6px rgba(6, 182, 212, 0.35); }
+[data-tema="arco-iris"] .grupo:nth-child(7n+6)::before { background: #3b82f6; box-shadow: 0 2px 6px rgba(59, 130, 246, 0.35); }
+[data-tema="arco-iris"] .grupo:nth-child(7n+7)::before { background: #8b5cf6; box-shadow: 0 2px 6px rgba(139, 92, 246, 0.35); }
 
-.grupo:nth-child(7n+1):hover, .grupo:nth-child(7n+1):focus-within { border-color: #ef4444; }
-.grupo:nth-child(7n+2):hover, .grupo:nth-child(7n+2):focus-within { border-color: #f97316; }
-.grupo:nth-child(7n+3):hover, .grupo:nth-child(7n+3):focus-within { border-color: #eab308; }
-.grupo:nth-child(7n+4):hover, .grupo:nth-child(7n+4):focus-within { border-color: #22c55e; }
-.grupo:nth-child(7n+5):hover, .grupo:nth-child(7n+5):focus-within { border-color: #06b6d4; }
-.grupo:nth-child(7n+6):hover, .grupo:nth-child(7n+6):focus-within { border-color: #3b82f6; }
-.grupo:nth-child(7n+7):hover, .grupo:nth-child(7n+7):focus-within { border-color: #8b5cf6; }
+[data-tema="arco-iris"] .grupo:nth-child(7n+1):hover, [data-tema="arco-iris"] .grupo:nth-child(7n+1):focus-within { border-color: #ef4444; }
+[data-tema="arco-iris"] .grupo:nth-child(7n+2):hover, [data-tema="arco-iris"] .grupo:nth-child(7n+2):focus-within { border-color: #f97316; }
+[data-tema="arco-iris"] .grupo:nth-child(7n+3):hover, [data-tema="arco-iris"] .grupo:nth-child(7n+3):focus-within { border-color: #eab308; }
+[data-tema="arco-iris"] .grupo:nth-child(7n+4):hover, [data-tema="arco-iris"] .grupo:nth-child(7n+4):focus-within { border-color: #22c55e; }
+[data-tema="arco-iris"] .grupo:nth-child(7n+5):hover, [data-tema="arco-iris"] .grupo:nth-child(7n+5):focus-within { border-color: #06b6d4; }
+[data-tema="arco-iris"] .grupo:nth-child(7n+6):hover, [data-tema="arco-iris"] .grupo:nth-child(7n+6):focus-within { border-color: #3b82f6; }
+[data-tema="arco-iris"] .grupo:nth-child(7n+7):hover, [data-tema="arco-iris"] .grupo:nth-child(7n+7):focus-within { border-color: #8b5cf6; }
 
-.grupo:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 22px -6px rgba(15, 23, 42, 0.1);
-}
-
+.grupo:hover,
 .grupo:focus-within {
+  border-color: var(--panel-border);
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px -4px rgba(59, 130, 246, 0.16);
+  box-shadow: 0 10px 24px -4px var(--panel-glow);
 }
 
 .grupo:focus-within::before {
@@ -709,16 +907,16 @@ input[readonly] {
 }
 
 .radio-group:has(input:checked) {
-  background: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 100%);
-  border-color: #8b5cf6;
-  color: #5b21b6;
+  background: var(--brand-soft);
+  border-color: var(--brand);
+  color: var(--brand);
 }
 
 .radio-group input[type="radio"] {
   width: auto;
   margin: 0;
   cursor: pointer;
-  accent-color: #7c3aed;
+  accent-color: var(--brand);
 }
 
 .tempo-determinado-input {
@@ -743,7 +941,7 @@ input[readonly] {
 button {
   padding: 10px 16px;
   border: none;
-  background: var(--rainbow-diag);
+  background: var(--theme-diag);
   background-size: 200% 200%;
   color: #fff;
   border-radius: 11px;
@@ -775,18 +973,18 @@ button:disabled {
 .btn-add-medicamento {
   width: 100%;
   margin-top: 12px;
-  background: var(--rainbow-soft) !important;
-  color: #4f46e5 !important;
-  border: 2px dashed #93c5fd !important;
+  background: var(--theme-soft) !important;
+  color: var(--brand) !important;
+  border: 2px dashed var(--panel-border) !important;
   padding: 11px !important;
   font-size: 13.5px !important;
   border-radius: 13px !important;
 }
 
 .btn-add-medicamento:hover {
-  background: linear-gradient(135deg, rgba(239, 68, 68, 0.14), rgba(34, 197, 94, 0.14), rgba(139, 92, 246, 0.14)) !important;
-  border-color: #8b5cf6 !important;
-  color: #6d28d9 !important;
+  background: var(--brand-soft) !important;
+  border-color: var(--brand) !important;
+  color: var(--brand-hover) !important;
 }
 
 .btn-excluir-linha {
@@ -808,7 +1006,7 @@ button:disabled {
   border-color: var(--danger);
 }
 
-/* DOCK FLUTUANTE DE IMPRESSÃO COM DETALHES ARCO-ÍRIS E BORDA AZUL */
+/* DOCK FLUTUANTE DE IMPRESSÃO */
 .botoes-principais-impressao {
   position: fixed;
   bottom: 14px;
@@ -825,13 +1023,13 @@ button:disabled {
   background: rgba(15, 23, 42, 0.94);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 2px solid var(--panel-blue-border);
+  border: 2px solid var(--panel-border);
   border-radius: 16px;
   box-shadow: 0 18px 36px -8px rgba(15, 23, 42, 0.48);
 }
 
 .btn-imprimir-principal {
-  background: var(--rainbow-diag) !important;
+  background: var(--theme-diag) !important;
   background-size: 200% 200% !important;
   animation: rainbowFlow 5s ease infinite !important;
   color: #fff !important;
@@ -841,7 +1039,7 @@ button:disabled {
   padding: 11px 16px !important;
   border-radius: 11px !important;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
-  box-shadow: 0 4px 16px rgba(139, 92, 246, 0.4);
+  box-shadow: 0 4px 16px var(--panel-glow);
   border: 1px solid rgba(255, 255, 255, 0.35) !important;
 }
 
@@ -852,7 +1050,7 @@ button:disabled {
 .btn-receita-branco {
   background: rgba(255, 255, 255, 0.1) !important;
   color: #f8fafc !important;
-  border: 1px solid rgba(147, 197, 253, 0.3) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
   font-size: 12.5px !important;
   font-weight: 600 !important;
   flex: 1;
@@ -865,13 +1063,14 @@ button:disabled {
 }
 
 .btn-declaracao-dock {
-  background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 50%, #8b5cf6 100%) !important;
+  background: var(--theme-diag) !important;
   color: #fff !important;
   font-size: 12.5px !important;
   font-weight: 700 !important;
   flex: 1;
   padding: 11px 14px !important;
   border-radius: 11px !important;
+  opacity: 0.92;
 }
 
 .btn-declaracao-dock:disabled {
@@ -905,7 +1104,7 @@ button:disabled {
   left: 0;
   width: 100%;
   background: #fff;
-  border: 1.5px solid #93c5fd;
+  border: 1.5px solid var(--panel-border);
   z-index: 9999;
   max-height: 220px;
   overflow-y: auto;
@@ -930,8 +1129,8 @@ button:disabled {
 }
 
 .item-sugestao:hover, .item-sugestao.ativo {
-  background: var(--rainbow-soft);
-  color: #5b21b6;
+  background: var(--theme-soft);
+  color: var(--brand);
 }
 
 .loading {
@@ -940,7 +1139,7 @@ button:disabled {
   font-size: 12.5px;
 }
 
-/* MODAIS COM BORDAS AZUIS E ACENTOS ARCO-ÍRIS */
+/* MODAIS */
 @keyframes modalPop {
   from {
     opacity: 0;
@@ -973,7 +1172,7 @@ button:disabled {
   background: var(--bg-surface);
   border-radius: 20px;
   padding: 26px;
-  border: 2px solid var(--panel-blue-border);
+  border: 2px solid var(--panel-border);
   box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.35);
   animation: modalPop 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -984,7 +1183,7 @@ button:disabled {
   align-items: center;
   margin-bottom: 16px;
   padding-bottom: 12px;
-  border-bottom: 1px solid #dbeafe;
+  border-bottom: 1px solid var(--panel-divider);
 }
 
 .modal-header h2 {
@@ -1030,7 +1229,7 @@ button:disabled {
   left: 12px;
   top: 50%;
   transform: translateY(-50%);
-  color: #7c3aed;
+  color: var(--brand);
   font-size: 14px;
   pointer-events: none;
 }
@@ -1062,24 +1261,23 @@ button:disabled {
 }
 
 .item-relacao:hover {
-  border-color: #8b5cf6;
-  background: var(--rainbow-soft);
+  border-color: var(--brand);
+  background: var(--theme-soft);
 }
 
 .item-relacao:has(input[type="checkbox"]:checked) {
-  border-color: #3b82f6;
-  background: var(--rainbow-soft);
-  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.12);
+  border-color: var(--panel-border);
+  background: var(--theme-soft);
+  box-shadow: 0 4px 12px var(--panel-glow);
 }
 
 .item-relacao.manipulado-agrupado {
-  border-color: #93c5fd;
-  background: var(--accent-indigo-soft);
+  border-color: var(--brand-border);
+  background: var(--brand-soft);
 }
 
 .item-relacao.manipulado-agrupado:hover {
-  border-color: var(--panel-blue-border);
-  background: #dbeafe;
+  border-color: var(--panel-border);
 }
 
 .card-med {
@@ -1094,7 +1292,7 @@ button:disabled {
   cursor: pointer;
   margin-top: 2px;
   flex-shrink: 0;
-  accent-color: #7c3aed;
+  accent-color: var(--brand);
 }
 
 .card-conteudo {
@@ -1114,7 +1312,7 @@ button:disabled {
 .lista-componentes-modal {
   margin: 4px 0 8px 0;
   padding-left: 12px;
-  border-left: 3px solid var(--panel-blue-border);
+  border-left: 3px solid var(--panel-border);
   display: flex;
   flex-direction: column;
   gap: 3px;
@@ -1146,16 +1344,16 @@ button:disabled {
 }
 
 .tag-manipulado {
-  background: #dbeafe;
-  border-color: #93c5fd;
-  color: #1e40af;
+  background: var(--brand-soft);
+  border-color: var(--brand-border);
+  color: var(--brand);
   font-weight: 700;
 }
 
 .tag-posologia {
-  background: #f5f3ff;
-  border-color: #ddd6fe;
-  color: #5b21b6;
+  background: var(--brand-soft);
+  border-color: var(--brand-border);
+  color: var(--brand);
 }
 
 .tag-data {
@@ -1187,7 +1385,7 @@ button:disabled {
   gap: 10px;
   margin-top: 20px;
   padding-top: 14px;
-  border-top: 1px solid #dbeafe;
+  border-top: 1px solid var(--panel-divider);
 }
 
 /* =========================================
@@ -1873,6 +2071,20 @@ button:disabled {
       <button type="button" id="tabEspecial" class="tab-btn" onclick="mudarTipoReceita('especial')">Receita Especial</button>
     </div>
 
+    <!-- SELETOR DE CORES DA PÁGINA -->
+    <div class="seletor-temas" role="group" aria-label="Cores do tema da página">
+      <button type="button" class="btn-cor-tema" data-cor="arco-iris" title="Arco-Íris (Padrão)" onclick="mudarTemaCor('arco-iris')"></button>
+      <button type="button" class="btn-cor-tema" data-cor="azul-claro" title="Azul Claro" onclick="mudarTemaCor('azul-claro')"></button>
+      <button type="button" class="btn-cor-tema" data-cor="azul-escuro" title="Azul Escuro" onclick="mudarTemaCor('azul-escuro')"></button>
+      <button type="button" class="btn-cor-tema" data-cor="verde" title="Verde" onclick="mudarTemaCor('verde')"></button>
+      <button type="button" class="btn-cor-tema" data-cor="vermelho" title="Vermelho" onclick="mudarTemaCor('vermelho')"></button>
+      <button type="button" class="btn-cor-tema" data-cor="rosa" title="Rosa" onclick="mudarTemaCor('rosa')"></button>
+      <button type="button" class="btn-cor-tema" data-cor="marrom" title="Marrom" onclick="mudarTemaCor('marrom')"></button>
+      <button type="button" class="btn-cor-tema" data-cor="laranja" title="Laranja" onclick="mudarTemaCor('laranja')"></button>
+      <button type="button" class="btn-cor-tema" data-cor="cinza-escuro" title="Cinza Escuro" onclick="mudarTemaCor('cinza-escuro')"></button>
+      <button type="button" class="btn-cor-tema" data-cor="roxo" title="Roxo" onclick="mudarTemaCor('roxo')"></button>
+    </div>
+
     <span class="status-salvamento sincronizando" id="statusSalvamento">⟳ Conectando ao Google Cloud...</span>
   </div>
 </header>
@@ -1881,7 +2093,7 @@ button:disabled {
 <div class="formulario">
   <div class="workspace-grid">
 
-    <!-- COLUNA ESQUERDA: FICHA DO PACIENTE COMPACTA (LOGRADOURO E NÚMERO EM LINHA INTEIRA) -->
+    <!-- COLUNA ESQUERDA: FICHA DO PACIENTE COMPACTA -->
     <aside class="painel-card painel-paciente-sticky">
       <div class="cabecalho-form">
         <div class="cabecalho-esquerda">
@@ -2011,7 +2223,7 @@ button:disabled {
       </div>
     </aside>
 
-    <!-- COLUNA DIREITA: PRESCRIÇÃO MÉDICA COM EFEITOS DE SURGIMENTO -->
+    <!-- COLUNA DIREITA: PRESCRIÇÃO MÉDICA -->
     <main class="painel-card painel-prescricao-animado">
       <div class="prescricao-topbar">
         <div class="prescricao-titulo-grupo">
@@ -2032,7 +2244,7 @@ button:disabled {
       </div>
 
       <div class="container-qtd-unica" id="containerQtdUnica">
-        <div style="display: flex; align-items: center; font-size: 13.5px; font-weight: 800; color: #5b21b6;">Qtd Única da Fórmula:</div>
+        <div style="display: flex; align-items: center; font-size: 13.5px; font-weight: 800; color: var(--brand);">Qtd Única da Fórmula:</div>
         <input placeholder="Qtd" id="qtdFormula" type="number">
         <select id="formaFormula" onchange="toggleOutroFormula(this)">
           <option value="">Forma</option>
@@ -2143,8 +2355,52 @@ button:disabled {
 
 <script>
 /* =====================================================================
+   GERENCIAMENTO DE TEMA DE CORES COM PERSISTÊNCIA NO NAVEGADOR
+===================================================================== */
+const CHAVE_TEMA_STORAGE = 'receituario_tema_cor';
+const TEMAS_DISPONIVEIS = [
+  'arco-iris',
+  'azul-claro',
+  'azul-escuro',
+  'verde',
+  'vermelho',
+  'rosa',
+  'marrom',
+  'laranja',
+  'cinza-escuro',
+  'roxo'
+];
+
+function mudarTemaCor(cor) {
+  const temaValido = TEMAS_DISPONIVEIS.includes(cor) ? cor : 'arco-iris';
+  document.documentElement.setAttribute('data-tema', temaValido);
+
+  try {
+    localStorage.setItem(CHAVE_TEMA_STORAGE, temaValido);
+  } catch (e) {
+    console.warn('Não foi possível salvar a preferência de cor no navegador:', e);
+  }
+
+  document.querySelectorAll('.btn-cor-tema').forEach(btn => {
+    btn.classList.toggle('ativo', btn.dataset.cor === temaValido);
+  });
+}
+
+function inicializarTemaSalvo() {
+  let temaSalvo = 'arco-iris';
+  try {
+    const salvo = localStorage.getItem(CHAVE_TEMA_STORAGE);
+    if (salvo && TEMAS_DISPONIVEIS.includes(salvo)) {
+      temaSalvo = salvo;
+    }
+  } catch (e) {
+    temaSalvo = 'arco-iris';
+  }
+  mudarTemaCor(temaSalvo);
+}
+
+/* =====================================================================
    CONFIGURAÇÃO DO BANCO DE DADOS GRATUITO DO GOOGLE (FIREBASE FIRESTORE)
-   Substitua os valores abaixo pelos do seu projeto no console.firebase.google.com
 ===================================================================== */
 
 const firebaseConfig = {
@@ -3852,6 +4108,7 @@ document.addEventListener('click', function(e){
   });
 });
 
+inicializarTemaSalvo();
 addCampos();
 </script>
 </body>
