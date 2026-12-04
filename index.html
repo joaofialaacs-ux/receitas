@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sistema de Receituário Médico</title>
+<title>Sistema de Receituário Médico JBF</title>
 
 <!-- Fonte Moderna -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -286,17 +286,41 @@
 }
 
 /* =========================================
-   ESTILOS DA INTERFACE
+   ESTILOS DA INTERFACE E ÍCONES INTUITIVOS
 ========================================= */
 body {
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   margin: 0;
-  padding: 0 0 86px 0;
+  padding: 0 0 92px 0;
   background: var(--bg-canvas);
   background-image: var(--theme-bg-radial);
   color: var(--text-primary);
   min-height: 100vh;
   transition: background-color 0.25s ease, color 0.25s ease, background-image 0.3s ease;
+}
+
+.ico-svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.ico-svg-sm {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.ico-svg-lg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
 }
 
 /* TOP BAR / HEADER WORKSPACE */
@@ -329,9 +353,9 @@ body {
 }
 
 .brand-logo-badge {
-  width: 35px;
-  height: 35px;
-  border-radius: 10px;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
   background: var(--theme-diag);
   background-size: 200% 200%;
   animation: rainbowFlow 6s ease infinite;
@@ -356,7 +380,9 @@ body {
 }
 
 .brand-textos span {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 4px;
   font-size: 11px;
   color: var(--text-secondary);
   font-weight: 600;
@@ -426,7 +452,7 @@ body {
 }
 
 .tab-btn {
-  padding: 7px 16px;
+  padding: 7px 15px;
   font-size: 13px;
   font-weight: 700;
   border: none;
@@ -435,9 +461,9 @@ body {
   border-radius: 8px;
   cursor: pointer;
   transition: all 0.22s ease;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
 }
 
 .tab-btn:hover {
@@ -468,6 +494,9 @@ body {
   font-weight: 600;
   transition: all 0.3s ease;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
 }
 
 .status-salvamento.erro {
@@ -575,6 +604,19 @@ body {
   gap: 8px;
 }
 
+.icone-cabecalho-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--brand-soft);
+  border: 1px solid var(--brand-border);
+  color: var(--brand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
 .section-tag {
   font-size: 10px;
   font-weight: 800;
@@ -587,6 +629,9 @@ body {
   padding: 3px 9px;
   border-radius: 6px;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .cabecalho-form h3 {
@@ -607,6 +652,9 @@ body {
   border-radius: 7px;
   cursor: pointer;
   transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
 }
 
 .btn-remover-paciente:hover {
@@ -646,6 +694,45 @@ body {
   color: var(--text-secondary);
   padding-left: 2px;
   line-height: 1.1;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.campo-label svg {
+  color: var(--brand);
+  opacity: 0.9;
+}
+
+/* INPUT COM ÍCONE LATERAL INTUITIVO */
+.input-com-icone {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.input-icone-esq {
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--brand);
+  opacity: 0.85;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.input-com-icone input,
+.input-com-icone select {
+  padding-left: 29px !important;
+}
+
+.painel-paciente-sticky .input-com-icone input,
+.painel-paciente-sticky .input-com-icone select {
+  padding-left: 27px !important;
 }
 
 @media (max-width: 640px) {
@@ -731,6 +818,10 @@ input[readonly] {
   border-radius: 9px;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
   box-shadow: 0 3px 10px var(--panel-glow);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
 }
 
 #btnMedicamentos:hover:not(:disabled) {
@@ -746,6 +837,10 @@ input[readonly] {
   font-weight: 700 !important;
   padding: 5px 8px !important;
   border-radius: 8px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
 }
 
 .btn-util:hover {
@@ -754,14 +849,14 @@ input[readonly] {
   filter: brightness(0.97);
 }
 
-/* PAINEL DIREITO: PRESCRIÇÃO E CARTÕES DE MEDICAMENTOS */
+/* PAINEL DIREITO: PRESCRIÇÃO E CABEÇALHO DO PAINEL DE MEDICAMENTOS */
 .prescricao-topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--panel-divider);
 }
@@ -778,6 +873,80 @@ input[readonly] {
   font-weight: 800;
   letter-spacing: -0.015em;
   color: var(--text-primary);
+}
+
+/* CABEÇALHO DEDICADO DO PAINEL DE MEDICAMENTOS DO PACIENTE */
+.cabecalho-painel-medicamentos {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  border-radius: 13px;
+  background: var(--theme-soft);
+  border: 1.5px solid var(--brand-border);
+}
+
+.cabecalho-med-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cabecalho-med-ilustracao {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--theme-diag);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px var(--panel-glow);
+  flex-shrink: 0;
+}
+
+.cabecalho-med-textos {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.cabecalho-med-titulo {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cabecalho-med-subtitulo {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.cabecalho-med-legenda {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pill-legenda-med {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--brand);
+  background: var(--bg-surface);
+  border: 1px solid var(--brand-border);
+  padding: 4px 9px;
+  border-radius: 999px;
 }
 
 /* PILL SELECTOR NORMAL VS MANIPULADO */
@@ -891,7 +1060,7 @@ input[readonly] {
 
 .linha-med {
   display: grid;
-  grid-template-columns: 2.2fr 95px 125px 38px;
+  grid-template-columns: 2.2fr 105px 135px 38px;
   gap: 10px;
   margin-bottom: 9px;
 }
@@ -992,6 +1161,10 @@ button {
   font-size: 13.5px;
   font-weight: 700;
   transition: all 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
 }
 
 button:hover:not(:disabled) {
@@ -1054,6 +1227,36 @@ button:disabled {
   border-color: var(--danger);
 }
 
+/* RODAPÉ INSTITUCIONAL DE DIREITOS AUTORAIS */
+.rodape-sistema {
+  max-width: 1400px;
+  margin: 22px auto 0 auto;
+  padding: 12px 24px;
+}
+
+.rodape-card {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-light);
+  border-top: 2.5px solid transparent;
+  border-image: var(--theme-grad) 1;
+  border-radius: 12px;
+  padding: 11px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  box-shadow: var(--shadow-sm);
+}
+
+.rodape-card svg {
+  color: var(--brand);
+  flex-shrink: 0;
+}
+
 /* DOCK FLUTUANTE DE IMPRESSÃO */
 .botoes-principais-impressao {
   position: fixed;
@@ -1061,7 +1264,7 @@ button:disabled {
   left: 50%;
   transform: translateX(-50%);
   width: calc(100% - 32px);
-  max-width: 920px;
+  max-width: 940px;
   z-index: 950;
   display: flex;
   align-items: center;
@@ -1133,7 +1336,7 @@ button:disabled {
 
 @media (max-width: 720px) {
   body {
-    padding-bottom: 175px;
+    padding-bottom: 185px;
   }
   .botoes-principais-impressao {
     flex-direction: column;
@@ -1240,6 +1443,12 @@ button:disabled {
   border-bottom: 1px solid var(--panel-divider);
 }
 
+.modal-header-titulo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .modal-header h2 {
   margin: 0;
   font-size: 18px;
@@ -1284,7 +1493,8 @@ button:disabled {
   top: 50%;
   transform: translateY(-50%);
   color: var(--brand);
-  font-size: 14px;
+  display: flex;
+  align-items: center;
   pointer-events: none;
 }
 
@@ -1293,7 +1503,9 @@ button:disabled {
 }
 
 .campo-modal label {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 6px;
   font-weight: 700;
   font-size: 13px;
   color: var(--text-primary);
@@ -1361,6 +1573,9 @@ button:disabled {
   margin-bottom: 6px;
   line-height: 1.25;
   word-break: break-word;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .lista-componentes-modal {
@@ -1395,6 +1610,9 @@ button:disabled {
   color: var(--text-secondary);
   line-height: 1.1;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .tag-manipulado {
@@ -2091,6 +2309,7 @@ button:disabled {
   .topbar-sistema,
   .abas-container,
   .formulario,
+  .rodape-sistema,
   .modal {
     display: none !important;
   }
@@ -2121,20 +2340,52 @@ button:disabled {
 <header class="topbar-sistema">
   <div class="topbar-inner">
     <div class="brand-identidade">
-      <div class="brand-logo-badge">Rx</div>
+      <div class="brand-logo-badge" title="Sistema de Receituário Médico JBF">
+        <!-- Ícone Prontuário + Cruz Médica -->
+        <svg class="ico-svg-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 3h6a2 2 0 0 1 2 2v1H7V5a2 2 0 0 1 2-2z"/>
+          <path d="M7 6H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-2"/>
+          <path d="M12 10v6"/>
+          <path d="M9 13h6"/>
+        </svg>
+      </div>
       <div class="brand-textos">
-        <h1>Receituário Inteligente</h1>
-        <span>Centro de Saúde III de Reginópolis</span>
+        <h1>Sistema de Receituário Médico JBF</h1>
+        <span>
+          <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 21h18"/>
+            <path d="M5 21V7l8-4v18"/>
+            <path d="M19 21V11l-6-4"/>
+            <path d="M9 9h1"/>
+            <path d="M9 13h1"/>
+            <path d="M9 17h1"/>
+          </svg>
+          Centro de Saúde III de Reginópolis
+        </span>
       </div>
     </div>
 
     <div class="abas-container">
-      <button type="button" id="tabComum" class="tab-btn active" onclick="mudarTipoReceita('comum')">Receita Comum</button>
-      <button type="button" id="tabEspecial" class="tab-btn" onclick="mudarTipoReceita('especial')">Receita Especial</button>
+      <button type="button" id="tabComum" class="tab-btn active" onclick="mudarTipoReceita('comum')">
+        <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="8" y1="13" x2="16" y2="13"/>
+          <line x1="8" y1="17" x2="13" y2="17"/>
+        </svg>
+        Receita Comum
+      </button>
+      <button type="button" id="tabEspecial" class="tab-btn" onclick="mudarTipoReceita('especial')">
+        <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+        Receita Especial
+      </button>
     </div>
 
     <!-- SELETOR DE CORES DA PÁGINA -->
-    <div class="seletor-temas" role="group" aria-label="Cores do tema da página"> <b>Escolha a cor da página</b>
+    <div class="seletor-temas" role="group" aria-label="Cores do tema da página">
       <button type="button" class="btn-cor-tema" data-cor="arco-iris" title="Arco-Íris (Padrão)" onclick="mudarTemaCor('arco-iris')"></button>
       <button type="button" class="btn-cor-tema" data-cor="azul-claro" title="Azul Claro" onclick="mudarTemaCor('azul-claro')"></button>
       <button type="button" class="btn-cor-tema" data-cor="azul-escuro" title="Azul Escuro" onclick="mudarTemaCor('azul-escuro')"></button>
@@ -2160,66 +2411,170 @@ button:disabled {
     <aside class="painel-card painel-paciente-sticky">
       <div class="cabecalho-form">
         <div class="cabecalho-esquerda">
+          <div class="icone-cabecalho-badge" aria-hidden="true">
+            <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M19 8v6"/>
+              <path d="M22 11h-6"/>
+            </svg>
+          </div>
           <span class="section-tag">Paciente</span>
           <h3>Identificação</h3>
         </div>
-        <button type="button" class="btn-remover-paciente" onclick="removerPacienteCompleto()">Excluir</button>
+        <button type="button" class="btn-remover-paciente" onclick="removerPacienteCompleto()" title="Excluir cadastro do paciente">
+          <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="3 6 5 6 21 6"/>
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+            <path d="M10 11v6"/>
+            <path d="M14 11v6"/>
+          </svg>
+          Excluir
+        </button>
       </div>
 
       <div class="grid">
 
         <div class="auto-wrapper col-full campo-wrapper">
-          <label class="campo-label" for="paciente">Nome Completo *</label>
-          <input
-            id="paciente"
-            placeholder="Digite ou selecione o paciente..."
-            autocomplete="off"
-            onkeyup="buscarPaciente(this)"
-            onclick="mostrarPacientes()"
-          >
+          <label class="campo-label" for="paciente">
+            <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+            Nome Completo *
+          </label>
+          <div class="input-com-icone">
+            <span class="input-icone-esq" aria-hidden="true">
+              <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+            </span>
+            <input
+              id="paciente"
+              placeholder="Digite ou selecione o paciente..."
+              autocomplete="off"
+              onkeyup="buscarPaciente(this)"
+              onclick="mostrarPacientes()"
+            >
+          </div>
           <div class="sugestoes" id="sugestoesPaciente"></div>
         </div>
 
         <div class="col-half campo-wrapper">
-          <label class="campo-label" for="rg">CPF</label>
-          <input
-            id="rg"
-            placeholder="000.000.000-00"
-            oninput="mascaraCPF(this)"
-          >
+          <label class="campo-label" for="rg">
+            <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="5" width="20" height="14" rx="2"/>
+              <line x1="6" y1="10" x2="10" y2="10"/>
+              <line x1="6" y1="14" x2="14" y2="14"/>
+            </svg>
+            CPF
+          </label>
+          <div class="input-com-icone">
+            <span class="input-icone-esq" aria-hidden="true">
+              <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="16" rx="2"/>
+                <circle cx="9" cy="10" r="2"/>
+                <path d="M15 8h2"/>
+                <path d="M15 12h2"/>
+                <path d="M7 16h10"/>
+              </svg>
+            </span>
+            <input
+              id="rg"
+              placeholder="000.000.000-00"
+              oninput="mascaraCPF(this)"
+            >
+          </div>
         </div>
 
         <div class="col-half campo-wrapper">
-          <label class="campo-label" for="telefone">Telefone</label>
-          <input
-            id="telefone"
-            placeholder="(14) 99999-9999"
-            maxlength="15"
-            oninput="mascaraTelefone(this)"
-          >
+          <label class="campo-label" for="telefone">
+            <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            Telefone
+          </label>
+          <div class="input-com-icone">
+            <span class="input-icone-esq" aria-hidden="true">
+              <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+                <line x1="12" y1="18" x2="12.01" y2="18"/>
+              </svg>
+            </span>
+            <input
+              id="telefone"
+              placeholder="(14) 99999-9999"
+              maxlength="15"
+              oninput="mascaraTelefone(this)"
+            >
+          </div>
         </div>
 
         <div class="auto-wrapper col-full campo-wrapper">
-          <label class="campo-label" for="buscaRua">Logradouro (Reginópolis)</label>
-          <input
-            id="buscaRua"
-            placeholder="Buscar rua..."
-            autocomplete="off"
-            onkeyup="buscarRua(this)"
-          >
+          <label class="campo-label" for="buscaRua">
+            <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            Logradouro (Reginópolis)
+          </label>
+          <div class="input-com-icone">
+            <span class="input-icone-esq" aria-hidden="true">
+              <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/>
+                <line x1="9" y1="3" x2="9" y2="18"/>
+                <line x1="15" y1="6" x2="15" y2="21"/>
+              </svg>
+            </span>
+            <input
+              id="buscaRua"
+              placeholder="Buscar rua..."
+              autocomplete="off"
+              onkeyup="buscarRua(this)"
+            >
+          </div>
           <div class="sugestoes" id="sugestoesRua"></div>
         </div>
 
         <div class="col-full campo-wrapper">
-          <label class="campo-label" for="numero">Número</label>
-          <input
-            id="numero"
-            placeholder="Nº da residência"
-          >
+          <label class="campo-label" for="numero">
+            <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+            Número
+          </label>
+          <div class="input-com-icone">
+            <span class="input-icone-esq" aria-hidden="true">
+              <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="4" y1="9" x2="20" y2="9"/>
+                <line x1="4" y1="15" x2="20" y2="15"/>
+                <line x1="10" y1="3" x2="8" y2="21"/>
+                <line x1="16" y1="3" x2="14" y2="21"/>
+              </svg>
+            </span>
+            <input
+              id="numero"
+              placeholder="Nº da residência"
+            >
+          </div>
         </div>
 
         <div class="col-half campo-wrapper">
-          <label class="campo-label" for="bairro">Bairro</label>
+          <label class="campo-label" for="bairro">
+            <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 21h18"/>
+              <path d="M9 8h1"/>
+              <path d="M9 12h1"/>
+              <path d="M9 16h1"/>
+              <path d="M14 8h1"/>
+              <path d="M14 12h1"/>
+              <path d="M14 16h1"/>
+              <path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/>
+            </svg>
+            Bairro
+          </label>
           <input
             id="bairro"
             placeholder="Bairro"
@@ -2229,7 +2584,14 @@ button:disabled {
         </div>
 
         <div class="col-2 campo-wrapper">
-          <label class="campo-label" for="cidade">Cidade</label>
+          <label class="campo-label" for="cidade">
+            <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            Cidade
+          </label>
           <input
             id="cidade"
             placeholder="Cidade"
@@ -2240,7 +2602,13 @@ button:disabled {
         </div>
 
         <div class="campo-wrapper">
-          <label class="campo-label" for="uf">UF</label>
+          <label class="campo-label" for="uf">
+            <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
+              <line x1="4" y1="22" x2="4" y2="15"/>
+            </svg>
+            UF
+          </label>
           <select id="uf">
             <option value="">UF</option>
             <option>AC</option><option>AL</option><option>AP</option><option>AM</option>
@@ -2255,13 +2623,27 @@ button:disabled {
         </div>
 
         <div class="col-full campo-wrapper">
-          <label class="campo-label" for="endereco">Endereço Consolidado</label>
-          <input
-            id="endereco"
-            placeholder="Preenchido automaticamente..."
-            readonly
-            tabindex="-1"
-          >
+          <label class="campo-label" for="endereco">
+            <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+            Endereço Consolidado
+          </label>
+          <div class="input-com-icone">
+            <span class="input-icone-esq" aria-hidden="true">
+              <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </span>
+            <input
+              id="endereco"
+              placeholder="Preenchido automaticamente..."
+              readonly
+              tabindex="-1"
+            >
+          </div>
         </div>
 
       </div>
@@ -2272,14 +2654,28 @@ button:disabled {
           onclick="abrirModalMedicamentos()"
           disabled
         >
+          <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/>
+            <path d="m8.5 8.5 7 7"/>
+          </svg>
           Histórico de Medicamentos do Paciente
         </button>
         
         <button type="button" class="btn-util" onclick="fazerBackup()">
+          <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
           Exportar Backup
         </button>
         
         <button type="button" class="btn-util" onclick="document.getElementById('inputRestaurar').click()">
+          <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
           Importar Backup
         </button>
         <input type="file" id="inputRestaurar" accept=".json" style="display: none;" onchange="restaurarBackup(this)">
@@ -2290,6 +2686,13 @@ button:disabled {
     <main class="painel-card painel-prescricao-animado">
       <div class="prescricao-topbar">
         <div class="prescricao-titulo-grupo">
+          <div class="icone-cabecalho-badge" aria-hidden="true">
+            <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/>
+              <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/>
+              <circle cx="20" cy="10" r="2"/>
+            </svg>
+          </div>
           <span class="section-tag">Prescrição</span>
           <h3 id="tituloFormulario">Gerar Receita Médica Comum</h3>
         </div>
@@ -2297,35 +2700,113 @@ button:disabled {
         <div class="opcao-tipo-prescricao" id="containerOpcaoTipo">
           <label class="radio-group">
             <input type="radio" name="tipoFormulacao" value="normal" checked onchange="alternarTipoFormulacao(this.value)">
+            <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/>
+              <path d="m8.5 8.5 7 7"/>
+            </svg>
             Receita Normal
           </label>
           <label class="radio-group">
             <input type="radio" name="tipoFormulacao" value="manipulado" onchange="alternarTipoFormulacao(this.value)">
+            <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 3h6"/>
+              <path d="M10 9h4"/>
+              <path d="M10 3v6l-4 11a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1L14 9V3"/>
+            </svg>
             Manipulado
           </label>
         </div>
       </div>
 
+      <!-- CABEÇALHO DEDICADO DO PAINEL DE MEDICAMENTOS DO PACIENTE -->
+      <div class="cabecalho-painel-medicamentos">
+        <div class="cabecalho-med-info">
+          <div class="cabecalho-med-ilustracao" aria-hidden="true">
+            <svg class="ico-svg-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+              <path d="M12 7v6"/>
+              <path d="M9 10h6"/>
+            </svg>
+          </div>
+          <div class="cabecalho-med-textos">
+            <div class="cabecalho-med-titulo">
+              Painel de Medicamentos do Paciente
+            </div>
+            <div class="cabecalho-med-subtitulo">
+              Preencha o fármaco, quantidade, apresentação farmacêutica e posologia
+            </div>
+          </div>
+        </div>
+        <div class="cabecalho-med-legenda">
+          <span class="pill-legenda-med">
+            <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/>
+              <path d="m8.5 8.5 7 7"/>
+            </svg>
+            Fármaco &amp; Dose
+          </span>
+          <span class="pill-legenda-med">
+            <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            Posologia &amp; Uso
+          </span>
+        </div>
+      </div>
+
       <div class="container-qtd-unica" id="containerQtdUnica">
-        <div style="display: flex; align-items: center; font-size: 13.5px; font-weight: 800; color: var(--brand);">Qtd Única da Fórmula:</div>
-        <input placeholder="Qtd" id="qtdFormula" type="number">
-        <select id="formaFormula" onchange="toggleOutroFormula(this)">
-          <option value="">Forma</option>
-          <option value="cps">cps</option>
-          <option value="cap">cap</option>
-          <option value="frasco">frasco</option>
-          <option value="amp">amp</option>
-          <option value="tubo">tubo</option>
-          <option value="sachê">sachê</option>
-          <option value="lata">lata</option>
-          <option value="outros">outros</option>
-        </select>
+        <div style="display: flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 800; color: var(--brand);">
+          <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 3h6"/>
+            <path d="M10 9h4"/>
+            <path d="M10 3v6l-4 11a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1L14 9V3"/>
+          </svg>
+          Qtd Única da Fórmula:
+        </div>
+        <div class="input-com-icone">
+          <span class="input-icone-esq" aria-hidden="true">
+            <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="9" x2="20" y2="9"/>
+              <line x1="4" y1="15" x2="20" y2="15"/>
+              <line x1="10" y1="3" x2="8" y2="21"/>
+              <line x1="16" y1="3" x2="14" y2="21"/>
+            </svg>
+          </span>
+          <input placeholder="Qtd" id="qtdFormula" type="number">
+        </div>
+        <div class="input-com-icone">
+          <span class="input-icone-esq" aria-hidden="true">
+            <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            </svg>
+          </span>
+          <select id="formaFormula" onchange="toggleOutroFormula(this)">
+            <option value="">Forma</option>
+            <option value="cps">cps</option>
+            <option value="cap">cap</option>
+            <option value="frasco">frasco</option>
+            <option value="amp">amp</option>
+            <option value="tubo">tubo</option>
+            <option value="sachê">sachê</option>
+            <option value="lata">lata</option>
+            <option value="outros">outros</option>
+          </select>
+        </div>
         <div class="outro-wrapper" id="outroWrapperFormula" style="grid-column: span 3;">
           <input placeholder="Digite a forma" id="outroFormaFormula">
         </div>
         
         <div style="grid-column: span 3; margin-top: 4px;" class="auto-wrapper">
-          <input type="text" id="posologiaFormula" placeholder="Posologia Única da Fórmula" autocomplete="off" onkeyup="buscarPosologia(this)" onclick="mostrarPosologias(this)">
+          <div class="input-com-icone">
+            <span class="input-icone-esq" aria-hidden="true">
+              <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </span>
+            <input type="text" id="posologiaFormula" placeholder="Posologia Única da Fórmula" autocomplete="off" onkeyup="buscarPosologia(this)" onclick="mostrarPosologias(this)">
+          </div>
           <div class="sugestoes"></div>
         </div>
       </div>
@@ -2333,23 +2814,54 @@ button:disabled {
       <div id="medContainer"></div>
 
       <button type="button" class="btn-add-medicamento" onclick="addCampos()">
-        + Adicionar novo medicamento à prescrição
+        <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="16"/>
+          <line x1="8" y1="12" x2="16" y2="12"/>
+        </svg>
+        Adicionar novo medicamento à prescrição
       </button>
     </main>
 
   </div>
 
+  <!-- RODAPÉ DE DIREITOS AUTORAIS -->
+  <footer class="rodape-sistema">
+    <div class="rodape-card">
+      <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        <path d="M12 8v4"/>
+        <path d="M12 16h.01"/>
+      </svg>
+      <span>Desenvolvido por João Batista Fiala - A utilização desse sistema sem autorização prévia pode acarretar em problemas judiciais.</span>
+    </div>
+  </footer>
+
   <!-- DOCK FLUTUANTE DE AÇÕES DE IMPRESSÃO -->
   <div class="botoes-principais-impressao">
     <button type="button" class="btn-imprimir-principal" onclick="imprimir()">
+      <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="6 9 6 2 18 2 18 9"/>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+        <rect x="6" y="14" width="12" height="8"/>
+      </svg>
       Gerar e Imprimir Receita
     </button>
 
     <button type="button" id="btnReceitaBranco" onclick="imprimirEmBranco()" class="btn-receita-branco">
+      <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+      </svg>
       Imprimir Receita Comum em Branco
     </button>
 
     <button type="button" id="btnDeclaracaoEntrega" class="btn-declaracao-dock" onclick="abrirModalDeclaracao()" disabled>
+      <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+        <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+        <path d="m9 14 2 2 4-4"/>
+      </svg>
       Declaração de Entrega
     </button>
   </div>
@@ -2360,17 +2872,38 @@ button:disabled {
 <div class="modal" id="modalMedicamentos">
   <div class="modal-content">
     <div class="modal-header">
-      <h2>Medicamentos Salvos do Paciente</h2>
+      <div class="modal-header-titulo">
+        <div class="cabecalho-med-ilustracao" aria-hidden="true">
+          <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/>
+            <path d="m8.5 8.5 7 7"/>
+          </svg>
+        </div>
+        <div>
+          <h2>Medicamentos Salvos do Paciente</h2>
+          <div style="font-size: 12px; font-weight: 600; color: var(--text-secondary);">Selecione os itens do histórico para inserir na receita atual</div>
+        </div>
+      </div>
       <button type="button" class="modal-close-x" onclick="fecharModalMedicamentos()" title="Fechar">✕</button>
     </div>
     <div class="busca-modal-wrapper">
-      <span class="busca-modal-icone">🔍</span>
+      <span class="busca-modal-icone" aria-hidden="true">
+        <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </span>
       <input type="text" id="filtroModalMed" placeholder="Filtrar medicamentos salvos por nome ou posologia..." oninput="filtrarMedicamentosModal(this.value)">
     </div>
     <div class="lista-medicamentos" id="listaMedicamentosPaciente"></div>
     <div class="botoes-modal">
       <button type="button" class="btn-util" onclick="fecharModalMedicamentos()">Fechar</button>
-      <button type="button" onclick="adicionarMedicamentosSelecionados()">Adicionar Selecionados</button>
+      <button type="button" onclick="adicionarMedicamentosSelecionados()">
+        <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        Adicionar Selecionados
+      </button>
     </div>
   </div>
 </div>
@@ -2379,7 +2912,16 @@ button:disabled {
 <div class="modal" id="modalDeclaracao">
   <div class="modal-content" style="width: 520px;">
     <div class="modal-header">
-      <h2>Declaração de Entrega de Medicamentos</h2>
+      <div class="modal-header-titulo">
+        <div class="cabecalho-med-ilustracao" aria-hidden="true">
+          <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+            <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+            <path d="m9 14 2 2 4-4"/>
+          </svg>
+        </div>
+        <h2>Declaração de Entrega de Medicamentos</h2>
+      </div>
       <button type="button" class="modal-close-x" onclick="fecharModalDeclaracao()" title="Cancelar">✕</button>
     </div>
     <p style="font-size: 13.5px; color: var(--text-secondary); margin-top: 0; margin-bottom: 18px; line-height: 1.5;">
@@ -2387,29 +2929,68 @@ button:disabled {
     </p>
     
     <div class="campo-modal">
-      <label for="nomeACS">Nome do Agente Comunitário de Saúde *</label>
+      <label for="nomeACS">
+        <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+        Nome do Agente Comunitário de Saúde *
+      </label>
       <div class="auto-wrapper">
-        <input 
-          type="text" 
-          id="nomeACS" 
-          placeholder="Digite ou selecione o nome completo do ACS" 
-          autocomplete="off"
-          onkeyup="buscarACS(this)"
-          onclick="mostrarACSs()"
-          onblur="setTimeout(() => { document.getElementById('sugestoesACS').innerHTML = ''; }, 200); this.value = capitalizarTexto(this.value);"
-        >
+        <div class="input-com-icone">
+          <span class="input-icone-esq" aria-hidden="true">
+            <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </span>
+          <input 
+            type="text" 
+            id="nomeACS" 
+            placeholder="Digite ou selecione o nome completo do ACS" 
+            autocomplete="off"
+            onkeyup="buscarACS(this)"
+            onclick="mostrarACSs()"
+            onblur="setTimeout(() => { document.getElementById('sugestoesACS').innerHTML = ''; }, 200); this.value = capitalizarTexto(this.value);"
+          >
+        </div>
         <div class="sugestoes" id="sugestoesACS"></div>
       </div>
     </div>
 
     <div class="campo-modal">
-      <label for="cpfACS">CPF do Agente Comunitário de Saúde *</label>
-      <input type="text" id="cpfACS" placeholder="000.000.000-00" maxlength="14" oninput="mascaraCPF(this)">
+      <label for="cpfACS">
+        <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="5" width="20" height="14" rx="2"/>
+          <line x1="6" y1="10" x2="10" y2="10"/>
+          <line x1="6" y1="14" x2="14" y2="14"/>
+        </svg>
+        CPF do Agente Comunitário de Saúde *
+      </label>
+      <div class="input-com-icone">
+        <span class="input-icone-esq" aria-hidden="true">
+          <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="2"/>
+            <circle cx="9" cy="10" r="2"/>
+            <path d="M15 8h2"/>
+            <path d="M15 12h2"/>
+            <path d="M7 16h10"/>
+          </svg>
+        </span>
+        <input type="text" id="cpfACS" placeholder="000.000.000-00" maxlength="14" oninput="mascaraCPF(this)">
+      </div>
     </div>
 
     <div class="botoes-modal">
       <button type="button" class="btn-util" onclick="fecharModalDeclaracao()">Cancelar</button>
-      <button type="button" onclick="gerarDeclaracaoEntrega()">Gerar Declaração</button>
+      <button type="button" onclick="gerarDeclaracaoEntrega()">
+        <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 6 2 18 2 18 9"/>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+          <rect x="6" y="14" width="12" height="8"/>
+        </svg>
+        Gerar Declaração
+      </button>
     </div>
   </div>
 </div>
@@ -2705,7 +3286,7 @@ function mudarTipoReceita(tipo) {
     tabComum.classList.add('active');
     tabEspecial.classList.remove('active');
     tituloForm.textContent = "Gerar Receita Médica Comum";
-    if (btnReceitaBranco) btnReceitaBranco.textContent = "Imprimir Receita Comum em Branco";
+    if (btnReceitaBranco) btnReceitaBranco.innerHTML = `<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Imprimir Receita Comum em Branco`;
     medContainer.classList.remove('esconder-uso-tempo');
     containerOpcaoTipo.style.display = 'none';
     alternarTipoFormulacao('normal');
@@ -2713,7 +3294,7 @@ function mudarTipoReceita(tipo) {
     tabComum.classList.remove('active');
     tabEspecial.classList.add('active');
     tituloForm.textContent = "Gerar Receita Médica Controle Especial";
-    if (btnReceitaBranco) btnReceitaBranco.textContent = "Imprimir Receita Especial em Branco";
+    if (btnReceitaBranco) btnReceitaBranco.innerHTML = `<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Imprimir Receita Especial em Branco`;
     medContainer.classList.add('esconder-uso-tempo');
     containerOpcaoTipo.style.display = 'flex';
     
@@ -3160,7 +3741,7 @@ function buscarMedicamento(input){
   input.classList.remove('campo-invalido');
   atualizarBotaoDeclaracao();
   let termo = input.value.toLowerCase().trim();
-  let box = input.parentElement.querySelector('.sugestoes');
+  let box = input.closest('.auto-wrapper').querySelector('.sugestoes');
   if(termo.length < 2){ box.innerHTML = ''; return; }
   let resultados = obterListaMedicamentosCatalogo().filter(item => item.toLowerCase().includes(termo));
   box.innerHTML = '';
@@ -3187,13 +3768,13 @@ function buscarMedicamento(input){
 
 function buscarPosologia(input){
   let termo = input.value.toLowerCase().trim();
-  let box = input.parentElement.querySelector('.sugestoes');
+  let box = input.closest('.auto-wrapper').querySelector('.sugestoes');
   let resultados = posologias.filter(item => item.toLowerCase().includes(termo));
   renderizarSugestoesPosologia(box, input, resultados);
 }
 
 function mostrarPosologias(input){
-  let box = input.parentElement.querySelector('.sugestoes');
+  let box = input.closest('.auto-wrapper').querySelector('.sugestoes');
   renderizarSugestoesPosologia(box, input, posologias);
 }
 
@@ -3305,46 +3886,96 @@ function addCampos(){
   <div class="grupo">
     <div class="linha-med">
       <div class="auto-wrapper">
-        <input placeholder="Medicamento *" class="nome" autocomplete="off" onkeyup="buscarMedicamento(this)" oninput="atualizarBotaoDeclaracao()" onkeydown="avancarComEnter(event, '.qtd')">
+        <div class="input-com-icone">
+          <span class="input-icone-esq" aria-hidden="true">
+            <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/>
+              <path d="m8.5 8.5 7 7"/>
+            </svg>
+          </span>
+          <input placeholder="Medicamento *" class="nome" autocomplete="off" onkeyup="buscarMedicamento(this)" oninput="atualizarBotaoDeclaracao()" onkeydown="avancarComEnter(event, '.qtd')">
+        </div>
         <div class="sugestoes"></div>
       </div>
-      <input placeholder="Qtd" class="qtd" type="number" onkeydown="avancarComEnter(event, '.forma')">
-      <select class="forma" onchange="toggleOutro(this); atualizarVisibilidadeTipoComprimido(this);" onkeydown="avancarComEnter(event, '.pos')">
-        <option value="">Forma</option>
-        <option value="cps">cps</option>
-        <option value="cap">cap</option>
-        <option value="frasco">frasco</option>
-        <option value="amp">amp</option>
-        <option value="tubo">tubo</option>
-        <option value="sachê">sachê</option>
-        <option value="lata">lata</option>
-        <option value="outros">outros</option>
-      </select>
+      <div class="input-com-icone">
+        <span class="input-icone-esq" aria-hidden="true">
+          <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="9" x2="20" y2="9"/>
+            <line x1="4" y1="15" x2="20" y2="15"/>
+            <line x1="10" y1="3" x2="8" y2="21"/>
+            <line x1="16" y1="3" x2="14" y2="21"/>
+          </svg>
+        </span>
+        <input placeholder="Qtd" class="qtd" type="number" onkeydown="avancarComEnter(event, '.forma')">
+      </div>
+      <div class="input-com-icone">
+        <span class="input-icone-esq" aria-hidden="true">
+          <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+          </svg>
+        </span>
+        <select class="forma" onchange="toggleOutro(this); atualizarVisibilidadeTipoComprimido(this);" onkeydown="avancarComEnter(event, '.pos')">
+          <option value="">Forma</option>
+          <option value="cps">cps</option>
+          <option value="cap">cap</option>
+          <option value="frasco">frasco</option>
+          <option value="amp">amp</option>
+          <option value="tubo">tubo</option>
+          <option value="sachê">sachê</option>
+          <option value="lata">lata</option>
+          <option value="outros">outros</option>
+        </select>
+      </div>
       <button type="button" class="btn-excluir-linha" onclick="removerGrupoMedicamento(this)" title="Excluir item" tabindex="-1">✕</button>
     </div>
     <div class="tipo-comprimido-wrapper">
-      <select class="tipo-comprimido" onkeydown="avancarComEnter(event, '.pos')">
-        <option value="">Selecione 1 tipo de comprimido</option>
-        <option value="Comprimido">Comprimido</option>
-        <option value="Comprimido de liberação prolongada">Comprimido de liberação prolongada</option>
-      </select>
+      <div class="input-com-icone">
+        <span class="input-icone-esq" aria-hidden="true">
+          <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <line x1="8" y1="12" x2="16" y2="12"/>
+          </svg>
+        </span>
+        <select class="tipo-comprimido" onkeydown="avancarComEnter(event, '.pos')">
+          <option value="">Selecione 1 tipo de comprimido</option>
+          <option value="Comprimido">Comprimido</option>
+          <option value="Comprimido de liberação prolongada">Comprimido de liberação prolongada</option>
+        </select>
+      </div>
     </div>
     <div class="outro-wrapper">
       <input placeholder="Digite a forma" class="outroForma" onkeydown="avancarComEnter(event, '.pos')">
     </div>
     <div class="poso">
       <div class="auto-wrapper">
-        <input type="text" class="pos" placeholder="Posologia" autocomplete="off" onkeyup="buscarPosologia(this)" onclick="mostrarPosologias(this)">
+        <div class="input-com-icone">
+          <span class="input-icone-esq" aria-hidden="true">
+            <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </span>
+          <input type="text" class="pos" placeholder="Posologia" autocomplete="off" onkeyup="buscarPosologia(this)" onclick="mostrarPosologias(this)">
+        </div>
         <div class="sugestoes"></div>
       </div>
     </div>
     <div class="uso-tempo-container">
       <label class="radio-group">
         <input type="radio" name="uso_${idUnico}" value="continuo" checked onchange="toggleOpcaoDias(this)">
+        <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"/>
+        </svg>
         Uso Contínuo
       </label>
       <label class="radio-group">
         <input type="radio" name="uso_${idUnico}" value="determinado" onchange="toggleOpcaoDias(this)">
+        <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+          <line x1="16" y1="2" x2="16" y2="6"/>
+          <line x1="8" y1="2" x2="8" y2="6"/>
+          <line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
         Tempo Determinado
       </label>
       <div class="tempo-determinado-input">
