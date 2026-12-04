@@ -367,6 +367,7 @@ body {
   font-size: 16px;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
   box-shadow: 0 4px 14px var(--panel-glow);
+  flex-shrink: 0;
 }
 
 .brand-textos h1 {
@@ -388,7 +389,37 @@ body {
   font-weight: 600;
 }
 
+.aviso-autor-header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 3px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  line-height: 1.25;
+}
+
+.aviso-autor-header svg {
+  color: var(--brand);
+  flex-shrink: 0;
+}
+
 /* SELETOR DE CORES DO CABEÇALHO */
+.seletor-temas-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.label-cor-tema {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
 .seletor-temas {
   display: inline-flex;
   align-items: center;
@@ -572,7 +603,7 @@ body {
 /* LATERAL DO PACIENTE COMPACTA PARA CABER NA TELA SEM SCROLL */
 .painel-paciente-sticky {
   position: sticky;
-  top: 64px;
+  top: 76px;
   padding: 12px 15px;
   animation: painelSurge 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
@@ -1225,36 +1256,6 @@ button:disabled {
   background: var(--danger);
   color: #fff;
   border-color: var(--danger);
-}
-
-/* RODAPÉ INSTITUCIONAL DE DIREITOS AUTORAIS */
-.rodape-sistema {
-  max-width: 1400px;
-  margin: 22px auto 0 auto;
-  padding: 12px 24px;
-}
-
-.rodape-card {
-  background: var(--bg-surface);
-  border: 1.5px solid var(--border-light);
-  border-top: 2.5px solid transparent;
-  border-image: var(--theme-grad) 1;
-  border-radius: 12px;
-  padding: 11px 18px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  text-align: center;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-secondary);
-  box-shadow: var(--shadow-sm);
-}
-
-.rodape-card svg {
-  color: var(--brand);
-  flex-shrink: 0;
 }
 
 /* DOCK FLUTUANTE DE IMPRESSÃO */
@@ -2309,7 +2310,6 @@ button:disabled {
   .topbar-sistema,
   .abas-container,
   .formulario,
-  .rodape-sistema,
   .modal {
     display: none !important;
   }
@@ -2362,6 +2362,14 @@ button:disabled {
           </svg>
           Centro de Saúde III de Reginópolis
         </span>
+        <div class="aviso-autor-header">
+          <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M12 8v4"/>
+            <path d="M12 16h.01"/>
+          </svg>
+          Desenvolvido por João Batista Fiala - A utilização desse sistema sem autorização prévia pode acarretar em problemas judiciais.
+        </div>
       </div>
     </div>
 
@@ -2385,18 +2393,21 @@ button:disabled {
     </div>
 
     <!-- SELETOR DE CORES DA PÁGINA -->
-    <div class="seletor-temas" role="group" aria-label="Cores do tema da página">
-      <button type="button" class="btn-cor-tema" data-cor="arco-iris" title="Arco-Íris (Padrão)" onclick="mudarTemaCor('arco-iris')"></button>
-      <button type="button" class="btn-cor-tema" data-cor="azul-claro" title="Azul Claro" onclick="mudarTemaCor('azul-claro')"></button>
-      <button type="button" class="btn-cor-tema" data-cor="azul-escuro" title="Azul Escuro" onclick="mudarTemaCor('azul-escuro')"></button>
-      <button type="button" class="btn-cor-tema" data-cor="verde" title="Verde" onclick="mudarTemaCor('verde')"></button>
-      <button type="button" class="btn-cor-tema" data-cor="vermelho" title="Vermelho" onclick="mudarTemaCor('vermelho')"></button>
-      <button type="button" class="btn-cor-tema" data-cor="rosa" title="Rosa" onclick="mudarTemaCor('rosa')"></button>
-      <button type="button" class="btn-cor-tema" data-cor="marrom" title="Marrom" onclick="mudarTemaCor('marrom')"></button>
-      <button type="button" class="btn-cor-tema" data-cor="laranja" title="Laranja" onclick="mudarTemaCor('laranja')"></button>
-      <button type="button" class="btn-cor-tema" data-cor="cinza-escuro" title="Cinza Escuro" onclick="mudarTemaCor('cinza-escuro')"></button>
-      <button type="button" class="btn-cor-tema" data-cor="roxo" title="Roxo" onclick="mudarTemaCor('roxo')"></button>
-      <button type="button" class="btn-cor-tema" data-cor="preto" title="Preto (Fundo Escuro / Texto Branco)" onclick="mudarTemaCor('preto')"></button>
+    <div class="seletor-temas-wrapper">
+      <span class="label-cor-tema">Mudar a cor da fonte</span>
+      <div class="seletor-temas" role="group" aria-label="Cores do tema da página">
+        <button type="button" class="btn-cor-tema" data-cor="arco-iris" title="Arco-Íris (Padrão)" onclick="mudarTemaCor('arco-iris')"></button>
+        <button type="button" class="btn-cor-tema" data-cor="azul-claro" title="Azul Claro" onclick="mudarTemaCor('azul-claro')"></button>
+        <button type="button" class="btn-cor-tema" data-cor="azul-escuro" title="Azul Escuro" onclick="mudarTemaCor('azul-escuro')"></button>
+        <button type="button" class="btn-cor-tema" data-cor="verde" title="Verde" onclick="mudarTemaCor('verde')"></button>
+        <button type="button" class="btn-cor-tema" data-cor="vermelho" title="Vermelho" onclick="mudarTemaCor('vermelho')"></button>
+        <button type="button" class="btn-cor-tema" data-cor="rosa" title="Rosa" onclick="mudarTemaCor('rosa')"></button>
+        <button type="button" class="btn-cor-tema" data-cor="marrom" title="Marrom" onclick="mudarTemaCor('marrom')"></button>
+        <button type="button" class="btn-cor-tema" data-cor="laranja" title="Laranja" onclick="mudarTemaCor('laranja')"></button>
+        <button type="button" class="btn-cor-tema" data-cor="cinza-escuro" title="Cinza Escuro" onclick="mudarTemaCor('cinza-escuro')"></button>
+        <button type="button" class="btn-cor-tema" data-cor="roxo" title="Roxo" onclick="mudarTemaCor('roxo')"></button>
+        <button type="button" class="btn-cor-tema" data-cor="preto" title="Preto (Fundo Escuro / Texto Branco)" onclick="mudarTemaCor('preto')"></button>
+      </div>
     </div>
 
     <span class="status-salvamento sincronizando" id="statusSalvamento">⟳ Conectando ao Google Cloud...</span>
@@ -2824,18 +2835,6 @@ button:disabled {
     </main>
 
   </div>
-
-  <!-- RODAPÉ DE DIREITOS AUTORAIS -->
-  <footer class="rodape-sistema">
-    <div class="rodape-card">
-      <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-        <path d="M12 8v4"/>
-        <path d="M12 16h.01"/>
-      </svg>
-      <span>Desenvolvido por João Batista Fiala - A utilização desse sistema sem autorização prévia pode acarretar em problemas judiciais.</span>
-    </div>
-  </footer>
 
   <!-- DOCK FLUTUANTE DE AÇÕES DE IMPRESSÃO -->
   <div class="botoes-principais-impressao">
