@@ -40,6 +40,7 @@
   --theme-header-border: var(--theme-grad);
   --theme-anim-speed: 6s;
 
+  --topbar-bg: rgba(255, 255, 255, 0.94);
   --brand: #7c3aed;
   --brand-hover: #6d28d9;
   --brand-soft: #f5f3ff;
@@ -52,6 +53,7 @@
   --bg-canvas: #f4f6fb;
   --bg-surface: #ffffff;
   --bg-subtle: #f8fafc;
+  --bg-readonly: #f1f5f9;
   --border-light: #e2e8f0;
   --border-strong: #cbd5e1;
   --text-primary: #0f172a;
@@ -205,6 +207,37 @@
   --panel-divider: #ede9fe;
 }
 
+/* TEMA PRETO (FUNDO PRETO E ESCRITA EM BRANCO) */
+[data-tema="preto"] {
+  --theme-grad: linear-gradient(90deg, #52525b, #a1a1aa, #ffffff);
+  --theme-diag: linear-gradient(135deg, #27272a 0%, #3f3f46 50%, #52525b 100%);
+  --theme-soft: rgba(255, 255, 255, 0.08);
+  --theme-title-grad: linear-gradient(90deg, #ffffff, #d4d4d8);
+  --theme-bg-radial: radial-gradient(at 50% 0%, rgba(255, 255, 255, 0.06) 0px, transparent 55%);
+
+  --topbar-bg: rgba(9, 9, 11, 0.94);
+  --brand: #ffffff;
+  --brand-hover: #e4e4e7;
+  --brand-soft: #18181b;
+  --brand-border: #3f3f46;
+  --panel-border: #52525b;
+  --panel-glow: rgba(255, 255, 255, 0.08);
+  --panel-divider: #27272a;
+  --bg-canvas: #000000;
+  --bg-surface: #0d0d10;
+  --bg-subtle: #18181b;
+  --bg-readonly: #121215;
+  --border-light: #27272a;
+  --border-strong: #3f3f46;
+  --text-primary: #ffffff;
+  --text-secondary: #d4d4d8;
+  --text-muted: #71717a;
+  --danger-soft: rgba(225, 29, 72, 0.18);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.75);
+  --shadow-lg: 0 20px 40px -10px rgba(0, 0, 0, 0.85);
+}
+
 @page {
   size: A4 landscape;
   margin: 5mm;
@@ -263,12 +296,12 @@ body {
   background-image: var(--theme-bg-radial);
   color: var(--text-primary);
   min-height: 100vh;
-  transition: background-image 0.3s ease;
+  transition: background-color 0.25s ease, color 0.25s ease, background-image 0.3s ease;
 }
 
 /* TOP BAR / HEADER WORKSPACE */
 .topbar-sistema {
-  background: rgba(255, 255, 255, 0.94);
+  background: var(--topbar-bg);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 2.5px solid transparent;
@@ -363,6 +396,10 @@ body {
   box-shadow: 0 0 0 2px #0f172a, 0 2px 6px rgba(15, 23, 42, 0.35);
 }
 
+[data-tema="preto"] .btn-cor-tema.ativo {
+  box-shadow: 0 0 0 2px #ffffff, 0 2px 8px rgba(255, 255, 255, 0.35);
+}
+
 .btn-cor-tema[data-cor="arco-iris"] {
   background: conic-gradient(from 0deg, #ef4444, #f97316, #eab308, #22c55e, #06b6d4, #3b82f6, #8b5cf6, #ef4444);
 }
@@ -375,6 +412,7 @@ body {
 .btn-cor-tema[data-cor="laranja"] { background: #f97316; }
 .btn-cor-tema[data-cor="cinza-escuro"] { background: #334155; }
 .btn-cor-tema[data-cor="roxo"] { background: #7c3aed; }
+.btn-cor-tema[data-cor="preto"] { background: #000000; }
 
 /* SEGMENTED CONTROL (ABAS) */
 .abas-container {
@@ -405,6 +443,10 @@ body {
 .tab-btn:hover {
   color: var(--text-primary);
   background: rgba(255, 255, 255, 0.75);
+}
+
+[data-tema="preto"] .tab-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .tab-btn.active {
@@ -472,13 +514,13 @@ body {
   padding: 20px;
   position: relative;
   overflow: visible;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 /* EFEITO DE ENTRADA E BARRA SUPERIOR NO PAINEL DE MEDICAMENTOS PRESCRITOS */
 .painel-prescricao-animado {
   animation: painelSurge 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
 }
 
 .painel-prescricao-animado::before {
@@ -645,18 +687,18 @@ input::placeholder {
 
 input:hover:not([readonly]), select:hover {
   border-color: var(--brand);
-  background: #fff;
+  background: var(--bg-surface);
 }
 
 input:focus, select:focus {
   outline: none;
-  background: #fff;
+  background: var(--bg-surface);
   border-color: var(--panel-border);
   box-shadow: 0 0 0 3px var(--panel-glow);
 }
 
 input[readonly] {
-  background: #f1f5f9;
+  background: var(--bg-readonly);
   color: var(--text-secondary);
   border-style: dashed;
   cursor: not-allowed;
@@ -796,7 +838,7 @@ input[readonly] {
   background: var(--bg-surface);
   box-shadow: var(--shadow-sm);
   animation: medCardEnter 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.25s ease;
 }
 
 .grupo::before {
@@ -970,6 +1012,12 @@ button:disabled {
   animation: none !important;
 }
 
+[data-tema="preto"] button:disabled {
+  background: #18181b !important;
+  color: #52525b !important;
+  border-color: #27272a !important;
+}
+
 .btn-add-medicamento {
   width: 100%;
   margin-top: 12px;
@@ -1026,6 +1074,10 @@ button:disabled {
   border: 2px solid var(--panel-border);
   border-radius: 16px;
   box-shadow: 0 18px 36px -8px rgba(15, 23, 42, 0.48);
+}
+
+[data-tema="preto"] .botoes-principais-impressao {
+  background: rgba(9, 9, 11, 0.95);
 }
 
 .btn-imprimir-principal {
@@ -1103,7 +1155,8 @@ button:disabled {
   top: calc(100% + 4px);
   left: 0;
   width: 100%;
-  background: #fff;
+  background: var(--bg-surface);
+  color: var(--text-primary);
   border: 1.5px solid var(--panel-border);
   z-index: 9999;
   max-height: 220px;
@@ -1119,7 +1172,7 @@ button:disabled {
 .item-sugestao {
   padding: 9px 13px;
   cursor: pointer;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--border-light);
   font-size: 13px;
   transition: background 0.12s ease;
 }
@@ -1170,6 +1223,7 @@ button:disabled {
   max-height: 88vh;
   overflow: auto;
   background: var(--bg-surface);
+  color: var(--text-primary);
   border-radius: 20px;
   padding: 26px;
   border: 2px solid var(--panel-border);
@@ -1257,7 +1311,7 @@ button:disabled {
   border-radius: 13px;
   padding: 13px 15px;
   transition: all 0.16s ease;
-  background: #fff;
+  background: var(--bg-surface);
 }
 
 .item-relacao:hover {
@@ -1332,8 +1386,8 @@ button:disabled {
 }
 
 .tag {
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
   border-radius: 999px;
   padding: 4px 10px;
   font-size: 11.5px;
@@ -1360,6 +1414,12 @@ button:disabled {
   background: #ecfdf5;
   border-color: #a7f3d0;
   color: #065f46;
+}
+
+[data-tema="preto"] .tag-data {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: #6ee7b7;
 }
 
 .btn-remover-med {
@@ -1426,6 +1486,7 @@ button:disabled {
   overflow: hidden;
   box-sizing: border-box;
   color: #000;
+  background: #fff;
   font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -2020,7 +2081,8 @@ button:disabled {
   html, body {
     width: 100%;
     height: auto;
-    background: #fff;
+    background: #fff !important;
+    color: #000 !important;
     padding: 0;
     margin: 0;
     -webkit-print-color-adjust: exact;
@@ -2072,7 +2134,7 @@ button:disabled {
     </div>
 
     <!-- SELETOR DE CORES DA PÁGINA -->
-    <div class="seletor-temas" role="group" aria-label="Cores do tema da página">
+    <div class="seletor-temas" role="group" aria-label="Cores do tema da página"> Escolha a cor da página
       <button type="button" class="btn-cor-tema" data-cor="arco-iris" title="Arco-Íris (Padrão)" onclick="mudarTemaCor('arco-iris')"></button>
       <button type="button" class="btn-cor-tema" data-cor="azul-claro" title="Azul Claro" onclick="mudarTemaCor('azul-claro')"></button>
       <button type="button" class="btn-cor-tema" data-cor="azul-escuro" title="Azul Escuro" onclick="mudarTemaCor('azul-escuro')"></button>
@@ -2083,6 +2145,7 @@ button:disabled {
       <button type="button" class="btn-cor-tema" data-cor="laranja" title="Laranja" onclick="mudarTemaCor('laranja')"></button>
       <button type="button" class="btn-cor-tema" data-cor="cinza-escuro" title="Cinza Escuro" onclick="mudarTemaCor('cinza-escuro')"></button>
       <button type="button" class="btn-cor-tema" data-cor="roxo" title="Roxo" onclick="mudarTemaCor('roxo')"></button>
+      <button type="button" class="btn-cor-tema" data-cor="preto" title="Preto (Fundo Escuro / Texto Branco)" onclick="mudarTemaCor('preto')"></button>
     </div>
 
     <span class="status-salvamento sincronizando" id="statusSalvamento">⟳ Conectando ao Google Cloud...</span>
@@ -2368,7 +2431,8 @@ const TEMAS_DISPONIVEIS = [
   'marrom',
   'laranja',
   'cinza-escuro',
-  'roxo'
+  'roxo',
+  'preto'
 ];
 
 function mudarTemaCor(cor) {
@@ -2726,7 +2790,7 @@ function renderizarSugestoesACS(lista) {
   lista.forEach(item => {
     let div = document.createElement('div');
     div.className = 'item-sugestao';
-    let cpfHtml = item.cpf ? `<div style="color: #475569; font-size: 11.5px; margin-top: 2px;">${item.cpf}</div>` : '';
+    let cpfHtml = item.cpf ? `<div style="color: var(--text-secondary); font-size: 11.5px; margin-top: 2px;">${item.cpf}</div>` : '';
     div.innerHTML = `<strong>${item.nome}</strong>${cpfHtml}`;
     div.onclick = function() {
       document.getElementById('nomeACS').value = item.nome;
@@ -3062,7 +3126,7 @@ function renderizarSugestoesPaciente(lista){
     let div = document.createElement('div');
     div.className = 'item-sugestao';
     
-    let cpfHtml = item.cpf ? `<div style="color: #475569; font-size: 11.5px; margin-top: 2px;">${item.cpf}</div>` : '';
+    let cpfHtml = item.cpf ? `<div style="color: var(--text-secondary); font-size: 11.5px; margin-top: 2px;">${item.cpf}</div>` : '';
     div.innerHTML = `<strong>${item.nome || ''}</strong>${cpfHtml}`;
 
     div.onclick = function(){
