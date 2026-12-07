@@ -5947,6 +5947,13 @@ function imprimirEmBranco() {
   let paciente = document.getElementById('paciente').value.trim();
   let cpf = document.getElementById('rg').value.trim();
   let endereco = document.getElementById('endereco').value.trim();
+  let rua = document.getElementById('buscaRua').value.trim();
+  let numero = document.getElementById('numero').value.trim();
+  let bairro = document.getElementById('bairro').value.trim();
+  let endComprador = [rua ? (numero ? `${rua}, ${numero}` : rua) : '', bairro].filter(Boolean).join(' - ') || endereco;
+  let cidade = document.getElementById('cidade').value.trim();
+  let uf = document.getElementById('uf').value.trim();
+  let telefone = document.getElementById('telefone').value.trim();
   let data = dataAtualExtenso();
   let print = document.getElementById('printArea');
   print.innerHTML = '';
@@ -6041,13 +6048,13 @@ function imprimirEmBranco() {
           <div class="bloco">
             <b>IDENTIFICAÇÃO DO COMPRADOR</b>
             <div class="linha-inline">
-              <div class="campo">Nome:<div class="traco"></div></div>
-              <div class="campo">Ident:<div class="traco"></div></div>
+              <div class="campo">Nome:<div class="traco">${paciente}</div></div>
+              <div class="campo">CPF:<div class="traco">${cpf}</div></div>
               <div class="campo">Org. Emissor:<div class="traco"></div></div>
-              <div class="campo">End:<div class="traco"></div></div>
-              <div class="campo">Cidade:<div class="traco"></div></div>
-              <div class="campo">UF:<div class="traco"></div></div>
-              <div class="campo">Telefone:<div class="traco"></div></div>
+              <div class="campo">End:<div class="traco">${endComprador}</div></div>
+              <div class="campo">Cidade:<div class="traco">${cidade}</div></div>
+              <div class="campo">UF:<div class="traco">${uf}</div></div>
+              <div class="campo">Telefone:<div class="traco">${telefone}</div></div>
             </div>
           </div>
           <div class="bloco">
@@ -6093,9 +6100,16 @@ async function imprimir(){
   atualizarEndereco();
   await salvarPaciente(true);
 
-  let paciente = document.getElementById('paciente').value;
-  let cpf = document.getElementById('rg').value;
-  let endereco = document.getElementById('endereco').value;
+  let paciente = document.getElementById('paciente').value.trim();
+  let cpf = document.getElementById('rg').value.trim();
+  let endereco = document.getElementById('endereco').value.trim();
+  let rua = document.getElementById('buscaRua').value.trim();
+  let numero = document.getElementById('numero').value.trim();
+  let bairro = document.getElementById('bairro').value.trim();
+  let endComprador = [rua ? (numero ? `${rua}, ${numero}` : rua) : '', bairro].filter(Boolean).join(' - ') || endereco;
+  let cidade = document.getElementById('cidade').value.trim();
+  let uf = document.getElementById('uf').value.trim();
+  let telefone = document.getElementById('telefone').value.trim();
   let data = dataAtualExtenso();
   let print = document.getElementById('printArea');
   print.innerHTML = '';
@@ -6156,13 +6170,13 @@ async function imprimir(){
           <div class="bloco">
             <b>IDENTIFICAÇÃO DO COMPRADOR</b>
             <div class="linha-inline">
-              <div class="campo">Nome:<div class="traco"></div></div>
-              <div class="campo">Ident:<div class="traco"></div></div>
+              <div class="campo">Nome:<div class="traco">${paciente}</div></div>
+              <div class="campo">CPF:<div class="traco">${cpf}</div></div>
               <div class="campo">Org. Emissor:<div class="traco"></div></div>
-              <div class="campo">End:<div class="traco"></div></div>
-              <div class="campo">Cidade:<div class="traco"></div></div>
-              <div class="campo">UF:<div class="traco"></div></div>
-              <div class="campo">Telefone:<div class="traco"></div></div>
+              <div class="campo">End:<div class="traco">${endComprador}</div></div>
+              <div class="campo">Cidade:<div class="traco">${cidade}</div></div>
+              <div class="campo">UF:<div class="traco">${uf}</div></div>
+              <div class="campo">Telefone:<div class="traco">${telefone}</div></div>
             </div>
           </div>
           <div class="bloco">
@@ -6332,13 +6346,13 @@ async function imprimir(){
             <div class="bloco">
               <b>IDENTIFICAÇÃO DO COMPRADOR</b>
               <div class="linha-inline">
-                <div class="campo">Nome:<div class="traco"></div></div>
-                <div class="campo">Ident:<div class="traco"></div></div>
+                <div class="campo">Nome:<div class="traco">${paciente}</div></div>
+                <div class="campo">CPF:<div class="traco">${cpf}</div></div>
                 <div class="campo">Org. Emissor:<div class="traco"></div></div>
-                <div class="campo">End:<div class="traco"></div></div>
-                <div class="campo">Cidade:<div class="traco"></div></div>
-                <div class="campo">UF:<div class="traco"></div></div>
-                <div class="campo">Telefone:<div class="traco"></div></div>
+                <div class="campo">End:<div class="traco">${endComprador}</div></div>
+                <div class="campo">Cidade:<div class="traco">${cidade}</div></div>
+                <div class="campo">UF:<div class="traco">${uf}</div></div>
+                <div class="campo">Telefone:<div class="traco">${telefone}</div></div>
               </div>
             </div>
             <div class="bloco">
