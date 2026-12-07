@@ -238,6 +238,7 @@
   --shadow-lg: 0 20px 40px -10px rgba(0, 0, 0, 0.85);
 }
 
+/* CONFIGURAÇÕES DE PÁGINA DE IMPRESSÃO DINÂMICAS */
 @page {
   size: A4 landscape;
   margin: 5mm;
@@ -333,16 +334,16 @@ body {
   position: sticky;
   top: 0;
   z-index: 1000;
-  padding: 9px 24px;
+  padding: 9px 20px;
 }
 
 .topbar-inner {
-  max-width: 1400px;
+  max-width: 1460px;
   margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 
@@ -405,16 +406,104 @@ body {
   flex-shrink: 0;
 }
 
+/* NAVEGAÇÃO PRINCIPAL ENTRE MÓDULOS (RECEITUÁRIO E SOLICITAÇÃO DE EXAMES) */
+.modulos-nav-container {
+  display: inline-flex;
+  background: var(--bg-subtle);
+  border: 2px solid var(--panel-border);
+  padding: 3px;
+  border-radius: 12px;
+  gap: 4px;
+  box-shadow: 0 2px 10px var(--panel-glow);
+}
+
+.btn-modulo-nav {
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 800;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.btn-modulo-nav:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.8);
+}
+
+[data-tema="preto"] .btn-modulo-nav:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.btn-modulo-nav.active {
+  background: var(--theme-diag);
+  background-size: 200% 200%;
+  animation: rainbowFlow 5s ease infinite;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 3px 10px var(--panel-glow);
+}
+
+/* SEGMENTED CONTROL (ABAS RECEITA COMUM / ESPECIAL) */
+.abas-container {
+  display: inline-flex;
+  background: var(--theme-soft);
+  border: 1.5px solid var(--border-strong);
+  padding: 3px;
+  border-radius: 11px;
+  gap: 4px;
+  margin: 0;
+}
+
+.tab-btn {
+  padding: 6px 13px;
+  font-size: 12.5px;
+  font-weight: 700;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tab-btn:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.75);
+}
+
+[data-tema="preto"] .tab-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.tab-btn.active {
+  background: var(--theme-diag);
+  background-size: 200% 200%;
+  animation: rainbowFlow 5s ease infinite;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 3px 10px var(--panel-glow);
+}
+
 /* SELETOR DE CORES DO CABEÇALHO */
 .seletor-temas-wrapper {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   flex-wrap: wrap;
 }
 
 .label-cor-tema {
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
   color: var(--text-secondary);
   white-space: nowrap;
@@ -423,17 +512,17 @@ body {
 .seletor-temas {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   background: var(--bg-subtle);
   border: 1.5px solid var(--border-light);
-  padding: 5px 10px;
+  padding: 4px 8px;
   border-radius: 999px;
 }
 
 .btn-cor-tema {
-  width: 19px;
-  height: 19px;
-  min-width: 19px;
+  width: 17px;
+  height: 17px;
+  min-width: 17px;
   padding: 0 !important;
   border-radius: 50% !important;
   border: 2px solid #ffffff !important;
@@ -471,56 +560,62 @@ body {
 .btn-cor-tema[data-cor="roxo"] { background: #7c3aed; }
 .btn-cor-tema[data-cor="preto"] { background: #000000; }
 
-/* SEGMENTED CONTROL (ABAS) */
-.abas-container {
-  display: inline-flex;
-  background: var(--theme-soft);
-  border: 1.5px solid var(--border-strong);
-  padding: 3px;
-  border-radius: 11px;
-  gap: 4px;
-  margin: 0;
-}
-
-.tab-btn {
-  padding: 7px 15px;
-  font-size: 13px;
-  font-weight: 700;
-  border: none;
-  background: transparent;
-  color: var(--text-secondary);
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.22s ease;
+/* BARRA DE USUÁRIO LOGADO (ACS) + BOTÃO SAIR */
+.usuario-logado-bar {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
+  background: var(--brand-soft);
+  border: 1.5px solid var(--brand-border);
+  padding: 4px 10px;
+  border-radius: 999px;
 }
 
-.tab-btn:hover {
-  color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.75);
+.usuario-logado-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
 }
 
-[data-tema="preto"] .tab-btn:hover {
-  background: rgba(255, 255, 255, 0.12);
+.usuario-logado-nome {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--brand);
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 
-.tab-btn.active {
-  background: var(--theme-diag);
-  background-size: 200% 200%;
-  animation: rainbowFlow 5s ease infinite;
-  color: #fff;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
-  box-shadow: 0 3px 10px var(--panel-glow);
+.usuario-logado-cpf {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.btn-sair-sistema {
+  background: var(--danger-soft) !important;
+  color: var(--danger) !important;
+  border: 1px solid #fecdd3 !important;
+  padding: 4px 10px !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  border-radius: 999px !important;
+  animation: none !important;
+  box-shadow: none !important;
+}
+
+.btn-sair-sistema:hover {
+  background: var(--danger) !important;
+  color: #ffffff !important;
+  border-color: var(--danger) !important;
 }
 
 .status-salvamento {
-  font-size: 11.5px;
+  font-size: 11px;
   color: #065f46;
   background: #ecfdf5;
   border: 1px solid #6ee7b7;
-  padding: 4px 11px;
+  padding: 4px 10px;
   border-radius: 999px;
   font-weight: 600;
   transition: all 0.3s ease;
@@ -544,9 +639,9 @@ body {
 
 /* WORKSPACE SPLIT-VIEW */
 .formulario {
-  max-width: 1400px;
+  max-width: 1460px;
   margin: 12px auto;
-  padding: 0 24px;
+  padding: 0 20px;
   background: transparent;
   box-shadow: none;
   border: none;
@@ -577,7 +672,7 @@ body {
   transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-/* EFEITO DE ENTRADA E BARRA SUPERIOR NO PAINEL DE MEDICAMENTOS PRESCRITOS */
+/* EFEITO DE ENTRADA E BARRA SUPERIOR NO PAINEL DIREITO */
 .painel-prescricao-animado {
   animation: painelSurge 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
@@ -600,7 +695,7 @@ body {
   box-shadow: 0 0 0 4px var(--panel-glow), 0 16px 36px -6px var(--panel-glow);
 }
 
-/* LATERAL DO PACIENTE COMPACTA PARA CABER NA TELA SEM SCROLL */
+/* LATERAL DO PACIENTE COMPACTA */
 .painel-paciente-sticky {
   position: sticky;
   top: 76px;
@@ -735,6 +830,34 @@ body {
   opacity: 0.9;
 }
 
+/* CAMPOS EXCLUSIVOS DE EXAMES NA FICHA DO PACIENTE */
+.campo-exame-only {
+  display: none;
+}
+
+body.modo-modulo-exames .campo-exame-only {
+  display: flex;
+}
+
+.alerta-dados-faltantes {
+  display: none;
+  grid-column: span 6;
+  background: var(--brand-soft);
+  border: 1.5px dashed var(--panel-border);
+  border-radius: 9px;
+  padding: 6px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--brand);
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+body.modo-modulo-exames .alerta-dados-faltantes.visivel {
+  display: flex;
+}
+
 /* INPUT COM ÍCONE LATERAL INTUITIVO */
 .input-com-icone {
   position: relative;
@@ -770,7 +893,7 @@ body {
   .grid {
     grid-template-columns: 1fr;
   }
-  .col-full, .col-half, .col-2 {
+  .col-full, .col-half, .col-2, .alerta-dados-faltantes {
     grid-column: span 1;
   }
   .linha-med {
@@ -778,7 +901,7 @@ body {
   }
 }
 
-input, select {
+input, select, textarea {
   width: 100%;
   padding: 9px 12px;
   border: 1.5px solid var(--border-light);
@@ -798,17 +921,17 @@ input, select {
   border-radius: 8px;
 }
 
-input::placeholder {
+input::placeholder, textarea::placeholder {
   color: var(--text-muted);
   font-weight: 400;
 }
 
-input:hover:not([readonly]), select:hover {
+input:hover:not([readonly]), select:hover, textarea:hover {
   border-color: var(--brand);
   background: var(--bg-surface);
 }
 
-input:focus, select:focus {
+input:focus, select:focus, textarea:focus {
   outline: none;
   background: var(--bg-surface);
   border-color: var(--panel-border);
@@ -837,7 +960,8 @@ input[readonly] {
   border-top: 1px solid var(--panel-divider);
 }
 
-#btnMedicamentos {
+#btnMedicamentos,
+#btnHistoricoExamesPaciente {
   grid-column: span 2;
   background: var(--theme-diag);
   background-size: 200% 200%;
@@ -855,7 +979,8 @@ input[readonly] {
   gap: 7px;
 }
 
-#btnMedicamentos:hover:not(:disabled) {
+#btnMedicamentos:hover:not(:disabled),
+#btnHistoricoExamesPaciente:hover:not(:disabled) {
   filter: brightness(1.06);
   box-shadow: 0 5px 14px var(--panel-glow);
 }
@@ -880,7 +1005,7 @@ input[readonly] {
   filter: brightness(0.97);
 }
 
-/* PAINEL DIREITO: PRESCRIÇÃO E CABEÇALHO DO PAINEL DE MEDICAMENTOS */
+/* PAINEL DIREITO: PRESCRIÇÃO E CABEÇALHO DO PAINEL */
 .prescricao-topbar {
   display: flex;
   align-items: center;
@@ -906,7 +1031,7 @@ input[readonly] {
   color: var(--text-primary);
 }
 
-/* CABEÇALHO DEDICADO DO PAINEL DE MEDICAMENTOS DO PACIENTE */
+/* CABEÇALHO DEDICADO DO PAINEL DE MEDICAMENTOS / EXAMES DO PACIENTE */
 .cabecalho-painel-medicamentos {
   display: flex;
   align-items: center;
@@ -1061,7 +1186,6 @@ input[readonly] {
   transition: transform 0.2s ease;
 }
 
-/* Sequência das 7 cores do arco-íris ativa exclusivamente no tema Arco-Íris */
 [data-tema="arco-iris"] .grupo:nth-child(7n+1)::before { background: #ef4444; box-shadow: 0 2px 6px rgba(239, 68, 68, 0.35); }
 [data-tema="arco-iris"] .grupo:nth-child(7n+2)::before { background: #f97316; box-shadow: 0 2px 6px rgba(249, 115, 22, 0.35); }
 [data-tema="arco-iris"] .grupo:nth-child(7n+3)::before { background: #eab308; box-shadow: 0 2px 6px rgba(234, 179, 8, 0.35); }
@@ -1177,6 +1301,182 @@ input[readonly] {
 
 .esconder-uso-tempo .uso-tempo-container {
   display: none !important;
+}
+
+/* =========================================
+   ESTILOS DA ÁREA DE SOLICITAÇÃO DE EXAMES
+   (ALINHADOS AO TEMA DO RECEITUÁRIO)
+========================================= */
+.grid-justificativa-exames {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+@media (max-width: 700px) {
+  .grid-justificativa-exames {
+    grid-template-columns: 1fr;
+  }
+}
+
+.secao-procedimentos-principal {
+  background: var(--bg-subtle);
+  border: 1.5px solid var(--brand-border);
+  border-radius: 14px;
+  padding: 16px;
+  transition: all 0.3s ease;
+}
+
+.secao-procedimentos-principal.tela-cheia {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  z-index: 9999;
+  background: var(--bg-surface);
+  border: 2px solid var(--panel-border);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  max-width: 1180px !important;
+  margin: auto !important;
+}
+
+.secao-procedimentos-principal.tela-cheia .lista-procedimentos-grid {
+  flex-grow: 1;
+  max-height: none !important;
+  height: calc(100vh - 235px);
+}
+
+.topo-secao-proc {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.adicionar-novo-container {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.adicionar-novo-container input {
+  flex-grow: 1;
+  text-transform: uppercase;
+  background: var(--bg-surface);
+}
+
+.busca-procedimentos-container {
+  margin-bottom: 12px;
+}
+
+.busca-procedimentos-container input {
+  width: 100%;
+  background: var(--bg-surface);
+}
+
+.lista-procedimentos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  max-height: 440px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-light);
+  border-radius: 12px;
+  padding: 12px;
+  align-content: start;
+}
+
+@media (max-width: 900px) {
+  .lista-procedimentos-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .lista-procedimentos-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.item-checkbox {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  font-size: 13px;
+  border-radius: 9px;
+  transition: all 0.18s ease;
+  background: var(--bg-subtle);
+  border: 1.5px solid var(--border-light);
+  overflow: hidden;
+  height: 40px;
+}
+
+.item-checkbox:hover {
+  border-color: var(--brand);
+  background: var(--theme-soft);
+}
+
+.item-checkbox:has(input:checked) {
+  border-color: var(--panel-border);
+  background: var(--brand-soft);
+  box-shadow: 0 2px 8px var(--panel-glow);
+}
+
+.info-check-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  flex-grow: 1;
+}
+
+.item-checkbox input {
+  cursor: pointer;
+  accent-color: var(--brand);
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.item-checkbox label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-bottom: 0;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  flex-grow: 1;
+  font-size: 12.5px;
+}
+
+.btn-excluir-proc {
+  background: transparent !important;
+  border: none !important;
+  color: var(--text-muted) !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  cursor: pointer;
+  padding: 0 4px !important;
+  margin-top: 0;
+  box-shadow: none !important;
+  animation: none !important;
+  transition: color 0.2s;
+  flex-shrink: 0;
+}
+
+.btn-excluir-proc:hover {
+  color: var(--danger) !important;
+  transform: none !important;
 }
 
 /* BOTÕES GERAIS */
@@ -1421,8 +1721,19 @@ button:disabled {
   padding: 20px;
 }
 
+.modal.segundo-nivel {
+  z-index: 100050;
+  background: rgba(15, 23, 42, 0.72);
+}
+
+.modal.login-overlay {
+  z-index: 200000;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(10px);
+}
+
 .modal-content {
-  width: 780px;
+  width: 820px;
   max-width: 100%;
   max-height: 88vh;
   overflow: auto;
@@ -1442,6 +1753,7 @@ button:disabled {
   margin-bottom: 16px;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--panel-divider);
+  gap: 10px;
 }
 
 .modal-header-titulo {
@@ -1635,10 +1947,23 @@ button:disabled {
   color: #065f46;
 }
 
+.tag-acs {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1d4ed8;
+  font-weight: 700;
+}
+
 [data-tema="preto"] .tag-data {
   background: rgba(16, 185, 129, 0.16);
   border-color: rgba(16, 185, 129, 0.35);
   color: #6ee7b7;
+}
+
+[data-tema="preto"] .tag-acs {
+  background: rgba(59, 130, 246, 0.18);
+  border-color: rgba(59, 130, 246, 0.38);
+  color: #93c5fd;
 }
 
 .btn-remover-med {
@@ -1665,6 +1990,76 @@ button:disabled {
   margin-top: 20px;
   padding-top: 14px;
   border-top: 1px solid var(--panel-divider);
+}
+
+/* TABELA DE HISTÓRICO DE EXAMES NO MODAL */
+.tabela-historico {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.tabela-historico th {
+  text-align: left;
+  padding: 10px 12px;
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-weight: 800;
+  border-bottom: 2px solid var(--border-strong);
+}
+
+.tabela-historico td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+
+.tabela-historico tr:hover td {
+  background: var(--theme-soft);
+}
+
+.resumo-exames-celula {
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+.acoes-linha-historico {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.lista-exames-detalhe {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lista-exames-detalhe li {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-left: 4px solid var(--panel-border);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.info-extra-historico {
+  margin-top: 14px;
+  padding: 12px;
+  background: var(--brand-soft);
+  border: 1px solid var(--brand-border);
+  border-radius: 10px;
+  font-size: 12.5px;
+  color: var(--text-primary);
+  line-height: 1.5;
 }
 
 /* =========================================
@@ -2296,6 +2691,207 @@ button:disabled {
   margin-top: 24px;
 }
 
+/* =========================================
+   MODELO 4: IMPRESSÃO DE SOLICITAÇÃO DE EXAMES
+   (IDÊNTICO AO FORMULÁRIO OFICIAL A4 RETRATO)
+========================================= */
+.pagina-exame {
+  width: 210mm;
+  height: 297mm;
+  padding: 8mm 10mm 10mm 10mm;
+  overflow: hidden;
+  position: relative;
+  page-break-after: always;
+  background: #ffffff;
+  color: #000000;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  box-sizing: border-box;
+}
+
+.pagina-exame:last-child {
+  page-break-after: auto;
+}
+
+.pagina-exame .topo {
+  border-bottom: 2px solid #000;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+}
+
+.pagina-exame .topo-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.pagina-exame .logo {
+  width: 90px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.pagina-exame .logo img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  display: block;
+}
+
+.pagina-exame .cabecalho-direita {
+  text-align: left;
+  font-size: 11px;
+  line-height: 1.3;
+  font-weight: 500;
+}
+
+.pagina-exame .titulo {
+  text-align: center;
+  font-size: 21px;
+  margin: 10px 0 14px;
+  font-weight: bold;
+}
+
+.pagina-exame .secao-titulo {
+  font-size: 13px;
+  font-weight: bold;
+  margin-top: 4px;
+  border-bottom: 1px solid #000;
+  padding-bottom: 3px;
+  margin-bottom: 5px;
+}
+
+.pagina-exame .tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+.pagina-exame .tabela td {
+  border: 1.5px solid #000000;
+  padding: 4px 5px;
+  vertical-align: top;
+}
+
+.pagina-exame .campo-nome-impressao {
+  background-color: #e2e8f0 !important;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+.pagina-exame .campo-nome-impressao .valor {
+  font-weight: bold !important;
+  font-size: 12px !important;
+}
+
+.pagina-exame .label {
+  font-size: 9px;
+  color: #000000;
+  margin-bottom: 2px;
+}
+
+.pagina-exame .valor {
+  font-size: 11px;
+  font-weight: 500;
+  color: #000000;
+}
+
+.pagina-exame .procedimentos {
+  margin-top: 8px;
+  min-height: 330px;
+}
+
+.pagina-exame .procedimentos ol {
+  margin: 0;
+  padding-left: 22px;
+}
+
+.pagina-exame .procedimentos li {
+  margin-bottom: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.pagina-exame .bloco-justificativa {
+  margin-top: 14px;
+}
+
+.pagina-exame .titulo-justificativa {
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 4px;
+  border-bottom: 1px solid #000000;
+  padding-bottom: 2px;
+}
+
+.pagina-exame .caixa-justificativa {
+  border: 1.5px solid #000000;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.pagina-exame .linha-cabecalho {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.pagina-exame .titulo-box {
+  padding: 6px 8px 2px 8px;
+  font-size: 11px;
+  font-weight: bold;
+  text-align: left;
+  border-bottom: 1.5px solid #000000;
+}
+
+.pagina-exame .titulo-box:first-child,
+.pagina-exame .texto-box:first-child {
+  border-right: 1.5px solid #000000;
+}
+
+.pagina-exame .linha-conteudo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 70px;
+}
+
+.pagina-exame .texto-box {
+  padding: 4px 8px 8px 8px;
+  font-size: 11px;
+  line-height: 1.3;
+  text-align: left;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.pagina-exame .rodape {
+  position: absolute;
+  left: 10mm;
+  right: 10mm;
+  bottom: 12mm;
+  text-align: center;
+}
+
+.pagina-exame .linha-signature {
+  width: 300px;
+  border-top: 1px solid #000;
+  margin: 0 auto 5px auto;
+}
+
+.pagina-exame .assinatura {
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.pagina-exame .data-extenso {
+  margin-top: 5px;
+  font-size: 11px;
+  color: #000000;
+}
+
 @media print {
   html, body {
     width: 100%;
@@ -2330,18 +2926,136 @@ button:disabled {
   .declaracao-folha {
     height: 196mm;
   }
+  body.imprimindo-exame {
+    width: 210mm;
+    height: 297mm;
+    zoom: 0.96;
+  }
+  body.imprimindo-exame * {
+    color: #000000 !important;
+    border-color: #000000 !important;
+  }
+  .pagina-exame {
+    page-break-after: always;
+    break-after: page;
+  }
+  .pagina-exame:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
+</style>
+<style id="estiloOrientacaoImpressao">
+@page {
+  size: A4 landscape;
+  margin: 5mm;
 }
 </style>
 </head>
 
 <body>
 
+<!-- MODAL DE LOGIN DO AGENTE COMUNITÁRIO DE SAÚDE (ACS) -->
+<div class="modal login-overlay" id="modalLoginACS">
+  <div class="modal-content" style="width: 480px;">
+    <div class="modal-header">
+      <div class="modal-header-titulo">
+        <div class="cabecalho-med-ilustracao" aria-hidden="true">
+          <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M12 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+            <path d="M7 18a5 5 0 0 1 10 0"/>
+          </svg>
+        </div>
+        <div>
+          <h2>Identificação do ACS (Login)</h2>
+          <div style="font-size: 12px; font-weight: 600; color: var(--text-secondary);">Centro de Saúde III de Reginópolis</div>
+        </div>
+      </div>
+    </div>
+
+    <p style="font-size: 13px; color: var(--text-secondary); margin-top: 0; margin-bottom: 16px; line-height: 1.5;">
+      Informe seu <strong>Nome Completo</strong> e <strong>CPF</strong> para iniciar a sessão no sistema. Seus dados ficarão salvos neste computador até você clicar em <em>Sair</em>.
+    </p>
+
+    <div class="campo-modal">
+      <label for="loginNomeACS">
+        <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+        Nome Completo do ACS *
+      </label>
+      <div class="auto-wrapper">
+        <div class="input-com-icone">
+          <span class="input-icone-esq" aria-hidden="true">
+            <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </span>
+          <input
+            type="text"
+            id="loginNomeACS"
+            placeholder="Digite seu nome completo ou selecione..."
+            autocomplete="off"
+            onkeyup="buscarACSLogin(this)"
+            onclick="mostrarACSsLogin()"
+            onblur="setTimeout(() => { const b = document.getElementById('sugestoesACSLogin'); if (b) b.innerHTML = ''; }, 200); this.value = capitalizarTexto(this.value);"
+          >
+        </div>
+        <div class="sugestoes" id="sugestoesACSLogin"></div>
+      </div>
+    </div>
+
+    <div class="campo-modal">
+      <label for="loginCpfACS">
+        <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="5" width="20" height="14" rx="2"/>
+          <line x1="6" y1="10" x2="10" y2="10"/>
+          <line x1="6" y1="14" x2="14" y2="14"/>
+        </svg>
+        CPF do ACS *
+      </label>
+      <div class="input-com-icone">
+        <span class="input-icone-esq" aria-hidden="true">
+          <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="2"/>
+            <circle cx="9" cy="10" r="2"/>
+            <path d="M15 8h2"/>
+            <path d="M15 12h2"/>
+            <path d="M7 16h10"/>
+          </svg>
+        </span>
+        <input
+          type="text"
+          id="loginCpfACS"
+          placeholder="000.000.000-00"
+          maxlength="14"
+          oninput="mascaraCPF(this)"
+          onkeydown="if(event.key==='Enter'){ realizarLoginACS(); }"
+        >
+      </div>
+    </div>
+
+    <div class="botoes-modal" style="justify-content: stretch;">
+      <button type="button" style="width: 100%; padding: 12px; font-size: 14px;" onclick="realizarLoginACS()">
+        <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+          <polyline points="10 17 15 12 10 7"/>
+          <line x1="15" y1="12" x2="3" y2="12"/>
+        </svg>
+        Entrar no Sistema
+      </button>
+    </div>
+  </div>
+</div>
+
 <!-- BARRA SUPERIOR FIXA -->
 <header class="topbar-sistema">
   <div class="topbar-inner">
     <div class="brand-identidade">
       <div class="brand-logo-badge" title="Sistema de Receituário Médico JBF">
-        <!-- Ícone Prontuário + Cruz Médica -->
         <svg class="ico-svg-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M9 3h6a2 2 0 0 1 2 2v1H7V5a2 2 0 0 1 2-2z"/>
           <path d="M7 6H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-2"/>
@@ -2373,7 +3087,27 @@ button:disabled {
       </div>
     </div>
 
-    <div class="abas-container">
+    <!-- BOTÕES DE DIRECIONAMENTO ENTRE PÁGINAS (RECEITUÁRIO E SOLICITAÇÃO DE EXAMES) -->
+    <nav class="modulos-nav-container" aria-label="Módulos do sistema">
+      <button type="button" id="btnNavReceituario" class="btn-modulo-nav active" onclick="alternarModuloSistema('receituario')">
+        <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/>
+          <path d="m8.5 8.5 7 7"/>
+        </svg>
+        Receituário Médico
+      </button>
+      <button type="button" id="btnNavExames" class="btn-modulo-nav" onclick="alternarModuloSistema('exames')">
+        <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 3h6"/>
+          <path d="M10 9h4"/>
+          <path d="M10 3v6l-4 11a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1L14 9V3"/>
+        </svg>
+        Solicitação de Exames
+      </button>
+    </nav>
+
+    <!-- ABAS RECEITA COMUM / ESPECIAL (VISÍVEL NO MÓDULO RECEITUÁRIO) -->
+    <div class="abas-container" id="abasReceituarioContainer">
       <button type="button" id="tabComum" class="tab-btn active" onclick="mudarTipoReceita('comum')">
         <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
@@ -2394,7 +3128,7 @@ button:disabled {
 
     <!-- SELETOR DE CORES DA PÁGINA -->
     <div class="seletor-temas-wrapper">
-      <span class="label-cor-tema">Mudar a cor da fonte</span>
+      <span class="label-cor-tema">Cor:</span>
       <div class="seletor-temas" role="group" aria-label="Cores do tema da página">
         <button type="button" class="btn-cor-tema" data-cor="arco-iris" title="Arco-Íris (Padrão)" onclick="mudarTemaCor('arco-iris')"></button>
         <button type="button" class="btn-cor-tema" data-cor="azul-claro" title="Azul Claro" onclick="mudarTemaCor('azul-claro')"></button>
@@ -2410,6 +3144,17 @@ button:disabled {
       </div>
     </div>
 
+    <!-- IDENTIFICAÇÃO DO USUÁRIO ACS LOGADO + BOTÃO SAIR -->
+    <div class="usuario-logado-bar" id="barraUsuarioLogado" style="display: none;">
+      <div class="usuario-logado-info">
+        <span class="usuario-logado-nome" id="headerAcsNome">ACS: ---</span>
+        <span class="usuario-logado-cpf" id="headerAcsCpf">CPF: ---</span>
+      </div>
+      <button type="button" class="btn-sair-sistema" onclick="sairDoSistema()" title="Sair e trocar de usuário ACS">
+        Sair
+      </button>
+    </div>
+
     <span class="status-salvamento sincronizando" id="statusSalvamento">⟳ Conectando ao Google Cloud...</span>
   </div>
 </header>
@@ -2418,7 +3163,7 @@ button:disabled {
 <div class="formulario">
   <div class="workspace-grid">
 
-    <!-- COLUNA ESQUERDA: FICHA DO PACIENTE COMPACTA -->
+    <!-- COLUNA ESQUERDA: FICHA DO PACIENTE COMPACTA (COMPARTILHADA ENTRE OS DOIS MÓDULOS) -->
     <aside class="painel-card painel-paciente-sticky">
       <div class="cabecalho-form">
         <div class="cabecalho-esquerda">
@@ -2445,6 +3190,16 @@ button:disabled {
       </div>
 
       <div class="grid">
+
+        <!-- ALERTA DE DADOS FALTANTES QUANDO CARREGA PACIENTE NO MÓDULO DE EXAMES -->
+        <div class="alerta-dados-faltantes" id="alertaDadosFaltantesExame">
+          <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <span id="textoAlertaFaltantesExame">Complete os dados faltantes abaixo para solicitação de exames.</span>
+        </div>
 
         <div class="auto-wrapper col-full campo-wrapper">
           <label class="campo-label" for="paciente">
@@ -2518,6 +3273,104 @@ button:disabled {
               placeholder="(14) 99999-9999"
               maxlength="15"
               oninput="mascaraTelefone(this)"
+            >
+          </div>
+        </div>
+
+        <!-- CAMPOS ADICIONAIS EXCLUSIVOS PARA SOLICITAÇÃO DE EXAMES -->
+        <div class="col-half campo-wrapper campo-exame-only">
+          <label class="campo-label" for="cns">
+            <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="M12 9v6"/>
+              <path d="M9 12h6"/>
+            </svg>
+            CNS (Cartão SUS)
+          </label>
+          <div class="input-com-icone">
+            <span class="input-icone-esq" aria-hidden="true">
+              <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="2"/>
+                <line x1="6" y1="12" x2="18" y2="12"/>
+              </svg>
+            </span>
+            <input
+              id="cns"
+              placeholder="000.0000.0000.0000"
+              maxlength="18"
+              oninput="mascaraCNS(this); verificarCamposFaltantesExame(); salvarPacienteDebounced();"
+            >
+          </div>
+        </div>
+
+        <div class="col-half campo-wrapper campo-exame-only">
+          <label class="campo-label" for="sexo">
+            <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v4"/>
+              <path d="M12 18v4"/>
+            </svg>
+            Sexo *
+          </label>
+          <div class="input-com-icone">
+            <span class="input-icone-esq" aria-hidden="true">
+              <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+              </svg>
+            </span>
+            <select id="sexo" onchange="this.classList.remove('campo-invalido'); verificarCamposFaltantesExame(); salvarPacienteDebounced();">
+              <option value="">Selecione...</option>
+              <option value="FEMININO">FEMININO</option>
+              <option value="MASCULINO">MASCULINO</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="col-half campo-wrapper campo-exame-only">
+          <label class="campo-label" for="nascimento">
+            <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            Nascimento
+          </label>
+          <div class="input-com-icone">
+            <span class="input-icone-esq" aria-hidden="true">
+              <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+            </span>
+            <input
+              type="date"
+              id="nascimento"
+              onchange="verificarCamposFaltantesExame(); salvarPacienteDebounced();"
+            >
+          </div>
+        </div>
+
+        <div class="col-half campo-wrapper campo-exame-only">
+          <label class="campo-label" for="mae">
+            <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+            </svg>
+            Nome da Mãe
+          </label>
+          <div class="input-com-icone">
+            <span class="input-icone-esq" aria-hidden="true">
+              <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+            </span>
+            <input
+              id="mae"
+              placeholder="Nome completo da mãe"
+              oninput="verificarCamposFaltantesExame(); salvarPacienteDebounced();"
+              onblur="this.value = capitalizarTexto(this.value);"
             >
           </div>
         </div>
@@ -2671,6 +3524,20 @@ button:disabled {
           </svg>
           Histórico de Medicamentos do Paciente
         </button>
+
+        <button
+          id="btnHistoricoExamesPaciente"
+          style="display: none;"
+          onclick="abrirPainelHistorico()"
+        >
+          <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+          Últimos Exames Solicitados
+        </button>
         
         <button type="button" class="btn-util" onclick="fazerBackup()">
           <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2693,8 +3560,8 @@ button:disabled {
       </div>
     </aside>
 
-    <!-- COLUNA DIREITA: PRESCRIÇÃO MÉDICA -->
-    <main class="painel-card painel-prescricao-animado">
+    <!-- COLUNA DIREITA 1: PRESCRIÇÃO MÉDICA -->
+    <main class="painel-card painel-prescricao-animado" id="painelModuloReceituario">
       <div class="prescricao-topbar">
         <div class="prescricao-titulo-grupo">
           <div class="icone-cabecalho-badge" aria-hidden="true">
@@ -2834,10 +3701,112 @@ button:disabled {
       </button>
     </main>
 
+    <!-- COLUNA DIREITA 2: SOLICITAÇÃO DE EXAMES -->
+    <main class="painel-card painel-prescricao-animado" id="painelModuloExames" style="display: none;">
+      <div class="prescricao-topbar">
+        <div class="prescricao-titulo-grupo">
+          <div class="icone-cabecalho-badge" aria-hidden="true">
+            <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 3h6"/>
+              <path d="M10 9h4"/>
+              <path d="M10 3v6l-4 11a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1L14 9V3"/>
+            </svg>
+          </div>
+          <span class="section-tag">Exames</span>
+          <h3>Solicitação de Exames</h3>
+        </div>
+      </div>
+
+      <div class="cabecalho-painel-medicamentos">
+        <div class="cabecalho-med-info">
+          <div class="cabecalho-med-ilustracao" aria-hidden="true">
+            <svg class="ico-svg-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <path d="m9 15 2 2 4-4"/>
+            </svg>
+          </div>
+          <div class="cabecalho-med-textos">
+            <div class="cabecalho-med-titulo">
+              Painel de Procedimentos e Exames do Paciente
+            </div>
+            <div class="cabecalho-med-subtitulo">
+              Selecione os exames desejados, informe justificativa/observações e imprima a guia oficial
+            </div>
+          </div>
+        </div>
+        <div class="cabecalho-med-legenda">
+          <span class="pill-legenda-med" id="contadorExamesSelecionados">
+            0 exame(s) selecionado(s)
+          </span>
+        </div>
+      </div>
+
+      <div class="grid-justificativa-exames">
+        <div class="campo-wrapper">
+          <label class="campo-label" for="justificativa">
+            <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <line x1="8" y1="13" x2="16" y2="13"/>
+              <line x1="8" y1="17" x2="13" y2="17"/>
+            </svg>
+            Justificativa do Procedimento
+          </label>
+          <input type="text" id="justificativa" placeholder="Digite a justificativa clínica...">
+        </div>
+
+        <div class="campo-wrapper">
+          <label class="campo-label" for="observacoes">
+            <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="16" x2="12" y2="12"/>
+              <line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+            Observações
+          </label>
+          <input type="text" id="observacoes" placeholder="Observações adicionais...">
+        </div>
+      </div>
+
+      <div class="secao-procedimentos-principal" id="secaoProcedimentos">
+        <div class="topo-secao-proc">
+          <label style="margin-bottom: 0; font-size: 13.5px; font-weight: 800; color: var(--text-primary);">
+            Procedimentos / Exames (Selecione os desejados na ordem de impressão)
+          </label>
+          <button type="button" class="btn-util" id="btnAlternarTelaCheia" onclick="alternarTelaCheia()">⛶ Tela Cheia</button>
+        </div>
+        
+        <div class="adicionar-novo-container">
+          <input type="text" id="novoProcedimentoInput" placeholder="Digite um novo procedimento/exame não cadastrado..." autocomplete="off" onkeydown="if(event.key==='Enter'){ event.preventDefault(); salvarNovoProcedimentoNuvem(); }">
+          <button type="button" onclick="salvarNovoProcedimentoNuvem()">
+            <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Salvar e Atualizar
+          </button>
+        </div>
+
+        <div class="busca-procedimentos-container">
+          <div class="input-com-icone">
+            <span class="input-icone-esq" aria-hidden="true">
+              <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+            </span>
+            <input type="text" id="buscaProcedimentoTela" placeholder="Pesquisar exame cadastrado no Google Cloud..." oninput="renderizarListaProcedimentosTela()">
+          </div>
+        </div>
+
+        <div id="listaProcedimentosTela" class="lista-procedimentos-grid"></div>
+      </div>
+    </main>
+
   </div>
 
-  <!-- DOCK FLUTUANTE DE AÇÕES DE IMPRESSÃO -->
-  <div class="botoes-principais-impressao">
+  <!-- DOCK FLUTUANTE DE AÇÕES DE IMPRESSÃO - RECEITUÁRIO -->
+  <div class="botoes-principais-impressao" id="dockBotoesReceituario">
     <button type="button" class="btn-imprimir-principal" onclick="imprimir()">
       <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <polyline points="6 9 6 2 18 2 18 9"/>
@@ -2862,6 +3831,26 @@ button:disabled {
         <path d="m9 14 2 2 4-4"/>
       </svg>
       Declaração de Entrega
+    </button>
+  </div>
+
+  <!-- DOCK FLUTUANTE DE AÇÕES DE IMPRESSÃO - SOLICITAÇÃO DE EXAMES -->
+  <div class="botoes-principais-impressao" id="dockBotoesExames" style="display: none;">
+    <button type="button" class="btn-imprimir-principal" onclick="imprimirSolicitacaoExame()">
+      <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="6 9 6 2 18 2 18 9"/>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+        <rect x="6" y="14" width="12" height="8"/>
+      </svg>
+      Gerar e Imprimir Solicitação de Exame
+    </button>
+
+    <button type="button" class="btn-receita-branco" onclick="limparSelecaoExamesNaTela()">
+      <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="3 6 5 6 21 6"/>
+        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+      </svg>
+      Limpar Exames Marcados
     </button>
   </div>
 
@@ -2994,6 +3983,58 @@ button:disabled {
   </div>
 </div>
 
+<!-- MODAL 1 DE EXAMES: TABELA DE DATAS, HORÁRIOS, QUEM SOLICITOU E RESUMO -->
+<div class="modal" id="modalHistoricoExames" onclick="fecharModalSeClicarFora(event, 'modalHistoricoExames')">
+  <div class="modal-content" style="width: 860px;">
+    <div class="modal-header">
+      <div class="modal-header-titulo">
+        <div class="cabecalho-med-ilustracao" aria-hidden="true">
+          <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+          </svg>
+        </div>
+        <div>
+          <h2>Últimos Exames Solicitados</h2>
+          <div style="font-size: 12px; font-weight: 600; color: var(--text-secondary);" id="subtituloPacienteHistorico">Paciente: ---</div>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <button type="button" class="btn-remover-paciente" id="btnExcluirTodoHistorico" onclick="excluirTodoHistoricoPaciente()">🗑 Excluir Tudo</button>
+        <button type="button" class="modal-close-x" onclick="fecharPainelHistorico()" title="Fechar">✕</button>
+      </div>
+    </div>
+    <div id="corpoHistoricoExames"></div>
+  </div>
+</div>
+
+<!-- MODAL 2 DE EXAMES: DETALHAMENTO DOS EXAMES DA DATA E HORÁRIO ESCOLHIDOS -->
+<div class="modal segundo-nivel" id="modalDetalheExames" onclick="fecharModalSeClicarFora(event, 'modalDetalheExames')">
+  <div class="modal-content" style="width: 580px;">
+    <div class="modal-header">
+      <div class="modal-header-titulo">
+        <div class="cabecalho-med-ilustracao" aria-hidden="true">
+          <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 3h6"/>
+            <path d="M10 9h4"/>
+            <path d="M10 3v6l-4 11a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1L14 9V3"/>
+          </svg>
+        </div>
+        <div>
+          <h2>Exames da Solicitação</h2>
+          <div style="font-size: 12px; font-weight: 600; color: var(--text-secondary);" id="subtituloDataHoraDetalhe">Data e Hora: ---</div>
+        </div>
+      </div>
+      <button type="button" class="modal-close-x" onclick="fecharPainelDetalhe()" title="Fechar">✕</button>
+    </div>
+    <div id="corpoDetalheExames"></div>
+    <div class="botoes-modal">
+      <button type="button" class="btn-util" onclick="carregarExamesNoFormularioAtual()">Carregar estes exames na seleção</button>
+      <button type="button" onclick="fecharPainelDetalhe()">Concluir</button>
+    </div>
+  </div>
+</div>
+
 <div class="print-area" id="printArea"></div>
 
 <script>
@@ -3044,6 +4085,120 @@ function inicializarTemaSalvo() {
 }
 
 /* =====================================================================
+   CONTROLE DE LOGIN DO AGENTE COMUNITÁRIO DE SAÚDE (PERSISTENTE)
+===================================================================== */
+const CHAVE_LOGIN_ACS = 'sistema_saude_acs_logado';
+let usuarioACSLogado = null;
+
+function obterUsuarioLogado() {
+  try {
+    const salvo = localStorage.getItem(CHAVE_LOGIN_ACS);
+    if (!salvo) return null;
+    const obj = JSON.parse(salvo);
+    if (obj && obj.nome && obj.cpf) return obj;
+  } catch (e) {
+    console.warn('Erro ao ler sessão do ACS:', e);
+  }
+  return null;
+}
+
+function atualizarInterfaceUsuarioLogado() {
+  usuarioACSLogado = obterUsuarioLogado();
+  const modalLogin = document.getElementById('modalLoginACS');
+  const barraUsuario = document.getElementById('barraUsuarioLogado');
+
+  if (usuarioACSLogado) {
+    if (modalLogin) modalLogin.style.display = 'none';
+    if (barraUsuario) {
+      barraUsuario.style.display = 'inline-flex';
+      document.getElementById('headerAcsNome').textContent = `ACS: ${usuarioACSLogado.nome}`;
+      document.getElementById('headerAcsCpf').textContent = `CPF: ${usuarioACSLogado.cpf}`;
+    }
+  } else {
+    if (barraUsuario) barraUsuario.style.display = 'none';
+    if (modalLogin) {
+      modalLogin.style.display = 'flex';
+      setTimeout(() => {
+        const inpNome = document.getElementById('loginNomeACS');
+        if (inpNome) inpNome.focus();
+      }, 100);
+    }
+  }
+}
+
+async function realizarLoginACS() {
+  const nomeInputLogin = document.getElementById('loginNomeACS');
+  const cpfInputLogin = document.getElementById('loginCpfACS');
+  const nome = capitalizarTexto(nomeInputLogin.value.trim());
+  const cpf = cpfInputLogin.value.trim();
+
+  if (!nome) {
+    alert('Por favor, informe o nome completo do Agente Comunitário de Saúde.');
+    nomeInputLogin.focus();
+    return;
+  }
+  if (cpf.length < 14) {
+    alert('Por favor, informe o CPF completo do Agente Comunitário de Saúde (000.000.000-00).');
+    cpfInputLogin.focus();
+    return;
+  }
+
+  const dadosLogin = { nome, cpf };
+  try {
+    localStorage.setItem(CHAVE_LOGIN_ACS, JSON.stringify(dadosLogin));
+  } catch (e) {
+    console.error('Erro ao salvar sessão do ACS no localStorage:', e);
+  }
+
+  await salvarACSNaLista(nome, cpf);
+  atualizarInterfaceUsuarioLogado();
+}
+
+function sairDoSistema() {
+  if (!confirm('Deseja realmente sair do sistema e encerrar o login do ACS atual?')) return;
+  try {
+    localStorage.removeItem(CHAVE_LOGIN_ACS);
+  } catch (e) {
+    console.error('Erro ao remover sessão do ACS:', e);
+  }
+  usuarioACSLogado = null;
+  document.getElementById('loginNomeACS').value = '';
+  document.getElementById('loginCpfACS').value = '';
+  atualizarInterfaceUsuarioLogado();
+}
+
+function buscarACSLogin(input) {
+  let termo = input.value.toLowerCase().trim();
+  let lista = obterListaACS();
+  let resultados = lista.filter(item => (item.nome || '').toLowerCase().includes(termo));
+  renderizarSugestoesACSLogin(resultados);
+}
+
+function mostrarACSsLogin() {
+  renderizarSugestoesACSLogin(obterListaACS());
+}
+
+function renderizarSugestoesACSLogin(lista) {
+  let box = document.getElementById('sugestoesACSLogin');
+  if (!box) return;
+  box.innerHTML = '';
+  if (lista.length === 0) return;
+
+  lista.forEach(item => {
+    let div = document.createElement('div');
+    div.className = 'item-sugestao';
+    let cpfHtml = item.cpf ? `<div style="color: var(--text-secondary); font-size: 11.5px; margin-top: 2px;">${item.cpf}</div>` : '';
+    div.innerHTML = `<strong>${item.nome}</strong>${cpfHtml}`;
+    div.onclick = function() {
+      document.getElementById('loginNomeACS').value = item.nome;
+      document.getElementById('loginCpfACS').value = item.cpf || '';
+      box.innerHTML = '';
+    };
+    box.appendChild(div);
+  });
+}
+
+/* =====================================================================
    CONFIGURAÇÃO DO BANCO DE DADOS GRATUITO DO GOOGLE (FIREBASE FIRESTORE)
 ===================================================================== */
 
@@ -3062,12 +4217,25 @@ let firebaseAtivo = false;
 let cachePacientes = [];
 let cacheACS = [];
 let cacheMedicamentos = [];
+let cacheProcedimentos = [];
+let cacheHistoricoExames = [];
+
+let moduloAtivo = 'receituario'; // 'receituario' | 'exames'
+let procedimentosSelecionados = [];
+let examesEmVisualizacao = [];
+let enderecoSelecionadoExame = {
+  rua: '',
+  bairro: '',
+  cidade: 'Reginópolis',
+  estado: 'SP',
+  cep: ''
+};
 
 function gerarIdDocumento(texto) {
   return texto
     .toLowerCase()
     .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[̀-ͯ]/g, "")
     .replace(/[^a-z0-9]+/g, "_")
     .replace(/^_|_$/g, "") || ("doc_" + Date.now());
 }
@@ -3087,7 +4255,7 @@ try {
     db = firebase.firestore();
     firebaseAtivo = true;
 
-    // Listener em tempo real da coleção de pacientes no Google Firestore
+    // 1. Coleção compartilhada de pacientes no Google Firestore
     db.collection("pacientes").onSnapshot(snapshot => {
       cachePacientes = [];
       snapshot.forEach(doc => {
@@ -3101,7 +4269,7 @@ try {
       atualizarStatusNuvem("⚠ Erro de conexão com Firebase", "erro");
     });
 
-    // Listener em tempo real da coleção de Agentes Comunitários de Saúde (ACS)
+    // 2. Coleção de Agentes Comunitários de Saúde (ACS)
     db.collection("agentes_acs").onSnapshot(snapshot => {
       cacheACS = [];
       snapshot.forEach(doc => {
@@ -3110,7 +4278,7 @@ try {
       cacheACS.sort((a, b) => (a.nome || '').localeCompare(b.nome || '', 'pt-BR'));
     });
 
-    // Listener em tempo real da lista/catálogo de medicamentos no Firestore
+    // 3. Catálogo de medicamentos no Firestore
     db.collection("catalogo_medicamentos").onSnapshot(snapshot => {
       const lista = [];
       snapshot.forEach(doc => {
@@ -3126,12 +4294,124 @@ try {
       console.error("Erro Firestore catalogo_medicamentos:", erro);
       atualizarStatusNuvem("⚠ Erro ao carregar medicamentos", "erro");
     });
+
+    // 4. Catálogo de procedimentos / exames no Firestore
+    db.collection("catalogo_exames").onSnapshot(snapshot => {
+      const lista = [];
+      snapshot.forEach(doc => {
+        const data = doc.data();
+        const nomeExame = (data && data.nome) ? String(data.nome).trim().toUpperCase() : "";
+        if (nomeExame) {
+          lista.push(nomeExame);
+        }
+      });
+      lista.sort((a, b) => a.localeCompare(b, 'pt-BR'));
+      cacheProcedimentos = lista;
+      renderizarListaProcedimentosTela();
+    }, erro => {
+      console.error("Erro Firestore catalogo_exames:", erro);
+    });
+
+    // 5. Histórico de solicitações de exames no Firestore
+    db.collection("solicitacoes_exames").onSnapshot(snapshot => {
+      const lista = [];
+      snapshot.forEach(doc => {
+        lista.push({ _docId: doc.id, ...doc.data() });
+      });
+      lista.sort((a, b) => (Number(b.timestamp || 0)) - (Number(a.timestamp || 0)));
+      cacheHistoricoExames = lista;
+      if (document.getElementById('modalHistoricoExames').style.display === 'flex') {
+        renderizarTabelaHistorico();
+      }
+    }, erro => {
+      console.error("Erro Firestore solicitacoes_exames:", erro);
+    });
+
   } else {
     atualizarStatusNuvem("⚠ Configure firebaseConfig no código", "erro");
   }
 } catch (e) {
   console.error("Falha ao iniciar Firebase:", e);
   atualizarStatusNuvem("⚠ Falha ao conectar no Firebase", "erro");
+}
+
+/* =====================================================================
+   NAVEGAÇÃO ENTRE MÓDULOS (RECEITUÁRIO MÉDICO E SOLICITAÇÃO DE EXAMES)
+===================================================================== */
+function definirOrientacaoImpressao(orientacao) {
+  const styleEl = document.getElementById('estiloOrientacaoImpressao');
+  if (!styleEl) return;
+  if (orientacao === 'portrait') {
+    styleEl.textContent = `@page { size: A4 portrait; margin: 0; }`;
+  } else {
+    styleEl.textContent = `@page { size: A4 landscape; margin: 5mm; }`;
+  }
+}
+
+function alternarModuloSistema(modulo) {
+  moduloAtivo = modulo;
+  const btnNavRec = document.getElementById('btnNavReceituario');
+  const btnNavExa = document.getElementById('btnNavExames');
+  const abasRec = document.getElementById('abasReceituarioContainer');
+  const painelRec = document.getElementById('painelModuloReceituario');
+  const painelExa = document.getElementById('painelModuloExames');
+  const dockRec = document.getElementById('dockBotoesReceituario');
+  const dockExa = document.getElementById('dockBotoesExames');
+  const btnMeds = document.getElementById('btnMedicamentos');
+  const btnHistExa = document.getElementById('btnHistoricoExamesPaciente');
+
+  if (modulo === 'receituario') {
+    document.body.classList.remove('modo-modulo-exames');
+    btnNavRec.classList.add('active');
+    btnNavExa.classList.remove('active');
+    abasRec.style.display = 'inline-flex';
+    painelRec.style.display = 'block';
+    painelExa.style.display = 'none';
+    dockRec.style.display = 'flex';
+    dockExa.style.display = 'none';
+    btnMeds.style.display = 'inline-flex';
+    btnHistExa.style.display = 'none';
+    definirOrientacaoImpressao('landscape');
+  } else {
+    document.body.classList.add('modo-modulo-exames');
+    btnNavRec.classList.remove('active');
+    btnNavExa.classList.add('active');
+    abasRec.style.display = 'none';
+    painelRec.style.display = 'none';
+    painelExa.style.display = 'block';
+    dockRec.style.display = 'none';
+    dockExa.style.display = 'flex';
+    btnMeds.style.display = 'none';
+    btnHistExa.style.display = 'inline-flex';
+    definirOrientacaoImpressao('portrait');
+    verificarCamposFaltantesExame();
+    renderizarListaProcedimentosTela();
+  }
+}
+
+function verificarCamposFaltantesExame() {
+  const alerta = document.getElementById('alertaDadosFaltantesExame');
+  const textoAlerta = document.getElementById('textoAlertaFaltantesExame');
+  if (!alerta || !textoAlerta) return;
+
+  const nome = document.getElementById('paciente').value.trim();
+  if (!nome) {
+    alerta.classList.remove('visivel');
+    return;
+  }
+
+  const faltantes = [];
+  if (!document.getElementById('cns').value.trim()) faltantes.push('CNS');
+  if (!document.getElementById('sexo').value.trim()) faltantes.push('Sexo');
+  if (!document.getElementById('nascimento').value.trim()) faltantes.push('Nascimento');
+  if (!document.getElementById('mae').value.trim()) faltantes.push('Nome da Mãe');
+
+  if (faltantes.length > 0) {
+    textoAlerta.textContent = `Complete os dados faltantes do paciente: ${faltantes.join(', ')}.`;
+    alerta.classList.add('visivel');
+  } else {
+    alerta.classList.remove('visivel');
+  }
 }
 
 let tipoReceitaAtiva = 'comum';
@@ -3170,7 +4450,7 @@ function normalizarNomeMedicamento(nomeBruto) {
   let texto = String(nomeBruto)
     .trim()
     .replace(/\s+/g, " ")
-    .replace(/(\d+(?:[.,]\d+)?)\s*mg\b/gi, "$1 mg");
+    .replace(/(\d+(?:[.,]\d+)?)\s*mg/gi, "$1 mg");
 
   if (texto.length > 0) {
     texto = texto.charAt(0).toUpperCase() + texto.slice(1);
@@ -3183,7 +4463,7 @@ function chaveComparacaoMedicamento(nome) {
   return normalizarNomeMedicamento(nome)
     .toLowerCase()
     .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[̀-ͯ]/g, "")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -3383,6 +4663,7 @@ function renderizarSugestoesACS(lista) {
 
 /* =========================================
    PERSISTÊNCIA NO GOOGLE FIRESTORE - PACIENTES
+   (DADOS COMPARTILHADOS ENTRE RECEITUÁRIO E EXAMES)
 ========================================= */
 function obterPacientes(){
   return cachePacientes;
@@ -3397,7 +4678,7 @@ let _timerDebounceSalvar = null;
 function salvarPacienteDebounced() {
   clearTimeout(_timerDebounceSalvar);
   _timerDebounceSalvar = setTimeout(() => {
-    salvarPaciente();
+    salvarPaciente(false);
   }, 600);
 }
 
@@ -3409,7 +4690,7 @@ function chaveComponentesManipulados(listaComponentes) {
     .join('||');
 }
 
-async function salvarPaciente(){
+async function salvarPaciente(registrarPrescricaoMedicamentos = true){
   let nome = document.getElementById('paciente').value.trim();
   if(!nome || !firebaseAtivo) return;
 
@@ -3418,80 +4699,96 @@ async function salvarPaciente(){
   const docId = gerarIdDocumento(nome);
   let existe = cachePacientes.find(p => p._docId === docId || (p.nome || '').toLowerCase() === nome.toLowerCase());
   let dataHojeISO = new Date().toISOString().slice(0, 10);
+  const acsAtual = obterUsuarioLogado();
+  const acsNome = acsAtual ? acsAtual.nome : '';
+  const acsCpf = acsAtual ? acsAtual.cpf : '';
+
   const estaEmModoManipulado = document.getElementById('medContainer').classList.contains('modo-manipulado') && tipoReceitaAtiva === 'especial';
 
   let medicamentosFinal = (existe && Array.isArray(existe.medicamentos)) ? JSON.parse(JSON.stringify(existe.medicamentos)) : [];
 
-  if (estaEmModoManipulado) {
-    let componentesTela = [];
-    document.querySelectorAll('.grupo .nome').forEach(inputNome => {
-      const val = inputNome.value.trim();
-      if (val) componentesTela.push(val);
-    });
-
-    if (componentesTela.length > 0) {
-      const formulaSalva = {
-        tipo: 'manipulado',
-        nome: componentesTela.join(' + '),
-        componentes: componentesTela,
-        qtd: document.getElementById('qtdFormula').value.trim(),
-        forma: document.getElementById('formaFormula').value,
-        outroForma: document.getElementById('outroFormaFormula').value.trim(),
-        pos: document.getElementById('posologiaFormula').value.trim(),
-        dataSolicitacao: dataHojeISO
-      };
-
-      const chaveNova = chaveComponentesManipulados(componentesTela);
-      const idxExistente = medicamentosFinal.findIndex(m =>
-        m && m.tipo === 'manipulado' && chaveComponentesManipulados(m.componentes) === chaveNova
-      );
-
-      if (idxExistente >= 0) {
-        medicamentosFinal[idxExistente] = Object.assign({}, medicamentosFinal[idxExistente], formulaSalva);
-      } else {
-        medicamentosFinal.push(formulaSalva);
-      }
-    }
-  } else {
-    let medicamentosTela = [];
-
-    document.querySelectorAll('.grupo').forEach(g=>{
-      let nomeMed = g.querySelector('.nome').value.trim();
-      if(!nomeMed) return;
-
-      let rContinuo = g.querySelector('input[value="continuo"]');
-      let usoTipo = (rContinuo && rContinuo.checked) ? 'continuo' : 'determinado';
-      let diasVal = g.querySelector('.qtd-dias')?.value || "";
-      let formaVal = g.querySelector('.forma').value;
-
-      medicamentosTela.push({
-        tipo: 'normal',
-        nome: nomeMed,
-        qtd: g.querySelector('.qtd').value,
-        forma: formaVal,
-        outroForma: g.querySelector('.outroForma').value,
-        tipoComprimido: (formaVal === 'cps' || formaVal === 'cap') ? (g.querySelector('.tipo-comprimido')?.value || "") : "",
-        pos: g.querySelector('.pos').value,
-        usoTipo: usoTipo,
-        dias: diasVal,
-        dataSolicitacao: dataHojeISO
+  if (registrarPrescricaoMedicamentos && moduloAtivo === 'receituario') {
+    if (estaEmModoManipulado) {
+      let componentesTela = [];
+      document.querySelectorAll('.grupo .nome').forEach(inputNome => {
+        const val = inputNome.value.trim();
+        if (val) componentesTela.push(val);
       });
-    });
 
-    medicamentosTela.forEach(novoMed=>{
-      let jaExiste = medicamentosFinal.find(m => m && m.tipo !== 'manipulado' && m.nome?.toLowerCase() === novoMed.nome?.toLowerCase());
-      if(!jaExiste) {
-        medicamentosFinal.push(novoMed);
-      } else {
-        Object.assign(jaExiste, novoMed);
-        jaExiste.dataSolicitacao = dataHojeISO;
+      if (componentesTela.length > 0) {
+        const formulaSalva = {
+          tipo: 'manipulado',
+          nome: componentesTela.join(' + '),
+          componentes: componentesTela,
+          qtd: document.getElementById('qtdFormula').value.trim(),
+          forma: document.getElementById('formaFormula').value,
+          outroForma: document.getElementById('outroFormaFormula').value.trim(),
+          pos: document.getElementById('posologiaFormula').value.trim(),
+          dataSolicitacao: dataHojeISO,
+          prescritoPorNome: acsNome,
+          prescritoPorCpf: acsCpf
+        };
+
+        const chaveNova = chaveComponentesManipulados(componentesTela);
+        const idxExistente = medicamentosFinal.findIndex(m =>
+          m && m.tipo === 'manipulado' && chaveComponentesManipulados(m.componentes) === chaveNova
+        );
+
+        if (idxExistente >= 0) {
+          medicamentosFinal[idxExistente] = Object.assign({}, medicamentosFinal[idxExistente], formulaSalva);
+        } else {
+          medicamentosFinal.push(formulaSalva);
+        }
       }
-    });
+    } else {
+      let medicamentosTela = [];
+
+      document.querySelectorAll('.grupo').forEach(g=>{
+        let nomeMed = g.querySelector('.nome').value.trim();
+        if(!nomeMed) return;
+
+        let rContinuo = g.querySelector('input[value="continuo"]');
+        let usoTipo = (rContinuo && rContinuo.checked) ? 'continuo' : 'determinado';
+        let diasVal = g.querySelector('.qtd-dias')?.value || "";
+        let formaVal = g.querySelector('.forma').value;
+
+        medicamentosTela.push({
+          tipo: 'normal',
+          nome: nomeMed,
+          qtd: g.querySelector('.qtd').value,
+          forma: formaVal,
+          outroForma: g.querySelector('.outroForma').value,
+          tipoComprimido: (formaVal === 'cps' || formaVal === 'cap') ? (g.querySelector('.tipo-comprimido')?.value || "") : "",
+          pos: g.querySelector('.pos').value,
+          usoTipo: usoTipo,
+          dias: diasVal,
+          dataSolicitacao: dataHojeISO,
+          prescritoPorNome: acsNome,
+          prescritoPorCpf: acsCpf
+        });
+      });
+
+      medicamentosTela.forEach(novoMed=>{
+        let jaExiste = medicamentosFinal.find(m => m && m.tipo !== 'manipulado' && m.nome?.toLowerCase() === novoMed.nome?.toLowerCase());
+        if(!jaExiste) {
+          medicamentosFinal.push(novoMed);
+        } else {
+          Object.assign(jaExiste, novoMed);
+          jaExiste.dataSolicitacao = dataHojeISO;
+          jaExiste.prescritoPorNome = acsNome;
+          jaExiste.prescritoPorCpf = acsCpf;
+        }
+      });
+    }
   }
 
   let dadosPaciente = {
     nome: nome,
     cpf: document.getElementById('rg').value,
+    cns: document.getElementById('cns').value,
+    sexo: document.getElementById('sexo').value,
+    nascimento: document.getElementById('nascimento').value,
+    mae: document.getElementById('mae').value,
     rua: document.getElementById('buscaRua').value,
     numero: document.getElementById('numero').value,
     bairro: document.getElementById('bairro').value,
@@ -3548,13 +4845,17 @@ async function removerPacienteCompleto() {
     return;
   }
 
-  if (confirm(`Tem certeza que deseja remover o paciente "${nome}" e todos os seus medicamentos salvos do Google Cloud?`)) {
+  if (confirm(`Tem certeza que deseja remover o paciente "${nome}" e todos os seus registros salvos do Google Cloud?`)) {
     try {
       atualizarStatusNuvem("⟳ Removendo da nuvem...", "sincronizando");
       await db.collection("pacientes").doc(pacienteAtual._docId).delete();
 
       document.getElementById('paciente').value = '';
       document.getElementById('rg').value = '';
+      document.getElementById('cns').value = '';
+      document.getElementById('sexo').value = '';
+      document.getElementById('nascimento').value = '';
+      document.getElementById('mae').value = '';
       document.getElementById('buscaRua').value = '';
       document.getElementById('numero').value = '';
       document.getElementById('bairro').value = '';
@@ -3563,6 +4864,7 @@ async function removerPacienteCompleto() {
 
       resetarMedicamentosTela();
       atualizarBotaoMedicamentos();
+      verificarCamposFaltantesExame();
       sinalizarSalvamento();
       alert("Paciente e seus registros foram removidos do banco de dados.");
     } catch (e) {
@@ -3576,19 +4878,28 @@ async function removerPacienteCompleto() {
    BACKUP E IMPORTAÇÃO PARA A NUVEM (JSON)
 ========================================= */
 function fazerBackup() {
-  const lista = obterPacientes().map(({ _docId, atualizadoEm, ...resto }) => resto);
-  if (!lista.length) {
-    alert("Não há dados de pacientes no banco para exportar.");
+  const listaPacientes = obterPacientes().map(({ _docId, atualizadoEm, ...resto }) => resto);
+  const listaExamesCatalogo = [...cacheProcedimentos];
+  const listaHistorico = cacheHistoricoExames.map(({ _docId, ...resto }) => resto);
+
+  if (!listaPacientes.length && !listaExamesCatalogo.length && !listaHistorico.length) {
+    alert("Não há dados no banco para exportar.");
     return;
   }
+
+  const pacoteCompleto = {
+    pacientes: listaPacientes,
+    procedimentos: listaExamesCatalogo,
+    historicoSolicitacoes: listaHistorico
+  };
   
-  const blob = new Blob([JSON.stringify(lista, null, 2)], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify(pacoteCompleto, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   
   const dataHoje = new Date().toISOString().slice(0, 10);
   a.href = url;
-  a.download = `backup_receituario_${dataHoje}.json`;
+  a.download = `backup_sistema_saude_jbf_${dataHoje}.json`;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
@@ -3608,18 +4919,38 @@ function restaurarBackup(input) {
   leitor.onload = async function(e) {
     try {
       const dadosImportados = JSON.parse(e.target.result);
-      if (!Array.isArray(dadosImportados)) {
-        alert("Formato de arquivo inválido. Deve ser uma lista de pacientes.");
+      const listaPacientesImportar = Array.isArray(dadosImportados)
+        ? dadosImportados
+        : (Array.isArray(dadosImportados.pacientes) ? dadosImportados.pacientes : []);
+      const listaProcsImportar = (!Array.isArray(dadosImportados) && Array.isArray(dadosImportados.procedimentos))
+        ? dadosImportados.procedimentos
+        : [];
+      const listaHistImportar = (!Array.isArray(dadosImportados) && Array.isArray(dadosImportados.historicoSolicitacoes))
+        ? dadosImportados.historicoSolicitacoes
+        : [];
+
+      if (!listaPacientesImportar.length && !listaProcsImportar.length && !listaHistImportar.length) {
+        alert("Formato de arquivo inválido ou sem registros para importar.");
         return;
       }
 
       atualizarStatusNuvem("⟳ Importando para o Google Cloud...", "sincronizando");
       let pacientesAtuais = obterPacientes();
       let contadorNovos = 0;
+      let contadorProcs = 0;
+      let contadorHist = 0;
       let batch = db.batch();
       let opsNoBatch = 0;
 
-      for (const pacienteImportado of dadosImportados) {
+      const commitarSeNecessario = async () => {
+        if (opsNoBatch >= 450) {
+          await batch.commit();
+          batch = db.batch();
+          opsNoBatch = 0;
+        }
+      };
+
+      for (const pacienteImportado of listaPacientesImportar) {
         if (!pacienteImportado.nome) continue;
         
         const existe = pacientesAtuais.some(p => (p.nome || '').trim().toLowerCase() === pacienteImportado.nome.trim().toLowerCase());
@@ -3635,12 +4966,34 @@ function restaurarBackup(input) {
           });
           contadorNovos++;
           opsNoBatch++;
+          await commitarSeNecessario();
+        }
+      }
 
-          if (opsNoBatch === 450) {
-            await batch.commit();
-            batch = db.batch();
-            opsNoBatch = 0;
-          }
+      for (const proc of listaProcsImportar) {
+        const upper = String(proc || '').trim().toUpperCase();
+        if (!upper) continue;
+        if (!cacheProcedimentos.some(p => p.toUpperCase() === upper)) {
+          const docRef = db.collection("catalogo_exames").doc(gerarIdDocumento(upper));
+          batch.set(docRef, { nome: upper }, { merge: true });
+          contadorProcs++;
+          opsNoBatch++;
+          await commitarSeNecessario();
+        }
+      }
+
+      for (const reg of listaHistImportar) {
+        if (!reg || !reg.pacienteNome) continue;
+        const idDoc = String(reg.id || reg.timestamp || Date.now() + Math.random());
+        if (!cacheHistoricoExames.some(h => h._docId === idDoc)) {
+          const docRef = db.collection("solicitacoes_exames").doc(idDoc);
+          batch.set(docRef, {
+            ...reg,
+            timestamp: reg.timestamp || reg.id || Date.now()
+          }, { merge: true });
+          contadorHist++;
+          opsNoBatch++;
+          await commitarSeNecessario();
         }
       }
 
@@ -3648,13 +5001,12 @@ function restaurarBackup(input) {
         await batch.commit();
       }
 
-      if (contadorNovos > 0) {
-        sinalizarSalvamento();
-        alert(`${contadorNovos} novo(s) paciente(s) enviado(s) para o Google Firestore! Registros repetidos foram pulados.`);
-      } else {
-        atualizarStatusNuvem("● Sincronizado com Google Cloud", "ok");
-        alert("Todos os pacientes do arquivo já existem no banco de dados. Nenhum dado novo foi importado.");
-      }
+      sinalizarSalvamento();
+      alert(`Importação concluída!
+
+- ${contadorNovos} novo(s) paciente(s)
+- ${contadorProcs} novo(s) exame(s) no catálogo
+- ${contadorHist} registro(s) de histórico de exames`);
 
     } catch (err) {
       console.error(err);
@@ -3722,14 +5074,28 @@ function renderizarSugestoesPaciente(lista){
       document.getElementById('paciente').value = item.nome || '';
       document.getElementById('paciente').classList.remove('campo-invalido');
       document.getElementById('rg').value = item.cpf || '';
+      document.getElementById('cns').value = item.cns || '';
+      document.getElementById('sexo').value = item.sexo || '';
+      document.getElementById('nascimento').value = item.nascimento || '';
+      document.getElementById('mae').value = item.mae || '';
       document.getElementById('buscaRua').value = item.rua || '';
       document.getElementById('numero').value = item.numero || '';
       document.getElementById('bairro').value = item.bairro || '';
       document.getElementById('cidade').value = item.localidade || item.cidade || 'Reginópolis';
       document.getElementById('uf').value = item.uf || 'SP';
       document.getElementById('telefone').value = formatarTelefone(item.telefone || '');
+
+      enderecoSelecionadoExame = {
+        rua: item.rua || '',
+        bairro: item.bairro || '',
+        cidade: item.localidade || item.cidade || 'Reginópolis',
+        estado: item.uf || 'SP',
+        cep: ''
+      };
+
       atualizarEndereco();
       atualizarBotaoMedicamentos();
+      verificarCamposFaltantesExame();
       box.innerHTML = '';
     };
     box.appendChild(div);
@@ -3813,6 +5179,13 @@ async function buscarRua(input){
         document.getElementById('buscaRua').value = item.logradouro || '';
         document.getElementById('bairro').value = item.bairro || '';
         document.getElementById('cidade').value = item.localidade || 'Reginópolis';
+        enderecoSelecionadoExame = {
+          rua: item.logradouro || '',
+          bairro: item.bairro || '',
+          cidade: item.localidade || 'Reginópolis',
+          estado: item.uf || 'SP',
+          cep: item.cep || ''
+        };
         atualizarEndereco();
         salvarPacienteDebounced();
         box.innerHTML = '';
@@ -4136,7 +5509,7 @@ function atualizarBotaoMedicamentos(){
 }
 
 /* =========================================
-   MODAL AUXILIAR DE MEDICAMENTOS
+   MODAL AUXILIAR DE MEDICAMENTOS (COM QUEM PRESCREVEU NA ÚLTIMA VEZ)
 ========================================= */
 function filtrarMedicamentosModal(termo) {
   const busca = termo.toLowerCase().trim();
@@ -4159,7 +5532,10 @@ function abrirModalMedicamentos(){
   }else{
     paciente.medicamentos.forEach((med,index)=>{
       let dataFormatada = med.dataSolicitacao ? formatarDataBR(med.dataSolicitacao) : '';
-      let tagDataHtml = dataFormatada ? `<div class="tag tag-data">Última solicitação: ${dataFormatada}</div>` : '';
+      let tagDataHtml = dataFormatada ? `<div class="tag tag-data">Última prescrição: ${dataFormatada}</div>` : '';
+      let tagPrescritorHtml = med.prescritoPorNome
+        ? `<div class="tag tag-acs">Prescrito por: ${med.prescritoPorNome}${med.prescritoPorCpf ? ' (' + med.prescritoPorCpf + ')' : ''}</div>`
+        : '';
       let div = document.createElement('div');
 
       if (med.tipo === 'manipulado') {
@@ -4184,6 +5560,7 @@ function abrirModalMedicamentos(){
                 ${qtdCompleta ? `<div class="tag">Qtd única: ${qtdCompleta}</div>` : ''}
                 ${med.pos ? `<div class="tag tag-posologia">Posologia única: ${med.pos}</div>` : ''}
                 ${tagDataHtml}
+                ${tagPrescritorHtml}
               </div>
             </div>
             <button class="btn-remover-med" onclick="removerMedicamentoPaciente(${index})" type="button">Remover</button>
@@ -4204,6 +5581,7 @@ function abrirModalMedicamentos(){
                 ${tipoCompTag}
                 ${med.pos ? `<div class="tag tag-posologia">${med.pos} (${tagsUso})</div>` : ''}
                 ${tagDataHtml}
+                ${tagPrescritorHtml}
               </div>
             </div>
             <button class="btn-remover-med" onclick="removerMedicamentoPaciente(${index})" type="button">Remover</button>
@@ -4252,6 +5630,15 @@ function abrirModalDeclaracao() {
     alert("Adicione pelo menos um medicamento na tela para gerar a declaração.");
     return;
   }
+  const acsLogado = obterUsuarioLogado();
+  if (acsLogado) {
+    if (!document.getElementById('nomeACS').value.trim()) {
+      document.getElementById('nomeACS').value = acsLogado.nome;
+    }
+    if (!document.getElementById('cpfACS').value.trim()) {
+      document.getElementById('cpfACS').value = acsLogado.cpf;
+    }
+  }
   document.getElementById('modalDeclaracao').style.display = 'flex';
   document.getElementById('nomeACS').focus();
 }
@@ -4277,7 +5664,7 @@ async function gerarDeclaracaoEntrega() {
 
   await salvarACSNaLista(nomeACS, cpfACS);
   atualizarEndereco();
-  await salvarPaciente();
+  await salvarPaciente(true);
 
   const pacienteNome = document.getElementById('paciente').value.trim() || "__________________________________________________";
   const pacienteCPF = document.getElementById('rg').value.trim();
@@ -4373,437 +5760,1196 @@ async function gerarDeclaracaoEntrega() {
         <div class="declaracao-assinatura-bloco">
           <div class="declaracao-linha-assinatura">
             <strong>${nomeACS}</strong><br>
-            CPF: ${cpfACS}<br>
-            Agente Comunitário de Saúde (Entregador)
+            Agente Comunitário de Saúde (ACS)<br>
+            CPF: ${cpfACS}
           </div>
         </div>
         <div class="declaracao-assinatura-bloco">
           <div class="declaracao-linha-assinatura">
-            <strong>Assinatura do Paciente ou Responsável</strong><br>
-            Recebi os medicamentos acima discriminados
+            <strong>Recebedor (Paciente ou Responsável)</strong><br>
+            Assinatura / Documento
           </div>
         </div>
       </div>
     </div>
   </div>`;
 
-  fecharModalDeclaracao();
+  definirOrientacaoImpressao('landscape');
+  document.body.classList.remove('imprimindo-exame');
   document.getElementById('printArea').innerHTML = htmlDeclaracao;
-
-  setTimeout(() => {
-    window.print();
-  }, 300);
+  fecharModalDeclaracao();
+  window.print();
 }
 
 /* =========================================
-   MÁSCARAS E AUXILIARES UTILITÁRIOS
+   FORMATAÇÕES E MÁSCARAS
 ========================================= */
+function capitalizarTexto(texto) {
+  if (!texto) return "";
+  const excecoes = ["de", "da", "do", "das", "dos", "e"];
+  return texto
+    .toLowerCase()
+    .split(" ")
+    .filter((p, i) => p.length > 0 || i === 0)
+    .map((palavra, index) => {
+      if (index > 0 && excecoes.includes(palavra)) return palavra;
+      return palavra.charAt(0).toUpperCase() + palavra.slice(1);
+    })
+    .join(" ");
+}
+
 function mascaraCPF(campo){
-  let v = campo.value.replace(/\D/g,'');
-  v = v.replace(/(\d{3})(\d)/,'$1.$2');
-  v = v.replace(/(\d{3})(\d)/,'$1.$2');
-  v = v.replace(/(\d{3})(\d{1,2})$/,'$1-$2');
+  let v = campo.value.replace(/\D/g, '');
+  if(v.length > 11) v = v.slice(0, 11);
+  if(v.length > 9) {
+    v = v.replace(/(\d{3})(\d{3})(\d{3})(\d{1,2})/, "$1.$2.$3-$4");
+  } else if(v.length > 6) {
+    v = v.replace(/(\d{3})(\d{3})(\d{1,3})/, "$1.$2.$3");
+  } else if(v.length > 3) {
+    v = v.replace(/(\d{3})(\d{1,3})/, "$1.$2");
+  }
   campo.value = v;
 }
 
-function formatarTelefone(valor){
-  if (!valor) return '';
-  let v = String(valor).replace(/\D/g, '').slice(0, 11);
-  if (v.length === 11) {
-    return v.replace(/^(\d{2})(\d{5})(\d{4})/, '($1) $2-$3');
-  } else if (v.length > 6) {
-    return v.replace(/^(\d{2})(\d{4})(\d{0,4})/, '($1) $2-$3');
-  } else if (v.length > 2) {
-    return v.replace(/^(\d{2})(\d{0,4})/, '($1) $2');
-  } else if (v.length > 0) {
-    return v.replace(/^(\d*)/, '($1');
-  }
-  return '';
+function mascaraCNS(campo) {
+  let v = campo.value.replace(/\D/g, '').slice(0, 15);
+  v = v.replace(/^(\d{3})(\d)/, "$1.$2");
+  v = v.replace(/^(\d{3}\.\d{4})(\d)/, "$1.$2");
+  v = v.replace(/^(\d{3}\.\d{4}\.\d{4})(\d)/, "$1.$2");
+  campo.value = v;
 }
 
-function mascaraTelefone(campo){
+function formatarTelefone(valor) {
+  let v = String(valor || '').replace(/\D/g, '');
+  if (v.length > 11) v = v.slice(0, 11);
+  if (v.length > 10) {
+    v = v.replace(/(\d{2})(\d{5})(\d{4})/, "($1) $2-$3");
+  } else if (v.length > 6) {
+    v = v.replace(/(\d{2})(\d{4})(\d{0,4})/, "($1) $2-$3");
+  } else if (v.length > 2) {
+    v = v.replace(/(\d{2})(\d{0,5})/, "($1) $2");
+  } else if (v.length > 0) {
+    v = v.replace(/(\d*)/, "($1");
+  }
+  return v;
+}
+
+function mascaraTelefone(campo) {
   campo.value = formatarTelefone(campo.value);
 }
 
-function capitalizarTexto(texto){
-  return texto.toLowerCase().split(' ').map(p => p.charAt(0).toUpperCase() + p.slice(1)).join(' ');
+function formatarNumero(valor){
+  if(!valor) return "";
+  let n = parseInt(valor);
+  if(isNaN(n)) return valor;
+  return n < 10 ? "0"+n : n;
 }
 
-function formatarNomeMedicamentoComum(numero, nome){
-  return `<div class="nome-num">${numero} - ${nome}</div>`;
-}
-
-function pluralizarUnidadeComum(unidade, qtd){
-  qtd = parseInt(qtd);
-  if(qtd > 1){
-    if(unidade==="cps") return "cps";
-    if(unidade==="cap") return "cápsulas";
-    if(unidade==="frasco") return "frascos";
-    if(unidade==="amp") return "ampolas";
-    if(unidade==="tubo") return "tubos";
-    if(unidade==="lata") return "latas";
-    if(unidade==="sachê") return "sachês";
+function pluralizarUnidadeComum(forma, qtd) {
+  if (!forma) return "";
+  const num = parseInt(qtd, 10);
+  const plural = !isNaN(num) && num > 1;
+  const mapaPlural = {
+    'cps': 'cps',
+    'cap': 'caps',
+    'frasco': 'frascos',
+    'amp': 'amps',
+    'tubo': 'tubos',
+    'sachê': 'sachês',
+    'lata': 'latas'
+  };
+  if (plural && mapaPlural[forma]) {
+    return mapaPlural[forma];
   }
-  return unidade;
+  return forma;
+}
+
+function dataAtualExtenso(){
+  const meses = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+  let hoje = new Date();
+  let dia = hoje.getDate();
+  let mes = meses[hoje.getMonth()];
+  let ano = hoje.getFullYear();
+  return `${dia} de ${mes} de ${ano}`;
+}
+
+function formatarDataNascimentoBR(dataISO) {
+  if (!dataISO) return "";
+  const partes = dataISO.split("-");
+  if (partes.length !== 3) return dataISO;
+  return `${partes[2]}/${partes[1]}/${partes[0]}`;
+}
+
+function calcularIdade(dataISO) {
+  if (!dataISO) return "";
+  const partes = dataISO.split("-");
+  if (partes.length !== 3) return "";
+  const ano = parseInt(partes[0], 10);
+  const mes = parseInt(partes[1], 10) - 1;
+  const dia = parseInt(partes[2], 10);
+  const nasc = new Date(ano, mes, dia);
+  const hoje = new Date();
+  let idade = hoje.getFullYear() - nasc.getFullYear();
+  const m = hoje.getMonth() - nasc.getMonth();
+  if (m < 0 || (m === 0 && hoje.getDate() < nasc.getDate())) {
+    idade--;
+  }
+  return idade >= 0 ? idade + " anos" : "";
 }
 
 /* =========================================
-   CONSTRUTORES DE LAYOUT DE IMPRESSÃO
+   VALIDAÇÃO DOS CAMPOS OBRIGATÓRIOS RECEITUÁRIO
 ========================================= */
-function montarLayoutComum(via, medicamentosHTML, emBranco = false) {
-  let blocoPaciente = '';
+function validarCamposImpressao() {
+  const inputPaciente = document.getElementById('paciente');
+  const nomePaciente = inputPaciente.value.trim();
+  
+  inputPaciente.classList.remove('campo-invalido');
+  document.querySelectorAll('.grupo .nome').forEach(el => el.classList.remove('campo-invalido'));
 
-  if (emBranco) {
-    blocoPaciente = `
-    <div class="paciente-comum">
-      <div class="linha-manual-branco"><b>Paciente:</b><div class="traco-manual-branco"></div></div>
-      <div class="linha-manual-branco"><b>Endereço:</b><div class="traco-manual-branco"></div></div>
-    </div>`;
-  } else {
-    const pacienteNome = document.getElementById('paciente').value.trim();
-    const cpfValor = document.getElementById('rg').value.trim();
-    const enderecoCompleto = document.getElementById('endereco').value.trim();
-    const pacienteTexto = cpfValor ? `${pacienteNome} - Cpf: ${cpfValor}` : pacienteNome;
-
-    blocoPaciente = `
-    <div class="paciente-comum">
-      <b>Paciente:</b> ${pacienteTexto}
-      <div class="endereco-impressao-comum">${enderecoCompleto}</div>
-    </div>`;
+  if (!nomePaciente) {
+    inputPaciente.classList.add('campo-invalido');
+    alert("Por favor, preencha o nome do paciente antes de imprimir a receita.");
+    inputPaciente.focus();
+    return false;
   }
 
-  return `
-  <div class="receita comum">
-    <div class="via">${via}ª via</div>
-    <div class="header-comum">
-      <img src="brasao.png" onerror="this.style.display='none'">
-      <div class="header-text-comum">
-        <b>CENTRO DE SAÚDE DE REGINÓPOLIS</b><br>
-        Regional Bauru<br>
-        <b>RECEITUÁRIO MÉDICO</b>
-      </div>
-    </div>
-    ${blocoPaciente}
-    <div class="titulo-prescricao">PRESCRIÇÃO</div>
-    <ol>${medicamentosHTML.join("")}</ol>
-    <div class="footer-comum">
-      <div>____/____/______</div>
-      <div class="assinatura-medico-box">
-        <div class="linha-assinatura-comum">Assinatura Médico(a)</div>
-      </div>
-    </div>
-  </div>`;
-}
+  let temMedicamento = false;
+  let primeiroCampoMedVazio = null;
 
-function montarLayoutEspecial(via, medsHTML, emBranco = false) {
-  const pacienteNome = emBranco ? '' : document.getElementById('paciente').value;
-  const cpfValor = emBranco ? '' : document.getElementById('rg').value;
-  const pacienteTexto = cpfValor ? `${pacienteNome} - Cpf: ${cpfValor}` : pacienteNome;
-  const enderecoCompleto = emBranco ? '' : document.getElementById('endereco').value;
-  const cidadeValor = emBranco ? '' : document.getElementById('cidade').value;
-  const ufValor = emBranco ? '' : document.getElementById('uf').value;
-  const telefoneValor = emBranco ? '' : formatarTelefone(document.getElementById('telefone').value);
-
-  const ruaValor = emBranco ? '' : document.getElementById('buscaRua').value.trim();
-  const numeroValor = emBranco ? '' : document.getElementById('numero').value.trim();
-  const bairroValor = emBranco ? '' : document.getElementById('bairro').value.trim();
-
-  let enderecoResumido = ruaValor;
-  if (numeroValor) enderecoResumido += ', ' + numeroValor;
-  if (bairroValor) enderecoResumido += ' - ' + bairroValor;
-
-  const boxPacienteHTML = emBranco ? `
-    <div class="box-paciente">
-      <div class="linha-manual-branco"><span class="label-box">Paciente:</span><div class="traco-manual-branco"></div></div>
-      <div class="linha-manual-branco"><span class="label-box">Endereço:</span><div class="traco-manual-branco"></div></div>
-    </div>` : `
-    <div class="box-paciente">
-      <div class="linha-box"><span class="label-box">Paciente:</span> <span>${pacienteTexto}</span></div>
-      <div class="linha-box"><span class="label-box">Endereço:</span> <span>${enderecoCompleto}</span></div>
-    </div>`;
-
-  return `
-  <div class="receita especial">
-    <div class="header-especial">
-      <div class="via-especial">${via}</div>
-      <div class="titulo-especial">RECEITUÁRIO CONTROLE ESPECIAL</div>
-    </div>
-    <div class="emitente-box">
-      <b>IDENTIFICAÇÃO DO EMITENTE</b><br>
-      Centro de Saúde III de Reginópolis<br>
-      Av. Padre Anchieta, nº 441 - Tel.: (14) 3589 9100<br>
-      Reginópolis/SP - CEP 17.190-041
-    </div>
-    ${boxPacienteHTML}
-    <div class="titulo-prescricao">PRESCRIÇÃO</div>
-    <div class="prescricao-especial">${medsHTML}</div>
-    <div class="assinatura-acima-rodape">
-      <div class="linha-carimbo-assinatura">Carimbo e Assinatura do Médico(a)</div>
-    </div>
-    <div class="data-acima-rodape">Data: ___ / ___ / ______</div>
-    <div class="rodape-especial">
-      <div class="bloco">
-        <b>Identificação do Comprador</b>
-        <div class="linha-inline"><br>
-          <div class="campo"><span>Nome:</span><div class="traco">${pacienteNome}</div></div>
-          <div class="campo"><span>Identidade:</span><div class="traco">${cpfValor}</div></div>
-          <div class="campo" style="align-items:flex-start;">
-            <span>End:</span>
-            <div class="traco" style="min-height:24px;">
-              ${enderecoResumido}
-            </div>
-          </div>
-          <div class="campo"><span>Cidade:</span><div class="traco">${cidadeValor}</div></div>
-          <div class="campo"><span>UF:</span><div class="traco">${ufValor}</div></div>
-          <div class="campo"><span>Tel:</span><div class="traco">${telefoneValor}</div></div>
-        </div>
-      </div>
-      <div class="bloco fornecedor-linhas">
-        <b>Identificação do Fornecedor</b>
-        <div class="linha-vazia"></div><div class="linha-vazia"></div><div class="linha-vazia"></div>
-        <div style="text-align:center; font-size:9px;">
-          <span style="display:inline-block; border-bottom:1px solid #000; width:150px; height:10px;"></span><br>Assinatura do Farmacêutico
-        </div>
-        <br/><br/><div style="margin-top:4px; font-size:13px; text-align:center;">Data: _____ /_____ /__________</div>
-      </div>
-    </div>
-  </div>`;
-}
-
-/* =========================================
-   IMPRESSÃO DE RECEITA EM BRANCO (CASCA)
-========================================= */
-function imprimirEmBranco() {
-  let htmlFinal = "";
-
-  if (tipoReceitaAtiva === 'comum') {
-    htmlFinal = `
-    <div class="pagina">
-      <div class="receita-container">
-        ${montarLayoutComum(1, [], true)}
-        ${montarLayoutComum(2, [], true)}
-      </div>
-    </div>`;
-  } else {
-    htmlFinal = `
-    <div class="pagina">
-      <div class="receita-container">
-        ${montarLayoutEspecial('1ª VIA', '', true)}
-        ${montarLayoutEspecial('2ª VIA', '', true)}
-      </div>
-    </div>`;
-  }
-
-  document.getElementById('printArea').innerHTML = htmlFinal;
-
-  setTimeout(() => {
-    window.print();
-  }, 300);
-}
-
-/* =========================================
-   GERAÇÃO DA IMPRESSÃO DA RECEITA
-========================================= */
-async function imprimir(){
-  const primeiroMed = document.querySelector('.grupo .nome');
-  let temAlgumMed = false;
-  document.querySelectorAll('.grupo .nome').forEach(i => {
-    if (i.value.trim() !== '') temAlgumMed = true;
+  document.querySelectorAll('.grupo .nome').forEach(inputMed => {
+    if (inputMed.value.trim() !== '') {
+      temMedicamento = true;
+    } else if (!primeiroCampoMedVazio) {
+      primeiroCampoMedVazio = inputMed;
+    }
   });
 
-  if (!temAlgumMed) {
-    if (primeiroMed) {
-      primeiroMed.classList.add('campo-invalido');
-      primeiroMed.focus();
+  if (!temMedicamento) {
+    if (primeiroCampoMedVazio) {
+      primeiroCampoMedVazio.classList.add('campo-invalido');
+      primeiroCampoMedVazio.focus();
     }
-    alert("Adicione pelo menos um medicamento.");
+    alert("Por favor, informe pelo menos um medicamento antes de imprimir a receita.");
+    return false;
+  }
+
+  return true;
+}
+
+/* =========================================
+   IMPRESSÃO DA RECEITA EM BRANCO
+========================================= */
+function imprimirEmBranco() {
+  definirOrientacaoImpressao('landscape');
+  document.body.classList.remove('imprimindo-exame');
+
+  let paciente = document.getElementById('paciente').value.trim();
+  let cpf = document.getElementById('rg').value.trim();
+  let endereco = document.getElementById('endereco').value.trim();
+  let data = dataAtualExtenso();
+  let print = document.getElementById('printArea');
+  print.innerHTML = '';
+
+  const linhasEmBrancoComum = Array.from({ length: 12 }, (_, idx) => `
+    <div class="linha-manual-branco">
+      <span style="font-size: 11px; font-weight: 700; min-width: 18px;">${idx + 1}.</span>
+      <div class="traco-manual-branco"></div>
+    </div>
+  `).join('');
+
+  if (tipoReceitaAtiva === 'comum') {
+    const pacienteHtml = paciente
+      ? `${paciente}${cpf ? ` &nbsp;|&nbsp; <b>CPF:</b> ${cpf}` : ''}`
+      : `<span style="display:inline-block; border-bottom:1px solid #000; width:76%; height:12px;"></span>`;
+
+    const enderecoHtml = endereco
+      ? endereco
+      : `<span style="display:inline-block; border-bottom:1px solid #000; width:83%; height:11px;"></span>`;
+
+    function criarViaComumEmBranco(via) {
+      return `
+      <div class="receita comum">
+        <div class="via">${via}</div>
+        <div class="header-comum">
+          <img src="brasao.png" onerror="this.style.display='none'">
+          <div class="header-text-comum">
+            <b>CENTRO DE SAÚDE III DE REGINÓPOLIS</b><br>
+            Avenida Padre Anchieta, 441 - Issa Salmen<br>
+            Reginópolis/SP
+          </div>
+        </div>
+        <div class="paciente-comum">
+          <div><b>Paciente:</b> ${pacienteHtml}</div>
+          <div class="endereco-impressao-comum"><b>Endereço:</b> ${enderecoHtml}</div>
+        </div>
+        <div class="titulo-prescricao">PRESCRIÇÃO MÉDICA</div>
+        <div style="flex:1; display:flex; flex-direction:column; justify-content:space-between; padding: 2px 0;">
+          ${linhasEmBrancoComum}
+        </div>
+        <div class="footer-comum">
+          <div class="data-comum">Reginópolis, ${data}</div>
+          <div class="assinatura-medico-box">
+            <div class="linha-assinatura-comum">Assinatura e Carimbo do Médico</div>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    print.innerHTML = `
+      <div class="pagina">
+        <div class="receita-container">
+          ${criarViaComumEmBranco("1ª VIA - PACIENTE")}
+          ${criarViaComumEmBranco("2ª VIA - FARMÁCIA")}
+        </div>
+      </div>`;
+  } else {
+    const linhasEmBrancoEspecial = Array.from({ length: 8 }, (_, idx) => `
+      <div class="linha-manual-branco" style="margin-bottom: 10px;">
+        <span style="font-size: 11px; font-weight: 700; min-width: 18px;">${idx + 1}.</span>
+        <div class="traco-manual-branco"></div>
+      </div>
+    `).join('');
+
+    function criarViaEspecialEmBranco(via) {
+      return `
+      <div class="receita especial">
+        <div class="header-especial">
+          <span class="via-especial">${via}</span>
+          <div class="titulo-especial">RECEITUÁRIO CONTROLE ESPECIAL</div>
+        </div>
+        <div class="emitente-box">
+          <b>IDENTIFICAÇÃO DO EMITENTE</b><br>
+          <b>Centro de Saúde III de Reginópolis</b><br>
+          Avenida Padre Anchieta, 441 - Issa Salmen — Reginópolis/SP
+        </div>
+        <div class="box-paciente">
+          <div class="linha-box"><span class="label-box">Paciente:</span> ${paciente}</div>
+          <div class="linha-box"><span class="label-box">Endereço:</span> ${endereco}</div>
+        </div>
+        <div class="prescricao-especial">
+          <div class="titulo-prescricao">PRESCRIÇÃO</div>
+          <div style="padding-top: 6px;">
+            ${linhasEmBrancoEspecial}
+          </div>
+        </div>
+        <div class="assinatura-acima-rodape">
+          <div class="linha-carimbo-assinatura">Carimbo e Assinatura do Médico</div>
+        </div>
+        <div class="data-acima-rodape">Data: ${data}</div>
+        <div class="rodape-especial">
+          <div class="bloco">
+            <b>IDENTIFICAÇÃO DO COMPRADOR</b>
+            <div class="linha-inline">
+              <div class="campo">Nome:<div class="traco"></div></div>
+              <div class="campo">Ident:<div class="traco"></div></div>
+              <div class="campo">Org. Emissor:<div class="traco"></div></div>
+              <div class="campo">End:<div class="traco"></div></div>
+              <div class="campo">Cidade:<div class="traco"></div></div>
+              <div class="campo">UF:<div class="traco"></div></div>
+              <div class="campo">Telefone:<div class="traco"></div></div>
+            </div>
+          </div>
+          <div class="bloco">
+            <b>IDENTIFICAÇÃO DO FORNECEDOR</b>
+            <div class="linha-inline fornecedor-linhas">
+              <div class="campo linha-vazia"><div class="traco"></div></div>
+              <div class="campo linha-vazia"><div class="traco"></div></div>
+              <div class="campo linha-vazia"><div class="traco"></div></div>
+              <div class="campo linha-vazia"><div class="traco"></div></div>
+              <div class="campo">Assinatura do Farmacêutico:<div class="traco"></div></div>
+              <div class="campo">Data:<div class="traco"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    print.innerHTML = `
+      <div class="pagina">
+        <div class="receita-container">
+          ${criarViaEspecialEmBranco("1ª VIA - RETENÇÃO DA FARMÁCIA")}
+          ${criarViaEspecialEmBranco("2ª VIA - ORIENTAÇÃO AO PACIENTE")}
+        </div>
+      </div>`;
+  }
+
+  window.print();
+}
+
+/* =========================================
+   IMPRESSÃO E DISTRIBUIÇÃO POR PÁGINA (RECEITUÁRIO)
+========================================= */
+async function imprimir(){
+  if (!validarCamposImpressao()) {
     return;
   }
 
+  definirOrientacaoImpressao('landscape');
+  document.body.classList.remove('imprimindo-exame');
+
   await sincronizarMedicamentosCatalogoNaImpressao();
+
   atualizarEndereco();
-  await salvarPaciente();
+  await salvarPaciente(true);
 
-  let htmlFinal = "";
+  let paciente = document.getElementById('paciente').value;
+  let cpf = document.getElementById('rg').value;
+  let endereco = document.getElementById('endereco').value;
+  let data = dataAtualExtenso();
+  let print = document.getElementById('printArea');
+  print.innerHTML = '';
 
-  if (tipoReceitaAtiva === 'comum') {
-    const porPagina = 6;
-    let medicamentosHTML = [];
-    let numero = 1;
+  const modoManipulado = document.getElementById('medContainer').classList.contains('modo-manipulado') && tipoReceitaAtiva === 'especial';
 
-    document.querySelectorAll('.grupo').forEach(g => {
-      let nome = g.querySelector('.nome').value.trim();
-      if(nome !== "") {
-        let qtd = g.querySelector('.qtd').value || "";
-        let forma = g.querySelector('.forma').value;
-        let formaFinal = forma === "outros" ? g.querySelector('.outroForma').value : pluralizarUnidadeComum(forma, qtd);
-        let tipoComprimido = (forma === "cps" || forma === "cap") ? (g.querySelector('.tipo-comprimido')?.value.trim() || "") : "";
-        let pos = g.querySelector('.pos').value || "";
+  if (modoManipulado) {
+    let componentes = [];
+    document.querySelectorAll('.grupo .nome').forEach(n => {
+      if (n.value.trim()) componentes.push(n.value.trim());
+    });
+    let qtdF = document.getElementById('qtdFormula').value.trim();
+    let formaF = document.getElementById('formaFormula').value;
+    let formaFinalF = formaF === 'outros' ? document.getElementById('outroFormaFormula').value : formaF;
+    let qtdTexto = `${formatarNumero(qtdF)} ${formaFinalF}`.trim();
+    let posF = document.getElementById('posologiaFormula').value.trim();
 
-        let rDeterminado = g.querySelector('input[value="determinado"]');
-        let rContinuo = g.querySelector('input[value="continuo"]');
-        let eUsoContinuo = rContinuo && rContinuo.checked;
-        let stringDias = "";
-        
-        if (rDeterminado && rDeterminado.checked) {
-          let dias = g.querySelector('.qtd-dias').value;
-          if (dias) {
-            stringDias = ` por ${dias} dias`;
-          }
-        } else if (eUsoContinuo) {
-          stringDias = " - Uso Contínuo";
-        }
+    let compHtml = componentes.map(c => `<div class="componente-item">${c}</div>`).join('');
 
-        let tempoIndeterminadoHTML = eUsoContinuo ? `<div class="tempo-indeterminado-comum">Período indeterminado</div>` : '';
-        let tipoComprimidoHTML = tipoComprimido ? `<span class="tipo-comprimido-impressao">${tipoComprimido}</span>` : '';
+    let blocoManipuladoHtml = `
+      <div class="bloco-manipulado">
+        <div class="wrapper-chave-manipulado">
+          <div class="container-componentes-chave">
+            <div class="lista-componentes">${compHtml}</div>
+            <div class="chave-colchete"></div>
+          </div>
+          <div class="tracejado-manipulado"></div>
+          <div class="qtd-consolidada-manipulado">${qtdTexto}</div>
+        </div>
+        ${posF ? `<div class="posologia-manipulado-impressa">${posF}</div>` : ''}
+      </div>`;
 
-        medicamentosHTML.push(`
+    function criarViaManipulado(via){
+      return `
+      <div class="receita especial">
+        <div class="header-especial">
+          <span class="via-especial">${via}</span>
+          <div class="titulo-especial">RECEITUÁRIO CONTROLE ESPECIAL</div>
+        </div>
+        <div class="emitente-box">
+          <b>IDENTIFICAÇÃO DO EMITENTE</b><br>
+          <b>Centro de Saúde III de Reginópolis</b><br>
+          Avenida Padre Anchieta, 441 - Issa Salmen — Reginópolis/SP
+        </div>
+        <div class="box-paciente">
+          <div class="linha-box"><span class="label-box">Paciente:</span> ${paciente}</div>
+          <div class="linha-box"><span class="label-box">Endereço:</span> ${endereco}</div>
+        </div>
+        <div class="prescricao-especial">
+          <div class="titulo-prescricao">PRESCRIÇÃO</div>
+          ${blocoManipuladoHtml}
+        </div>
+        <div class="assinatura-acima-rodape">
+          <div class="linha-carimbo-assinatura">Carimbo e Assinatura do Médico</div>
+        </div>
+        <div class="data-acima-rodape">Data: ${data}</div>
+        <div class="rodape-especial">
+          <div class="bloco">
+            <b>IDENTIFICAÇÃO DO COMPRADOR</b>
+            <div class="linha-inline">
+              <div class="campo">Nome:<div class="traco"></div></div>
+              <div class="campo">Ident:<div class="traco"></div></div>
+              <div class="campo">Org. Emissor:<div class="traco"></div></div>
+              <div class="campo">End:<div class="traco"></div></div>
+              <div class="campo">Cidade:<div class="traco"></div></div>
+              <div class="campo">UF:<div class="traco"></div></div>
+              <div class="campo">Telefone:<div class="traco"></div></div>
+            </div>
+          </div>
+          <div class="bloco">
+            <b>IDENTIFICAÇÃO DO FORNECEDOR</b>
+            <div class="linha-inline fornecedor-linhas">
+              <div class="campo linha-vazia"><div class="traco"></div></div>
+              <div class="campo linha-vazia"><div class="traco"></div></div>
+              <div class="campo linha-vazia"><div class="traco"></div></div>
+              <div class="campo linha-vazia"><div class="traco"></div></div>
+              <div class="campo">Assinatura do Farmacêutico:<div class="traco"></div></div>
+              <div class="campo">Data:<div class="traco"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    print.innerHTML = `
+      <div class="pagina">
+        <div class="receita-container">
+          ${criarViaManipulado("1ª VIA - RETENÇÃO DA FARMÁCIA")}
+          ${criarViaManipulado("2ª VIA - ORIENTAÇÃO AO PACIENTE")}
+        </div>
+      </div>`;
+
+    window.print();
+    return;
+  }
+
+  let meds = [];
+  document.querySelectorAll('.grupo').forEach(g=>{
+    let nome = g.querySelector('.nome').value;
+    let qtd = formatarNumero(g.querySelector('.qtd').value);
+    let forma = g.querySelector('.forma').value;
+    let outroForma = g.querySelector('.outroForma').value;
+    let pos = g.querySelector('.pos').value;
+    let tipoComprimido = (forma === 'cps' || forma === 'cap') ? (g.querySelector('.tipo-comprimido')?.value || '') : '';
+    let rContinuo = g.querySelector('input[value="continuo"]');
+    let isContinuo = rContinuo ? rContinuo.checked : true;
+    let dias = g.querySelector('.qtd-dias')?.value || "";
+
+    if(nome){
+      meds.push({nome, qtd, forma, outroForma, tipoComprimido, pos, isContinuo, dias});
+    }
+  });
+
+  if(tipoReceitaAtiva === 'comum') {
+    const porPagina = 5;
+    for(let i = 0; i < meds.length; i += porPagina){
+      let grupoMeds = meds.slice(i, i + porPagina);
+      let itens = "";
+      grupoMeds.forEach((m, index) => {
+        let numeroItem = i + index + 1;
+        let formaFinal = m.forma === 'outros' ? m.outroForma : pluralizarUnidadeComum(m.forma, m.qtd);
+        let textoTempo = m.isContinuo ? "Tempo indeterminado" : (m.dias ? `Tempo determinado: ${m.dias} dias` : "");
+        let linhaTempoHtml = textoTempo ? `<div class="tempo-indeterminado-comum">${textoTempo}</div>` : "";
+        let tipoComprimidoHtml = ((m.forma === 'cps' || m.forma === 'cap') && m.tipoComprimido)
+          ? `<div class="tipo-comprimido-impressao">${m.tipoComprimido}</div>`
+          : "";
+
+        itens += `
         <li class="med-li">
           <div class="linha-med-impressao">
-            ${formatarNomeMedicamentoComum(numero, nome)}
+            <span class="nome-num">${numeroItem}. ${m.nome}</span>
             <span class="tracejado-comum"></span>
-            <span class="quant-med-comum">${qtd} ${formaFinal}</span>
+            <span class="quant-med-comum">${m.qtd} ${formaFinal}</span>
           </div>
           <div class="linha-separadora-comum"></div>
           <div class="linha-posologia-tipo">
             <div class="posologia-esquerda">
-              ${tempoIndeterminadoHTML}
-              <div class="posologia-comum">${pos}${stringDias}</div>
+              ${linhaTempoHtml}
+              <div class="posologia-comum">${m.pos}</div>
             </div>
-            ${tipoComprimidoHTML}
+            ${tipoComprimidoHtml}
           </div>
-        </li>`);
-        numero++;
-      }
-    });
+        </li>`;
+      });
 
-    for(let i=0; i<medicamentosHTML.length; i+=porPagina){
-      let blocoMeds = medicamentosHTML.slice(i, i+porPagina);
-      htmlFinal += `
+      function criarViaComum(via){
+        const cpfHtml = cpf ? ` &nbsp;|&nbsp; <b>CPF:</b> ${cpf}` : "";
+        const enderecoHtml = endereco ? `<div class="endereco-impressao-comum"><b>Endereço:</b> ${endereco}</div>` : "";
+        return `
+        <div class="receita comum">
+          <div class="via">${via}</div>
+          <div class="header-comum">
+            <img src="brasao.png" onerror="this.style.display='none'">
+            <div class="header-text-comum">
+              <b>CENTRO DE SAÚDE III DE REGINÓPOLIS</b><br>
+              Avenida Padre Anchieta, 441 - Issa Salmen<br>
+              Reginópolis/SP
+            </div>
+          </div>
+          <div class="paciente-comum">
+            <div><b>Paciente:</b> ${paciente}${cpfHtml}</div>
+            ${enderecoHtml}
+          </div>
+          <div class="titulo-prescricao">PRESCRIÇÃO MÉDICA</div>
+          <ol>${itens}</ol>
+          <div class="footer-comum">
+            <div class="data-comum">Reginópolis, ${data}</div>
+            <div class="assinatura-medico-box">
+              <div class="linha-assinatura-comum">Assinatura e Carimbo do Médico</div>
+            </div>
+          </div>
+        </div>`;
+      }
+
+      print.innerHTML += `
       <div class="pagina">
         <div class="receita-container">
-          ${montarLayoutComum(1, blocoMeds, false)}
-          ${montarLayoutComum(2, blocoMeds, false)}
+          ${criarViaComum("1ª VIA - PACIENTE")}
+          ${criarViaComum("2ª VIA - FARMÁCIA")}
         </div>
       </div>`;
     }
-
   } else {
-    const porPagina = 6;
-    const modoManipulado = document.getElementById('medContainer').classList.contains('modo-manipulado');
-    let paginasMedsHTML = [];
-
-    if (modoManipulado) {
-      let componentesHTML = '';
-      document.querySelectorAll('.grupo').forEach(g => {
-        let nome = g.querySelector('.nome').value;
-        if(!nome) return;
-        componentesHTML += `<div class="componente-item">${nome}</div>`;
-      });
-
-      let qtdF = document.getElementById('qtdFormula').value;
-      let formaF = document.getElementById('formaFormula').value;
-      let formaFinalF = formaF === 'outros' ? document.getElementById('outroFormaFormula').value : formaF;
-      let quantidadeFormulaCompleta = qtdF && formaFinalF ? qtdF + ' ' + formaFinalF : qtdF;
-      let posologiaUnica = document.getElementById('posologiaFormula').value.trim();
-
-      paginasMedsHTML.push(`
-      <div class="med-item-especial" style="border-bottom: none;">
-        <div class="bloco-manipulado">
-          <div class="wrapper-chave-manipulado">
-            <div class="container-componentes-chave">
-              <div class="lista-componentes">
-                ${componentesHTML}
-              </div>
-              <div class="chave-colchete"></div>
-            </div>
-            <span class="tracejado-manipulado"></span>
-            <div class="qtd-consolidada-manipulado">
-              ${quantidadeFormulaCompleta}
-            </div>
-          </div>
-          ${posologiaUnica ? `<div class="posologia-manipulado-impressa">${posologiaUnica}</div>` : ''}
-        </div>
-      </div>`);
-    } else {
-      let numeroMed = 1;
-      document.querySelectorAll('.grupo').forEach(g=>{
-        let nome = g.querySelector('.nome').value;
-        let qtd = g.querySelector('.qtd').value;
-        let forma = g.querySelector('.forma').value;
-        let outroForma = g.querySelector('.outroForma').value;
-        let tipoComprimido = (forma === 'cps' || forma === 'cap') ? (g.querySelector('.tipo-comprimido')?.value.trim() || "") : "";
-        let pos = g.querySelector('.pos').value;
-
-        if(!nome) return;
-        let formaFinal = forma === 'outros' ? outroForma : forma;
-        let quantidadeCompleta = qtd && formaFinal ? qtd + ' ' + formaFinal : qtd;
-        let tipoComprimidoHTML = tipoComprimido ? `<span class="tipo-comprimido-especial">${tipoComprimido}</span>` : '';
-
-        paginasMedsHTML.push(`
+    const porPagina = 4;
+    for(let i = 0; i < meds.length; i += porPagina){
+      let grupoMeds = meds.slice(i, i + porPagina);
+      let itens = "";
+      grupoMeds.forEach((m, index) => {
+        let numeroItem = i + index + 1;
+        let formaFinal = m.forma === 'outros' ? m.outroForma : pluralizarUnidadeComum(m.forma, m.qtd);
+        let tipoComprimidoHtml = ((m.forma === 'cps' || m.forma === 'cap') && m.tipoComprimido)
+          ? `<div class="tipo-comprimido-especial">${m.tipoComprimido}</div>`
+          : "";
+        itens += `
         <div class="med-item-especial">
-          <div class="medicamento-linha"><span class="nome-med-especial">${numeroMed} - ${nome}</span><span class="tracejado-especial"></span><span class="qtd-med-especial">${quantidadeCompleta}</span></div>
+          <div class="medicamento-linha">
+            <span class="nome-med-especial">${numeroItem}. ${m.nome}</span>
+            <span class="tracejado-especial"></span>
+            <span class="qtd-med-especial">${m.qtd} ${formaFinal}</span>
+          </div>
           <div class="linha-separadora-especial"></div>
           <div class="linha-pos-especial-flex">
-            <div class="pos-linha-especial">${pos}</div>
-            ${tipoComprimidoHTML}
+            <div class="pos-linha-especial">${m.pos}</div>
+            ${tipoComprimidoHtml}
           </div>
-        </div>`);
-        numeroMed++;
+        </div>`;
       });
-    }
 
-    for (let i = 0; i < paginasMedsHTML.length; i += porPagina) {
-      let blocoMeds = paginasMedsHTML.slice(i, i + porPagina).join("");
-      htmlFinal += `
+      function criarViaEspecial(via){
+        return `
+        <div class="receita especial">
+          <div class="header-especial">
+            <span class="via-especial">${via}</span>
+            <div class="titulo-especial">RECEITUÁRIO CONTROLE ESPECIAL</div>
+          </div>
+          <div class="emitente-box">
+            <b>IDENTIFICAÇÃO DO EMITENTE</b><br>
+            <b>Centro de Saúde III de Reginópolis</b><br>
+            Avenida Padre Anchieta, 441 - Issa Salmen — Reginópolis/SP
+          </div>
+          <div class="box-paciente">
+            <div class="linha-box"><span class="label-box">Paciente:</span> ${paciente}</div>
+            <div class="linha-box"><span class="label-box">Endereço:</span> ${endereco}</div>
+          </div>
+          <div class="prescricao-especial">
+            <div class="titulo-prescricao">PRESCRIÇÃO</div>
+            ${itens}
+          </div>
+          <div class="assinatura-acima-rodape">
+            <div class="linha-carimbo-assinatura">Carimbo e Assinatura do Médico</div>
+          </div>
+          <div class="data-acima-rodape">Data: ${data}</div>
+          <div class="rodape-especial">
+            <div class="bloco">
+              <b>IDENTIFICAÇÃO DO COMPRADOR</b>
+              <div class="linha-inline">
+                <div class="campo">Nome:<div class="traco"></div></div>
+                <div class="campo">Ident:<div class="traco"></div></div>
+                <div class="campo">Org. Emissor:<div class="traco"></div></div>
+                <div class="campo">End:<div class="traco"></div></div>
+                <div class="campo">Cidade:<div class="traco"></div></div>
+                <div class="campo">UF:<div class="traco"></div></div>
+                <div class="campo">Telefone:<div class="traco"></div></div>
+              </div>
+            </div>
+            <div class="bloco">
+              <b>IDENTIFICAÇÃO DO FORNECEDOR</b>
+              <div class="linha-inline fornecedor-linhas">
+                <div class="campo linha-vazia"><div class="traco"></div></div>
+                <div class="campo linha-vazia"><div class="traco"></div></div>
+                <div class="campo linha-vazia"><div class="traco"></div></div>
+                <div class="campo linha-vazia"><div class="traco"></div></div>
+                <div class="campo">Assinatura do Farmacêutico:<div class="traco"></div></div>
+                <div class="campo">Data:<div class="traco"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>`;
+      }
+
+      print.innerHTML += `
       <div class="pagina">
         <div class="receita-container">
-          ${montarLayoutEspecial('1ª VIA', blocoMeds, false)}
-          ${montarLayoutEspecial('2ª VIA', blocoMeds, false)}
+          ${criarViaEspecial("1ª VIA - RETENÇÃO DA FARMÁCIA")}
+          ${criarViaEspecial("2ª VIA - ORIENTAÇÃO AO PACIENTE")}
         </div>
       </div>`;
     }
   }
-
-  document.getElementById('printArea').innerHTML = htmlFinal;
-
-  setTimeout(() => {
-    window.print();
-  }, 300);
+  window.print();
 }
 
-/* LISTENERS */
-document.getElementById('numero').addEventListener('input', function() {
+/* =====================================================================
+   MÓDULO DE SOLICITAÇÃO DE EXAMES (INTEGRADO AO GOOGLE FIRESTORE)
+===================================================================== */
+function atualizarContadorExames() {
+  const el = document.getElementById('contadorExamesSelecionados');
+  if (!el) return;
+  el.textContent = `${procedimentosSelecionados.length} exame(s) selecionado(s)`;
+}
+
+function limparSelecaoExamesNaTela() {
+  procedimentosSelecionados = [];
+  atualizarContadorExames();
+  renderizarListaProcedimentosTela();
+}
+
+function alternarTelaCheia() {
+  const secao = document.getElementById('secaoProcedimentos');
+  const btn = document.getElementById('btnAlternarTelaCheia');
+  secao.classList.toggle('tela-cheia');
+  
+  if (secao.classList.contains('tela-cheia')) {
+    btn.innerHTML = '✖ Sair da Tela Cheia';
+  } else {
+    btn.innerHTML = '⛶ Tela Cheia';
+  }
+}
+
+function renderizarListaProcedimentosTela() {
+  const container = document.getElementById('listaProcedimentosTela');
+  if (!container) return;
+
+  const termoBusca = (document.getElementById('buscaProcedimentoTela')?.value || '').trim().toUpperCase();
+  const procsFiltrados = termoBusca
+    ? cacheProcedimentos.filter(p => p.includes(termoBusca))
+    : cacheProcedimentos;
+
+  container.innerHTML = '';
+
+  if (procsFiltrados.length === 0) {
+    container.innerHTML = '<div style="grid-column: span 3; text-align: center; color: var(--text-secondary); padding: 20px; font-size: 13px;">Nenhum procedimento encontrado.</div>';
+    return;
+  }
+
+  procsFiltrados.forEach((proc, index) => {
+    const item = document.createElement('div');
+    item.className = 'item-checkbox';
+    
+    const infoContainer = document.createElement('div');
+    infoContainer.className = 'info-check-container';
+    
+    const chk = document.createElement('input');
+    chk.type = 'checkbox';
+    chk.id = 'proc_tela_' + index;
+    chk.value = proc;
+    chk.checked = procedimentosSelecionados.includes(proc);
+    
+    chk.onchange = () => {
+      if (chk.checked) {
+        if (!procedimentosSelecionados.includes(proc)) {
+          procedimentosSelecionados.push(proc);
+        }
+      } else {
+        procedimentosSelecionados = procedimentosSelecionados.filter(p => p !== proc);
+      }
+      atualizarContadorExames();
+    };
+    
+    const lbl = document.createElement('label');
+    lbl.htmlFor = 'proc_tela_' + index;
+    lbl.textContent = proc;
+    lbl.title = proc;
+    
+    infoContainer.appendChild(chk);
+    infoContainer.appendChild(lbl);
+    
+    const btnExcluir = document.createElement('button');
+    btnExcluir.type = 'button';
+    btnExcluir.className = 'btn-excluir-proc';
+    btnExcluir.innerHTML = '✕';
+    btnExcluir.title = 'Excluir procedimento do banco';
+    btnExcluir.onclick = (e) => {
+      e.stopPropagation();
+      removerProcedimentoNuvem(proc);
+    };
+    
+    item.appendChild(infoContainer);
+    item.appendChild(btnExcluir);
+    container.appendChild(item);
+  });
+}
+
+async function salvarNovoProcedimentoNuvem() {
+  const input = document.getElementById('novoProcedimentoInput');
+  const novoTexto = input.value.trim().toUpperCase();
+  
+  if (!novoTexto) {
+    alert("Digite o nome do procedimento antes de salvar.");
+    input.focus();
+    return;
+  }
+  if (!firebaseAtivo || !db) {
+    alert("Conecte o Firebase primeiro.");
+    return;
+  }
+
+  if (cacheProcedimentos.some(p => p.toUpperCase() === novoTexto)) {
+    alert("Este procedimento já está cadastrado na lista.");
+    if (!procedimentosSelecionados.includes(novoTexto)) {
+      procedimentosSelecionados.push(novoTexto);
+      atualizarContadorExames();
+      renderizarListaProcedimentosTela();
+    }
+    input.value = "";
+    return;
+  }
+
+  try {
+    atualizarStatusNuvem("⟳ Salvando exame no catálogo...", "sincronizando");
+    const docId = gerarIdDocumento(novoTexto);
+    await db.collection("catalogo_exames").doc(docId).set({
+      nome: novoTexto,
+      criadoEm: firebase.firestore.FieldValue.serverTimestamp()
+    }, { merge: true });
+
+    if (!procedimentosSelecionados.includes(novoTexto)) {
+      procedimentosSelecionados.push(novoTexto);
+      atualizarContadorExames();
+    }
+
+    input.value = "";
+    sinalizarSalvamento();
+  } catch (e) {
+    console.error("Erro ao salvar exame no Firestore:", e);
+    atualizarStatusNuvem("⚠ Erro ao salvar exame", "erro");
+  }
+}
+
+async function removerProcedimentoNuvem(nomeProc) {
+  if (!firebaseAtivo || !db) return;
+  if (!confirm(`Tem certeza que deseja excluir "${nomeProc}" da lista permanente do Google Cloud?`)) return;
+
+  try {
+    atualizarStatusNuvem("⟳ Removendo exame...", "sincronizando");
+    const docId = gerarIdDocumento(nomeProc);
+    await db.collection("catalogo_exames").doc(docId).delete();
+    procedimentosSelecionados = procedimentosSelecionados.filter(p => p !== nomeProc);
+    atualizarContadorExames();
+    sinalizarSalvamento();
+  } catch (e) {
+    console.error("Erro ao remover exame do Firestore:", e);
+    atualizarStatusNuvem("⚠ Erro ao remover exame", "erro");
+  }
+}
+
+/* =========================================
+   HISTÓRICO DE EXAMES NO FIRESTORE (COM QUEM SOLICITOU)
+========================================= */
+function gerarResumoExames(listaExames) {
+  if (!Array.isArray(listaExames) || listaExames.length === 0) return "-";
+  const textoCompleto = listaExames.join(", ");
+  if (textoCompleto.length <= 24) return textoCompleto;
+  return textoCompleto.substring(0, 21) + "...";
+}
+
+function obterHistoricoPacienteAtual() {
+  const nomePaciente = document.getElementById('paciente').value.trim().toLowerCase();
+  if (!nomePaciente) return [];
+  return cacheHistoricoExames.filter(item => (item.pacienteNome || '').trim().toLowerCase() === nomePaciente);
+}
+
+async function registrarSolicitacaoExamesNaNuvem(listaExames) {
+  const nomePaciente = document.getElementById('paciente').value.trim();
+  if (!nomePaciente || !listaExames || listaExames.length === 0 || !firebaseAtivo || !db) return;
+
+  const agora = new Date();
+  const dataFormatada = agora.toLocaleDateString('pt-BR');
+  const horaFormatada = agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  const acsAtual = obterUsuarioLogado();
+
+  const idRegistro = String(agora.getTime());
+  const registro = {
+    id: idRegistro,
+    timestamp: agora.getTime(),
+    pacienteNome: nomePaciente,
+    pacienteCpf: document.getElementById('rg').value.trim(),
+    data: dataFormatada,
+    hora: horaFormatada,
+    exames: [...listaExames],
+    justificativa: document.getElementById('justificativa').value.trim(),
+    observacoes: document.getElementById('observacoes').value.trim(),
+    solicitadoPorNome: acsAtual ? acsAtual.nome : '',
+    solicitadoPorCpf: acsAtual ? acsAtual.cpf : ''
+  };
+
+  try {
+    await db.collection("solicitacoes_exames").doc(idRegistro).set(registro);
+  } catch (e) {
+    console.error("Erro ao salvar histórico de exames no Firestore:", e);
+  }
+}
+
+function abrirPainelHistorico() {
+  const nomePaciente = document.getElementById('paciente').value.trim();
+  document.getElementById('subtituloPacienteHistorico').textContent = nomePaciente
+    ? `Paciente: ${nomePaciente}`
+    : "Paciente: Todos / Nenhum paciente selecionado";
+
+  renderizarTabelaHistorico();
+  document.getElementById('modalHistoricoExames').style.display = 'flex';
+}
+
+function fecharPainelHistorico() {
+  document.getElementById('modalHistoricoExames').style.display = 'none';
+}
+
+function renderizarTabelaHistorico() {
+  const nomePaciente = document.getElementById('paciente').value.trim();
+  const corpo = document.getElementById('corpoHistoricoExames');
+  const btnExcluirTudo = document.getElementById('btnExcluirTodoHistorico');
+
+  const registros = nomePaciente ? obterHistoricoPacienteAtual() : cacheHistoricoExames;
+  btnExcluirTudo.style.display = registros.length > 0 ? 'inline-flex' : 'none';
+
+  if (registros.length === 0) {
+    corpo.innerHTML = `<div style="text-align: center; padding: 36px 16px; color: var(--text-secondary); font-size: 14px;">
+      ${nomePaciente
+        ? `Nenhuma solicitação de exames registrada anteriormente para <strong>${nomePaciente}</strong>.`
+        : "Nenhuma solicitação de exames registrada no sistema."}
+    </div>`;
+    return;
+  }
+
+  let linhas = "";
+  registros.forEach((reg) => {
+    const qtd = reg.exames ? reg.exames.length : 0;
+    const resumoTexto = gerarResumoExames(reg.exames);
+    const resumoCompleto = reg.exames ? reg.exames.join(", ") : "";
+    const solicitanteTexto = reg.solicitadoPorNome
+      ? `${reg.solicitadoPorNome}${reg.solicitadoPorCpf ? '<br><small style="color:var(--text-secondary);">CPF: ' + reg.solicitadoPorCpf + '</small>' : ''}`
+      : '<span style="color: var(--text-muted);">Não identificado</span>';
+    const colunaPaciente = !nomePaciente ? `<td><strong>${reg.pacienteNome || '-'}</strong></td>` : '';
+
+    linhas += `
+      <tr>
+        ${colunaPaciente}
+        <td><strong>${reg.data || '-'}</strong></td>
+        <td>${reg.hora || '-'}</td>
+        <td>${solicitanteTexto}</td>
+        <td>${qtd} exame(s)</td>
+        <td class="resumo-exames-celula" title="${resumoCompleto.replace(/"/g, '&quot;')}">${resumoTexto}</td>
+        <td style="text-align: right;">
+          <div class="acoes-linha-historico">
+            <button type="button" class="btn-util" onclick="abrirDetalheRegistro('${reg._docId}')">Ver Exames</button>
+            <button type="button" class="btn-remover-med" onclick="excluirRegistroHistorico('${reg._docId}')" title="Excluir este registro">Excluir</button>
+          </div>
+        </td>
+      </tr>
+    `;
+  });
+
+  corpo.innerHTML = `
+    <table class="tabela-historico">
+      <thead>
+        <tr>
+          ${!nomePaciente ? '<th>Paciente</th>' : ''}
+          <th>Data</th>
+          <th>Hora</th>
+          <th>Solicitado por (ACS)</th>
+          <th>Qtd.</th>
+          <th>Exames</th>
+          <th style="text-align: right;">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${linhas}
+      </tbody>
+    </table>
+  `;
+}
+
+async function excluirRegistroHistorico(docId) {
+  if (!firebaseAtivo || !db) return;
+  if (!confirm("Tem certeza que deseja excluir este registro de solicitação do histórico?")) return;
+
+  try {
+    atualizarStatusNuvem("⟳ Removendo registro...", "sincronizando");
+    await db.collection("solicitacoes_exames").doc(docId).delete();
+    sinalizarSalvamento();
+  } catch (e) {
+    console.error("Erro ao excluir registro do histórico:", e);
+    atualizarStatusNuvem("⚠ Erro ao excluir registro", "erro");
+  }
+}
+
+async function excluirTodoHistoricoPaciente() {
+  if (!firebaseAtivo || !db) return;
+  const nomePaciente = document.getElementById('paciente').value.trim();
+  const registros = nomePaciente ? obterHistoricoPacienteAtual() : cacheHistoricoExames;
+  if (registros.length === 0) return;
+
+  const alvoTexto = nomePaciente ? `do paciente "${nomePaciente}"` : "de todos os pacientes";
+  if (!confirm(`Tem certeza que deseja excluir TODA a lista de solicitações ${alvoTexto} (${registros.length} registro(s))?`)) return;
+
+  try {
+    atualizarStatusNuvem("⟳ Excluindo histórico...", "sincronizando");
+    const batch = db.batch();
+    registros.forEach(reg => {
+      batch.delete(db.collection("solicitacoes_exames").doc(reg._docId));
+    });
+    await batch.commit();
+    sinalizarSalvamento();
+  } catch (e) {
+    console.error("Erro ao excluir todo histórico:", e);
+    atualizarStatusNuvem("⚠ Erro ao excluir histórico", "erro");
+  }
+}
+
+function abrirDetalheRegistro(docId) {
+  const reg = cacheHistoricoExames.find(item => item._docId === docId);
+  if (!reg) return;
+
+  examesEmVisualizacao = Array.isArray(reg.exames) ? [...reg.exames] : [];
+
+  const subtitulo = reg.solicitadoPorNome
+    ? `Solicitado em ${reg.data} às ${reg.hora} por ${reg.solicitadoPorNome} (CPF: ${reg.solicitadoPorCpf || '-'})`
+    : `Solicitado em ${reg.data} às ${reg.hora}`;
+  document.getElementById('subtituloDataHoraDetalhe').textContent = subtitulo;
+
+  let listaHtml = '<ul class="lista-exames-detalhe">';
+  examesEmVisualizacao.forEach((exame, idx) => {
+    listaHtml += `<li>${idx + 1}. ${exame}</li>`;
+  });
+  listaHtml += '</ul>';
+
+  let infoExtra = "";
+  if (reg.justificativa || reg.observacoes || reg.solicitadoPorNome) {
+    infoExtra = `<div class="info-extra-historico">
+      ${reg.solicitadoPorNome ? `<div><strong>Solicitado por (ACS):</strong> ${reg.solicitadoPorNome}${reg.solicitadoPorCpf ? ' — CPF: ' + reg.solicitadoPorCpf : ''}</div>` : ''}
+      ${reg.justificativa ? `<div><strong>Justificativa:</strong> ${reg.justificativa}</div>` : ''}
+      ${reg.observacoes ? `<div><strong>Observações:</strong> ${reg.observacoes}</div>` : ''}
+    </div>`;
+  }
+
+  document.getElementById('corpoDetalheExames').innerHTML = listaHtml + infoExtra;
+  document.getElementById('modalDetalheExames').style.display = 'flex';
+}
+
+function fecharPainelDetalhe() {
+  document.getElementById('modalDetalheExames').style.display = 'none';
+}
+
+function carregarExamesNoFormularioAtual() {
+  if (!examesEmVisualizacao || examesEmVisualizacao.length === 0) return;
+  procedimentosSelecionados = [...examesEmVisualizacao];
+  atualizarContadorExames();
+  renderizarListaProcedimentosTela();
+  fecharPainelDetalhe();
+  fecharPainelHistorico();
+}
+
+function fecharModalSeClicarFora(event, idModal) {
+  if (event.target.id === idModal) {
+    document.getElementById(idModal).style.display = 'none';
+  }
+}
+
+/* =========================================
+   IMPRESSÃO DA GUIA DE SOLICITAÇÃO DE EXAMES
+   (IDÊNTICO AO FORMULÁRIO ORIGINAL)
+========================================= */
+async function imprimirSolicitacaoExame() {
+  const inputNome = document.getElementById("paciente");
+  const selectSexo = document.getElementById("sexo");
+  const nome = inputNome.value.trim();
+  const sexo = selectSexo.value.trim();
+
+  inputNome.classList.remove("campo-invalido");
+  selectSexo.classList.remove("campo-invalido");
+
+  if (!nome || !sexo) {
+    if (!nome) inputNome.classList.add("campo-invalido");
+    if (!sexo) selectSexo.classList.add("campo-invalido");
+    alert("Os campos Nome do Paciente e Sexo são obrigatórios para imprimir a solicitação de exames.");
+    if (!nome) {
+      inputNome.focus();
+    } else {
+      selectSexo.focus();
+    }
+    return;
+  }
+
+  if (procedimentosSelecionados.length === 0) {
+    alert("Selecione pelo menos um procedimento ou exame antes de imprimir.");
+    return;
+  }
+
+  atualizarEndereco();
+  await salvarPaciente(false);
+  await registrarSolicitacaoExamesNaNuvem(procedimentosSelecionados);
+
+  const cns = document.getElementById("cns").value;
+  const cpf = document.getElementById("rg").value;
+  const dataNascISO = document.getElementById("nascimento").value;
+  const nascimento = formatarDataNascimentoBR(dataNascISO);
+  const idade = calcularIdade(dataNascISO);
+  const mae = document.getElementById("mae").value;
+  const tel = document.getElementById("telefone").value;
+  const numero = document.getElementById("numero").value;
+  const justificativa = document.getElementById("justificativa").value;
+  const observacoes = document.getElementById("observacoes").value;
+
+  const ruaFinal = enderecoSelecionadoExame.rua || document.getElementById("buscaRua").value || "";
+  const bairroFinal = enderecoSelecionadoExame.bairro || document.getElementById("bairro").value || "";
+  const cidadeFinal = enderecoSelecionadoExame.cidade || document.getElementById("cidade").value || "Reginópolis";
+  const estadoFinal = enderecoSelecionadoExame.estado || document.getElementById("uf").value || "SP";
+  const cepFinal = enderecoSelecionadoExame.cep || "";
+
+  let enderecoCompleto = "";
+  if (ruaFinal) enderecoCompleto += ruaFinal;
+  if (numero) enderecoCompleto += (enderecoCompleto ? ", " : "") + numero;
+  if (bairroFinal) enderecoCompleto += (enderecoCompleto ? " - " : "") + bairroFinal;
+  if (cidadeFinal) enderecoCompleto += (enderecoCompleto ? " - " : "") + cidadeFinal;
+  if (estadoFinal) enderecoCompleto += (cidadeFinal ? "/" : "") + estadoFinal;
+  if (cepFinal) enderecoCompleto += " - CEP: " + cepFinal;
+
+  definirOrientacaoImpressao('portrait');
+  document.body.classList.add('imprimindo-exame');
+
+  const printArea = document.getElementById("printArea");
+  printArea.innerHTML = "";
+
+  const grupos = [];
+  for (let i = 0; i < procedimentosSelecionados.length; i += 10) {
+    grupos.push(procedimentosSelecionados.slice(i, i + 10));
+  }
+
+  grupos.forEach((grupo, index) => {
+    let listaHTML = `<ol start="${index * 10 + 1}">`;
+    grupo.forEach(p => {
+      listaHTML += `<li>${p}</li>`;
+    });
+    listaHTML += `</ol>`;
+
+    printArea.innerHTML += `
+    <div class="pagina-exame">
+      <div class="topo">
+        <div class="topo-flex">
+          <div class="logo">
+            <img src="brasao.png" alt="Brasão Reginópolis" onerror="this.style.display='none'">
+          </div>
+          <div class="cabecalho-direita">
+            <strong>Prefeitura Municipal de Reginópolis</strong><br>
+            Centro de Saúde III Dr. Nelson Nogueira<br>
+            Avenida Padre Anchieta 441 - Issa Salmen - Reginópolis<br>
+            CEP: 17190-077<br>
+            Tel.: (14) 3589-1255 / (14) 3589-1114
+          </div>
+        </div>
+      </div>
+
+      <div class="titulo">Solicitação de Exames</div>
+
+      <div class="secao-titulo">Dados do Paciente</div>
+      <table class="tabela">
+        <tr>
+          <td colspan="2" class="campo-nome-impressao">
+            <div class="label">Nome</div>
+            <div class="valor">${nome}</div>
+          </td>
+          <td>
+            <div class="label">CNS</div>
+            <div class="valor">${cns}</div>
+          </td>
+          <td>
+            <div class="label">CPF</div>
+            <div class="valor">${cpf}</div>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <div class="label">Sexo</div>
+            <div class="valor">${sexo}</div>
+          </td>
+          <td>
+            <div class="label">Nascimento</div>
+            <div class="valor">${nascimento}</div>
+          </td>
+          <td>
+            <div class="label">Idade</div>
+            <div class="valor">${idade}</div>
+          </td>
+          <td>
+            <div class="label">Telefone</div>
+            <div class="valor">${tel}</div>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="4">
+            <div class="label">Nome da Mãe</div>
+            <div class="valor">${mae}</div>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="4">
+            <div class="label">Endereço</div>
+            <div class="valor">${enderecoCompleto}</div>
+          </td>
+        </tr>
+      </table>
+
+      <div class="secao-titulo" style="margin-top:10px;">Procedimentos / Exames</div>
+      <div class="procedimentos">
+        ${listaHTML}
+      </div>
+
+      <div class="bloco-justificativa">
+        <div class="titulo-justificativa">Justificativa e Observações</div>
+        <div class="caixa-justificativa">
+          <div class="linha-cabecalho">
+            <div class="titulo-box">Justificativa do Procedimento:</div>
+            <div class="titulo-box">Observações:</div>
+          </div>
+          <div class="linha-conteudo">
+            <div class="texto-box">${justificativa}</div>
+            <div class="texto-box">${observacoes}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rodape">
+        <div class="linha-signature"></div>
+        <div class="assinatura">Assinatura / Carimbo</div>
+        <div class="data-extenso">Reginópolis - SP, ${dataAtualExtenso()}</div>
+      </div>
+    </div>
+    `;
+  });
+
+  window.print();
+}
+
+/* =========================================
+   EVENT LISTENERS GLOBAIS E CAPITALIZAÇÃO
+========================================= */
+document.addEventListener('blur', function(e) {
+  const el = e.target;
+  if (!el || el.readOnly) return;
+
+  if (el.id === 'paciente' || el.id === 'buscaRua' || el.id === 'mae') {
+    el.value = capitalizarTexto(el.value);
+    if (el.id === 'buscaRua') atualizarEndereco();
+    salvarPacienteDebounced();
+  }
+}, true);
+
+document.getElementById('numero').addEventListener('input', () => {
   atualizarEndereco();
   salvarPacienteDebounced();
 });
-document.getElementById('buscaRua').addEventListener('input', function() {
+document.getElementById('uf').addEventListener('change', () => {
   atualizarEndereco();
+  salvarPacienteDebounced();
+});
+document.getElementById('paciente').addEventListener('input', () => {
+  atualizarBotaoMedicamentos();
+  verificarCamposFaltantesExame();
   salvarPacienteDebounced();
 });
 document.getElementById('rg').addEventListener('input', salvarPacienteDebounced);
 document.getElementById('telefone').addEventListener('input', salvarPacienteDebounced);
-document.getElementById('uf').addEventListener('change', function() {
-  atualizarEndereco();
-  salvarPacienteDebounced();
-});
-
-document.getElementById('paciente').addEventListener('blur', function(){
-  this.value = capitalizarTexto(this.value);
-  atualizarBotaoMedicamentos();
-});
-document.getElementById('buscaRua').addEventListener('blur', function(){
-  this.value = capitalizarTexto(this.value);
-});
 
 document.addEventListener('click', function(e){
-  document.querySelectorAll('.sugestoes').forEach(box=>{
-    if(!box.parentElement.contains(e.target)) { box.innerHTML = ''; }
-  });
+  if(!e.target.closest('.auto-wrapper')){
+    document.querySelectorAll('.sugestoes').forEach(s => s.innerHTML = '');
+  }
 });
 
+/* INICIALIZA TEMA, LOGIN DO ACS E PRIMEIRA LINHA DE MEDICAMENTO */
 inicializarTemaSalvo();
+atualizarInterfaceUsuarioLogado();
 addCampos();
 </script>
+
 </body>
 </html>
