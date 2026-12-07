@@ -6149,6 +6149,7 @@ async function imprimir(){
       </div>`;
 
     function criarViaManipulado(via){
+	const pacienteComCpf = cpf ? `${paciente} - ${cpf}` : paciente;
       return `
       <div class="receita especial">
         <div class="header-especial">
@@ -6161,7 +6162,7 @@ async function imprimir(){
           Avenida Padre Anchieta, 441 - Issa Salmen — Reginópolis/SP
         </div>
         <div class="box-paciente">
-          <div class="linha-box"><span class="label-box">Paciente:</span> ${paciente}</div>
+          <div class="linha-box"><span class="label-box">Paciente:</span> ${pacienteComCpf}</div>
           <div class="linha-box"><span class="label-box">Endereço:</span> ${endereco}</div>
         </div>
         <div class="prescricao-especial">
@@ -6265,7 +6266,7 @@ async function imprimir(){
       });
 
       function criarViaComum(via){
-        const cpfHtml = cpf ? ` &nbsp;|&nbsp; <b>CPF:</b> ${cpf}` : "";
+        const pacienteComCpf = cpf ? `${paciente} - ${cpf}` : paciente;
         const enderecoHtml = endereco ? `<div class="endereco-impressao-comum"><b>Endereço:</b> ${endereco}</div>` : "";
         return `
         <div class="receita comum">
@@ -6279,7 +6280,7 @@ async function imprimir(){
             </div>
           </div>
           <div class="paciente-comum">
-            <div><b>Paciente:</b> ${paciente}${cpfHtml}</div>
+            <div><b>Paciente:</b> ${pacienteComCpf}</div>
             ${enderecoHtml}
           </div>
           <div class="titulo-prescricao">PRESCRIÇÃO MÉDICA</div>
@@ -6328,6 +6329,7 @@ async function imprimir(){
       });
 
       function criarViaEspecial(via){
+	  const pacienteComCpf = cpf ? `${paciente} - ${cpf}` : paciente;
         return `
         <div class="receita especial">
           <div class="header-especial">
@@ -6340,7 +6342,7 @@ async function imprimir(){
             Avenida Padre Anchieta, 441 - Issa Salmen — Reginópolis/SP
           </div>
           <div class="box-paciente">
-            <div class="linha-box"><span class="label-box">Paciente:</span> ${paciente}</div>
+            <div class="linha-box"><span class="label-box">Paciente:</span> ${pacienteComCpf}</div>
             <div class="linha-box"><span class="label-box">Endereço:</span> ${endereco}</div>
           </div>
           <div class="prescricao-especial">
