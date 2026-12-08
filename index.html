@@ -5544,9 +5544,9 @@ function abrirModalMedicamentos(){
   }else{
     paciente.medicamentos.forEach((med,index)=>{
       let dataFormatada = med.dataSolicitacao ? formatarDataBR(med.dataSolicitacao) : '';
-      let tagDataHtml = dataFormatada ? `<div class="tag tag-data">Última prescrição: ${dataFormatada}</div>` : '';
+      let tagDataHtml = dataFormatada ? `<div class="tag tag-data">Data última receita: ${dataFormatada}</div>` : '';
       let tagPrescritorHtml = med.prescritoPorNome
-        ? `<div class="tag tag-acs">Prescrito por: ${med.prescritoPorNome}${med.prescritoPorCpf ? ' (' + med.prescritoPorCpf + ')' : ''}</div>`
+        ? `<div class="tag tag-acs">Última receita por: ${med.prescritoPorNome}${med.prescritoPorCpf ? ' (' + med.prescritoPorCpf + ')' : ''}</div>`
         : '';
       let div = document.createElement('div');
 
@@ -6003,11 +6003,9 @@ function imprimirEmBranco() {
           <div class="endereco-impressao-comum"><b>Endereço:</b> ${enderecoHtml}</div>
         </div>
         <div class="titulo-prescricao">PRESCRIÇÃO MÉDICA</div>
-        <div style="flex:1; display:flex; flex-direction:column; justify-content:space-between; padding: 2px 0;">
-          ${linhasEmBrancoComum}
-        </div>
+        
         <div class="footer-comum">
-          <div class="data-comum">Reginópolis, ${data}</div>
+          <div class="data-comum">Data: ____ / ____ / ________</div>
           <div class="assinatura-medico-box">
             <div class="linha-assinatura-comum">Assinatura e Carimbo do Médico</div>
           </div>
@@ -6365,7 +6363,6 @@ async function imprimir(){
               <div class="linha-inline">
                 <div class="campo">Nome:<div class="traco">${paciente}</div></div>
                 <div class="campo">CPF:<div class="traco">${cpf}</div></div>
-                <div class="campo">Org. Emissor:<div class="traco"></div></div>
                 <div class="campo">End:<div class="traco">${endComprador}</div></div>
                 <div class="campo">Cidade:<div class="traco">${cidade}</div></div>
                 <div class="campo">UF:<div class="traco">${uf}</div></div>
@@ -6375,12 +6372,11 @@ async function imprimir(){
             <div class="bloco">
               <b>IDENTIFICAÇÃO DO FORNECEDOR</b>
               <div class="linha-inline fornecedor-linhas">
-                <div class="campo linha-vazia"><div class="traco"></div></div>
-                <div class="campo linha-vazia"><div class="traco"></div></div>
-                <div class="campo linha-vazia"><div class="traco"></div></div>
-                <div class="campo linha-vazia"><div class="traco"></div></div>
+			  <br/><br<br/><br/>
+                <div class="campo linha-vazia"></div>
                 <div class="campo">Assinatura do Farmacêutico:<div class="traco"></div></div>
-                <div class="campo">Data:<div class="traco"></div></div>
+				<br/><br/><br/>
+                <div class="campo">Data: ____ / ____ / _______</div>
               </div>
             </div>
           </div>
