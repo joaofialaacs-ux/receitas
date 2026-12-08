@@ -2512,7 +2512,7 @@ button:disabled {
   font-size: 11px;
   font-weight: 700;
   line-height: 1;
-  padding-bottom: 1px;
+  padding-bottom: 3px;
 }
 
 .receita.especial .rodape-especial {
@@ -2960,6 +2960,12 @@ button:disabled {
 </head>
 
 <body>
+
+<!-- Pré-carregamento oculto dos brasões para impressão imediata -->
+<div style="display:none;" aria-hidden="true">
+  <img src="brasao.png" alt="">
+  <img src="brasao_sao_paulo.png" alt="">
+</div>
 
 <!-- MODAL DE LOGIN DO AGENTE COMUNITÁRIO DE SAÚDE (ACS) -->
 <div class="modal login-overlay" id="modalLoginACS">
@@ -5659,6 +5665,28 @@ function fecharModalDeclaracao() {
   document.getElementById('modalDeclaracao').style.display = 'none';
 }
 
+function imprimirAposImagens() {
+  const imagens = Array.from(document.querySelectorAll('#printArea img'));
+  if (imagens.length === 0) {
+    window.print();
+    return;
+  }
+
+  const promessas = imagens.map(img => {
+    if (img.complete) return Promise.resolve();
+    return new Promise(resolve => {
+      img.onload = resolve;
+      img.onerror = resolve;
+    });
+  });
+
+  Promise.all(promessas).then(() => {
+    requestAnimationFrame(() => {
+      window.print();
+    });
+  });
+}
+
 async function gerarDeclaracaoEntrega() {
   const nomeACS = document.getElementById('nomeACS').value.trim();
   const cpfACS = document.getElementById('cpfACS').value.trim();
@@ -6046,21 +6074,18 @@ function imprimirEmBranco() {
         </div>
         <div class="prescricao-especial">
           <div class="titulo-prescricao">PRESCRIÇÃO</div>
-          <div style="padding-top: 6px;">
-            ${linhasEmBrancoEspecial}
-          </div>
+          
         </div>
         <div class="assinatura-acima-rodape">
           <div class="linha-carimbo-assinatura">Carimbo e Assinatura do Médico</div>
         </div>
-        <div class="data-acima-rodape">Data: ${data}</div>
+        <div class="data-acima-rodape">Data: ____ / ____ / ________</div>
         <div class="rodape-especial">
           <div class="bloco">
             <b>IDENTIFICAÇÃO DO COMPRADOR</b>
             <div class="linha-inline">
               <div class="campo">Nome:<div class="traco">${paciente}</div></div>
               <div class="campo">CPF:<div class="traco">${cpf}</div></div>
-              <div class="campo">Org. Emissor:<div class="traco"></div></div>
               <div class="campo">End:<div class="traco">${endComprador}</div></div>
               <div class="campo">Cidade:<div class="traco">${cidade}</div></div>
               <div class="campo">UF:<div class="traco">${uf}</div></div>
@@ -6176,14 +6201,13 @@ async function imprimir(){
         <div class="assinatura-acima-rodape">
           <div class="linha-carimbo-assinatura">Carimbo e Assinatura do Médico</div>
         </div>
-        <div class="data-acima-rodape">Data: ${data}</div>
+        <div class="data-acima-rodape">Data: ____ / ____ / ________</div>
         <div class="rodape-especial">
           <div class="bloco">
             <b>IDENTIFICAÇÃO DO COMPRADOR</b>
             <div class="linha-inline">
               <div class="campo">Nome:<div class="traco">${paciente}</div></div>
               <div class="campo">CPF:<div class="traco">${cpf}</div></div>
-              <div class="campo">Org. Emissor:<div class="traco"></div></div>
               <div class="campo">End:<div class="traco">${endComprador}</div></div>
               <div class="campo">Cidade:<div class="traco">${cidade}</div></div>
               <div class="campo">UF:<div class="traco">${uf}</div></div>
@@ -6290,7 +6314,7 @@ async function imprimir(){
           <div class="titulo-prescricao">PRESCRIÇÃO MÉDICA</div>
           <ol>${itens}</ol>
           <div class="footer-comum">
-            <div class="data-comum">Reginópolis, ${data}</div>
+            <div class="data-comum">Data: ____ / ____ / ________</div>
             <div class="assinatura-medico-box">
               <div class="linha-assinatura-comum">Assinatura e Carimbo do Médico</div>
             </div>
@@ -6356,7 +6380,7 @@ async function imprimir(){
           <div class="assinatura-acima-rodape">
             <div class="linha-carimbo-assinatura">Carimbo e Assinatura do Médico</div>
           </div>
-          <div class="data-acima-rodape">Data: ${data}</div>
+          <div class="data-acima-rodape">Data: ____ / ____ / ________</div>
           <div class="rodape-especial">
             <div class="bloco">
               <b>IDENTIFICAÇÃO DO COMPRADOR</b>
