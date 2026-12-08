@@ -3112,25 +3112,7 @@ button:disabled {
       </button>
     </nav>
 
-    <!-- ABAS RECEITA COMUM / ESPECIAL (VISÍVEL NO MÓDULO RECEITUÁRIO) -->
-    <div class="abas-container" id="abasReceituarioContainer">
-      <button type="button" id="tabComum" class="tab-btn active" onclick="mudarTipoReceita('comum')">
-        <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-          <polyline points="14 2 14 8 20 8"/>
-          <line x1="8" y1="13" x2="16" y2="13"/>
-          <line x1="8" y1="17" x2="13" y2="17"/>
-        </svg>
-        Receita Comum
-      </button>
-      <button type="button" id="tabEspecial" class="tab-btn" onclick="mudarTipoReceita('especial')">
-        <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-          <path d="M9 12l2 2 4-4"/>
-        </svg>
-        Receita Especial
-      </button>
-    </div>
+    
 
     <!-- SELETOR DE CORES DA PÁGINA -->
     <div class="seletor-temas-wrapper">
@@ -3568,7 +3550,7 @@ button:disabled {
 
     <!-- COLUNA DIREITA 1: PRESCRIÇÃO MÉDICA -->
     <main class="painel-card painel-prescricao-animado" id="painelModuloReceituario">
-      <div class="prescricao-topbar">
+      <div class="prescricao-topbar"> 
         <div class="prescricao-titulo-grupo">
           <div class="icone-cabecalho-badge" aria-hidden="true">
             <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -3580,6 +3562,26 @@ button:disabled {
           <span class="section-tag">Prescrição</span>
           <h3 id="tituloFormulario">Gerar Receita Médica Comum</h3>
         </div>
+		
+		<!-- ABAS RECEITA COMUM / ESPECIAL (VISÍVEL NO MÓDULO RECEITUÁRIO) -->
+			<div class="abas-container" id="abasReceituarioContainer">
+			  <button type="button" id="tabComum" class="tab-btn active" onclick="mudarTipoReceita('comum')">
+				<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+				  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+				  <polyline points="14 2 14 8 20 8"/>
+				  <line x1="8" y1="13" x2="16" y2="13"/>
+				  <line x1="8" y1="17" x2="13" y2="17"/>
+				</svg>
+				Receita Comum
+			  </button>
+			  <button type="button" id="tabEspecial" class="tab-btn" onclick="mudarTipoReceita('especial')">
+				<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+				  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+				  <path d="M9 12l2 2 4-4"/>
+				</svg>
+				Receita Especial
+			  </button>
+			</div>
         
         <div class="opcao-tipo-prescricao" id="containerOpcaoTipo">
           <label class="radio-group">
@@ -3612,6 +3614,8 @@ button:disabled {
               <path d="M9 10h6"/>
             </svg>
           </div>
+		  
+		  
           <div class="cabecalho-med-textos">
             <div class="cabecalho-med-titulo">
               Painel de Medicamentos do Paciente
@@ -3638,6 +3642,8 @@ button:disabled {
           </span>
         </div>
       </div>
+	  
+	  
 
       <div class="container-qtd-unica" id="containerQtdUnica">
         <div style="display: flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 800; color: var(--brand);">
@@ -4358,7 +4364,7 @@ function alternarModuloSistema(modulo) {
   moduloAtivo = modulo;
   const btnNavRec = document.getElementById('btnNavReceituario');
   const btnNavExa = document.getElementById('btnNavExames');
-  const abasRec = document.getElementById('abasReceituarioContainer');
+  //const abasRec = document.getElementById('abasReceituarioContainer');
   const painelRec = document.getElementById('painelModuloReceituario');
   const painelExa = document.getElementById('painelModuloExames');
   const dockRec = document.getElementById('dockBotoesReceituario');
@@ -4370,7 +4376,7 @@ function alternarModuloSistema(modulo) {
     document.body.classList.remove('modo-modulo-exames');
     btnNavRec.classList.add('active');
     btnNavExa.classList.remove('active');
-    abasRec.style.display = 'inline-flex';
+    //abasRec.style.display = 'inline-flex';
     painelRec.style.display = 'block';
     painelExa.style.display = 'none';
     dockRec.style.display = 'flex';
@@ -4382,7 +4388,7 @@ function alternarModuloSistema(modulo) {
     document.body.classList.add('modo-modulo-exames');
     btnNavRec.classList.remove('active');
     btnNavExa.classList.add('active');
-    abasRec.style.display = 'none';
+    //abasRec.style.display = 'none';
     painelRec.style.display = 'none';
     painelExa.style.display = 'block';
     dockRec.style.display = 'none';
