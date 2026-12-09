@@ -6221,17 +6221,25 @@ function imprimirAposImagens() {
   }
 
   const promessas = imagens.map(img => {
-    if (img.complete) return Promise.resolve();
+    if (img.complete && img.naturalWidth > 0) {
+      return img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+    }
     return new Promise(resolve => {
-      img.onload = resolve;
+      img.onload = () => {
+        if (img.decode) {
+          img.decode().then(resolve).catch(resolve);
+        } else {
+          resolve();
+        }
+      };
       img.onerror = resolve;
     });
   });
 
   Promise.all(promessas).then(() => {
-    requestAnimationFrame(() => {
+    setTimeout(() => {
       window.print();
-    });
+    }, 150);
   });
 }
 
