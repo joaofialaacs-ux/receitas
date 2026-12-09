@@ -1328,26 +1328,32 @@ input[readonly] {
   transition: all 0.3s ease;
 }
 
+/* Neutraliza o transform do painel pai quando a tela cheia é ativada */
+.painel-prescricao-animado:has(.secao-procedimentos-principal.tela-cheia) {
+  animation: none !important;
+  transform: none !important;
+}
+
 .secao-procedimentos-principal.tela-cheia {
   position: fixed;
-  top: 20px;
-  left: 20px;
-  right: 20px;
-  bottom: 20px;
-  z-index: 9999;
+  inset: 14px;
+  width: calc(100vw - 28px);
+  height: calc(100vh - 28px);
+  max-width: none !important;
+  margin: 0 !important;
+  z-index: 99999;
   background: var(--bg-surface);
   border: 2px solid var(--panel-border);
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
   display: flex;
   flex-direction: column;
-  max-width: 1180px !important;
-  margin: auto !important;
 }
 
 .secao-procedimentos-principal.tela-cheia .lista-procedimentos-grid {
-  flex-grow: 1;
+  flex: 1;
   max-height: none !important;
-  height: calc(100vh - 235px);
+  height: auto !important;
+  grid-template-columns: repeat(4, 1fr);
 }
 
 .topo-secao-proc {
@@ -1412,13 +1418,55 @@ input[readonly] {
   gap: 8px;
   padding: 8px 10px;
   font-size: 13px;
-  border-radius: 9px;
+  border-radius: 10px;
   transition: all 0.18s ease;
-  background: var(--bg-subtle);
-  border: 1.5px solid var(--border-light);
+  background: var(--theme-soft);
+  border: 1.5px solid var(--brand-border);
   overflow: hidden;
   height: 40px;
 }
+
+.item-checkbox:hover {
+  border-color: var(--panel-border);
+  background: var(--brand-soft);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px var(--panel-glow);
+}
+
+/* Destaque colorido quando o exame é marcado */
+.item-checkbox:has(input:checked) {
+  background: var(--theme-diag);
+  background-size: 200% 200%;
+  animation: rainbowFlow 5s ease infinite;
+  border-color: var(--panel-border);
+  box-shadow: 0 4px 14px var(--panel-glow);
+}
+
+.item-checkbox:has(input:checked) label {
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+}
+
+.item-checkbox:has(input:checked) input[type="checkbox"] {
+  accent-color: #ffffff;
+}
+
+.item-checkbox:has(input:checked) .btn-excluir-proc {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.item-checkbox:has(input:checked) .btn-excluir-proc:hover {
+  color: #ffffff !important;
+}
+
+/* Variação multicolorida nas bordas dos cards quando o tema Arco-Íris estiver ativo */
+[data-tema="arco-iris"] .item-checkbox:not(:has(input:checked)):nth-child(7n+1) { border-left: 4px solid #ef4444; }
+[data-tema="arco-iris"] .item-checkbox:not(:has(input:checked)):nth-child(7n+2) { border-left: 4px solid #f97316; }
+[data-tema="arco-iris"] .item-checkbox:not(:has(input:checked)):nth-child(7n+3) { border-left: 4px solid #eab308; }
+[data-tema="arco-iris"] .item-checkbox:not(:has(input:checked)):nth-child(7n+4) { border-left: 4px solid #22c55e; }
+[data-tema="arco-iris"] .item-checkbox:not(:has(input:checked)):nth-child(7n+5) { border-left: 4px solid #06b6d4; }
+[data-tema="arco-iris"] .item-checkbox:not(:has(input:checked)):nth-child(7n+6) { border-left: 4px solid #3b82f6; }
+[data-tema="arco-iris"] .item-checkbox:not(:has(input:checked)):nth-child(7n+7) { border-left: 4px solid #8b5cf6; }
 
 .item-checkbox:hover {
   border-color: var(--brand);
