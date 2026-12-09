@@ -3738,7 +3738,21 @@ button:disabled {
         </button>
         <input type="file" id="inputRestaurar" accept=".json" style="display: none;" onchange="restaurarBackup(this)">
       </div>
+	  
+		<div style="margin-top: 10px;">
+		  <button 
+			  id="btn-novo-registro" 
+			  type="button" 
+			  onclick="window.location.reload()" 
+			  style="width: 100%; display: block; padding: 10px; margin-top: 10px;"
+			>
+			  Novo
+			</button>
+		</div>
+	
     </aside>
+	
+	
 
     <!-- COLUNA DIREITA 1: PRESCRIÇÃO MÉDICA -->
     <main class="painel-card painel-prescricao-animado" id="painelModuloReceituario">
