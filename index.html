@@ -1303,6 +1303,144 @@ input[readonly] {
   display: none !important;
 }
 
+/* LISTA DE MEDICAMENTOS ADICIONADOS EM ARRAY (ABAIXO DO FORMULÁRIO) */
+.lista-meds-adicionados-wrapper {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1.5px dashed var(--panel-divider);
+}
+
+.lista-meds-adicionados-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.lista-meds-adicionados-titulo {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lista-meds-adicionados-contador {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--brand);
+  background: var(--brand-soft);
+  border: 1px solid var(--brand-border);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+#listaMedicamentosAdicionados {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.lista-meds-vazia {
+  text-align: center;
+  padding: 18px 14px;
+  border-radius: 12px;
+  background: var(--bg-subtle);
+  border: 1.5px dashed var(--border-strong);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.card-med-adicionado {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px 11px 46px;
+  border-radius: 13px;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+  animation: medCardEnter 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.card-med-adicionado:hover {
+  border-color: var(--panel-border);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -4px var(--panel-glow);
+}
+
+.card-med-adicionado.em-edicao {
+  border-color: var(--panel-border);
+  background: var(--theme-soft);
+  box-shadow: 0 0 0 3px var(--panel-glow);
+}
+
+.card-med-badge-num {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: var(--theme-diag);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 2px 6px var(--panel-glow);
+}
+
+[data-tema="arco-iris"] .card-med-adicionado:nth-child(7n+1) .card-med-badge-num { background: #ef4444; }
+[data-tema="arco-iris"] .card-med-adicionado:nth-child(7n+2) .card-med-badge-num { background: #f97316; }
+[data-tema="arco-iris"] .card-med-adicionado:nth-child(7n+3) .card-med-badge-num { background: #eab308; }
+[data-tema="arco-iris"] .card-med-adicionado:nth-child(7n+4) .card-med-badge-num { background: #22c55e; }
+[data-tema="arco-iris"] .card-med-adicionado:nth-child(7n+5) .card-med-badge-num { background: #06b6d4; }
+[data-tema="arco-iris"] .card-med-adicionado:nth-child(7n+6) .card-med-badge-num { background: #3b82f6; }
+[data-tema="arco-iris"] .card-med-adicionado:nth-child(7n+7) .card-med-badge-num { background: #8b5cf6; }
+
+.card-med-adicionado-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.card-med-adicionado-titulo {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 5px;
+  word-break: break-word;
+}
+
+.card-med-adicionado-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+}
+
+.card-med-adicionado-acoes {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.btn-acao-card-med {
+  padding: 5px 10px !important;
+  font-size: 11.5px !important;
+  border-radius: 8px !important;
+}
+
 /* =========================================
    ESTILOS DA ÁREA DE SOLICITAÇÃO DE EXAMES
    (ALINHADOS AO TEMA DO RECEITUÁRIO)
@@ -3757,14 +3895,34 @@ button:disabled {
 
       <div id="medContainer"></div>
 
-      <button type="button" class="btn-add-medicamento" onclick="addCampos()">
+      <button type="button" class="btn-add-medicamento" id="btnAdicionarMedLista" onclick="adicionarMedicamentoNaLista()">
         <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="10"/>
           <line x1="12" y1="8" x2="12" y2="16"/>
           <line x1="8" y1="12" x2="16" y2="12"/>
         </svg>
-        Adicionar novo medicamento à prescrição
+        <span id="textoBtnAdicionarMed">Adicionar medicamento à prescrição</span>
       </button>
+
+      <div class="lista-meds-adicionados-wrapper" id="wrapperListaMedsAdicionados">
+        <div class="lista-meds-adicionados-header">
+          <span class="lista-meds-adicionados-titulo">
+            <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="8" y1="6" x2="21" y2="6"/>
+              <line x1="8" y1="12" x2="21" y2="12"/>
+              <line x1="8" y1="18" x2="21" y2="18"/>
+              <line x1="3" y1="6" x2="3.01" y2="6"/>
+              <line x1="3" y1="12" x2="3.01" y2="12"/>
+              <line x1="3" y1="18" x2="3.01" y2="18"/>
+            </svg>
+            Medicamentos Adicionados na Prescrição
+          </span>
+          <span class="lista-meds-adicionados-contador" id="contadorMedsAdicionados">0 medicamento(s)</span>
+        </div>
+        <div id="listaMedicamentosAdicionados">
+          <div class="lista-meds-vazia">Nenhum medicamento adicionado à prescrição ainda. Preencha os campos acima e clique em <strong>Adicionar medicamento à prescrição</strong>.</div>
+        </div>
+      </div>
     </main>
 
     <!-- COLUNA DIREITA 2: SOLICITAÇÃO DE EXAMES -->
@@ -4481,6 +4639,8 @@ function verificarCamposFaltantesExame() {
 }
 
 let tipoReceitaAtiva = 'comum';
+let medicamentosPrescricao = [];
+let indiceEdicaoMedicamento = -1;
 
 const posologias = [
 		"Tomar 1 cp ao dia", "Tomar 1 cp pela manhã", "Tomar 1 cp à noite", "Tomar 1 cp a cada 12 horas", "Tomar 4 cps ao dia", "Aplicar 1 ampola IM a cada 3 meses",
@@ -4538,16 +4698,17 @@ async function sincronizarMedicamentosCatalogoNaImpressao() {
   if (!firebaseAtivo || !db) return;
 
   const nomesNaTela = [];
-  document.querySelectorAll('.grupo .nome').forEach(input => {
-    const bruto = input.value.trim();
+  medicamentosPrescricao.forEach(med => {
+    const bruto = (med.nome || '').trim();
     if (!bruto) return;
 
     const normalizado = normalizarNomeMedicamento(bruto);
-    input.value = normalizado;
+    med.nome = normalizado;
     if (normalizado) {
       nomesNaTela.push(normalizado);
     }
   });
+  renderizarListaMedicamentosAdicionados();
 
   if (nomesNaTela.length === 0) return;
 
@@ -4609,13 +4770,10 @@ function formatarDataBR(dataIso) {
 function atualizarBotaoDeclaracao() {
   const btn = document.getElementById('btnDeclaracaoEntrega');
   if (!btn) return;
-  let temMedicamento = false;
-  document.querySelectorAll('.grupo .nome').forEach(input => {
-    if (input.value.trim() !== '') {
-      temMedicamento = true;
-    }
-  });
-  btn.disabled = !temMedicamento;
+  const temNaLista = medicamentosPrescricao.some(m => (m.nome || '').trim() !== '');
+  const inputForm = document.querySelector('#medContainer .grupo .nome');
+  const temNoForm = inputForm ? inputForm.value.trim() !== '' : false;
+  btn.disabled = !(temNaLista || temNoForm);
 }
 
 function mudarTipoReceita(tipo) {
@@ -4651,14 +4809,22 @@ function mudarTipoReceita(tipo) {
 function alternarTipoFormulacao(modo) {
   const medContainer = document.getElementById('medContainer');
   const containerQtdUnica = document.getElementById('containerQtdUnica');
+  const textoBtn = document.getElementById('textoBtnAdicionarMed');
   
   if (modo === 'manipulado' && tipoReceitaAtiva === 'especial') {
     medContainer.classList.add('modo-manipulado');
     containerQtdUnica.style.display = 'grid';
+    if (textoBtn && indiceEdicaoMedicamento === -1) {
+      textoBtn.textContent = 'Adicionar componente à fórmula';
+    }
   } else {
     medContainer.classList.remove('modo-manipulado');
     containerQtdUnica.style.display = 'none';
+    if (textoBtn && indiceEdicaoMedicamento === -1) {
+      textoBtn.textContent = 'Adicionar medicamento à prescrição';
+    }
   }
+  renderizarListaMedicamentosAdicionados();
 }
 
 function toggleOutroFormula(select){
@@ -4775,11 +4941,9 @@ async function salvarPaciente(registrarPrescricaoMedicamentos = true){
 
   if (registrarPrescricaoMedicamentos && moduloAtivo === 'receituario') {
     if (estaEmModoManipulado) {
-      let componentesTela = [];
-      document.querySelectorAll('.grupo .nome').forEach(inputNome => {
-        const val = inputNome.value.trim();
-        if (val) componentesTela.push(val);
-      });
+      let componentesTela = medicamentosPrescricao
+        .map(m => (m.nome || '').trim())
+        .filter(Boolean);
 
       if (componentesTela.length > 0) {
         const formulaSalva = {
@@ -4807,32 +4971,22 @@ async function salvarPaciente(registrarPrescricaoMedicamentos = true){
         }
       }
     } else {
-      let medicamentosTela = [];
-
-      document.querySelectorAll('.grupo').forEach(g=>{
-        let nomeMed = g.querySelector('.nome').value.trim();
-        if(!nomeMed) return;
-
-        let rContinuo = g.querySelector('input[value="continuo"]');
-        let usoTipo = (rContinuo && rContinuo.checked) ? 'continuo' : 'determinado';
-        let diasVal = g.querySelector('.qtd-dias')?.value || "";
-        let formaVal = g.querySelector('.forma').value;
-
-        medicamentosTela.push({
+      let medicamentosTela = medicamentosPrescricao
+        .filter(m => (m.nome || '').trim() !== '')
+        .map(m => ({
           tipo: 'normal',
-          nome: nomeMed,
-          qtd: g.querySelector('.qtd').value,
-          forma: formaVal,
-          outroForma: g.querySelector('.outroForma').value,
-          tipoComprimido: (formaVal === 'cps' || formaVal === 'cap') ? (g.querySelector('.tipo-comprimido')?.value || "") : "",
-          pos: g.querySelector('.pos').value,
-          usoTipo: usoTipo,
-          dias: diasVal,
+          nome: (m.nome || '').trim(),
+          qtd: m.qtd || '',
+          forma: m.forma || '',
+          outroForma: m.outroForma || '',
+          tipoComprimido: (m.forma === 'cps' || m.forma === 'cap') ? (m.tipoComprimido || "") : "",
+          pos: m.pos || '',
+          usoTipo: m.usoTipo || 'continuo',
+          dias: m.dias || '',
           dataSolicitacao: dataHojeISO,
           prescritoPorNome: acsNome,
           prescritoPorCpf: acsCpf
-        });
-      });
+        }));
 
       medicamentosTela.forEach(novoMed=>{
         let jaExiste = medicamentosFinal.find(m => m && m.tipo !== 'manipulado' && m.nome?.toLowerCase() === novoMed.nome?.toLowerCase());
@@ -5100,8 +5254,9 @@ function mostrarPacientes(){
 }
 
 function resetarMedicamentosTela() {
-  const medContainer = document.getElementById('medContainer');
-  medContainer.innerHTML = '';
+  medicamentosPrescricao = [];
+  indiceEdicaoMedicamento = -1;
+  limparCamposFormularioMedicamento();
 
   document.getElementById('qtdFormula').value = '';
   document.getElementById('formaFormula').selectedIndex = 0;
@@ -5109,7 +5264,7 @@ function resetarMedicamentosTela() {
   document.getElementById('outroWrapperFormula').style.display = 'none';
   document.getElementById('posologiaFormula').value = '';
 
-  addCampos();
+  renderizarListaMedicamentosAdicionados();
   atualizarBotaoDeclaracao();
 }
 
@@ -5130,8 +5285,8 @@ function renderizarSugestoesPaciente(lista){
     div.onclick = function(){
       const pacienteAnterior = document.getElementById('paciente').value.trim().toLowerCase();
       const novoPaciente = (item.nome || '').trim().toLowerCase();
-      const temMedicamentosPreenchidos = Array.from(document.querySelectorAll('.grupo .nome'))
-        .some(input => input.value.trim() !== '');
+      const inputAtual = document.querySelector('#medContainer .grupo .nome');
+      const temMedicamentosPreenchidos = medicamentosPrescricao.length > 0 || (inputAtual && inputAtual.value.trim() !== '');
 
       if (pacienteAnterior !== '' && pacienteAnterior !== novoPaciente && temMedicamentosPreenchidos) {
         resetarMedicamentosTela();
@@ -5318,10 +5473,12 @@ function atualizarVisibilidadeTipoComprimido(selectForma) {
   }
 }
 
-function addCampos(){
-  let idUnico = Date.now() + Math.random().toString(36).substr(2, 5);
+function criarFormularioFixoMedicamento(){
+  const medContainer = document.getElementById('medContainer');
+  if (!medContainer) return;
+  let idUnico = 'form_med_fixo';
   let html = `
-  <div class="grupo">
+  <div class="grupo" id="grupoFormularioMedicamento">
     <div class="linha-med">
       <div class="auto-wrapper">
         <div class="input-com-icone">
@@ -5364,7 +5521,7 @@ function addCampos(){
           <option value="outros">outros</option>
         </select>
       </div>
-      <button type="button" class="btn-excluir-linha" onclick="removerGrupoMedicamento(this)" title="Excluir item" tabindex="-1">✕</button>
+      <button type="button" class="btn-excluir-linha" onclick="limparCamposFormularioMedicamento(true)" title="Limpar campos" tabindex="-1">✕</button>
     </div>
     <div class="tipo-comprimido-wrapper">
       <div class="input-com-icone">
@@ -5421,22 +5578,227 @@ function addCampos(){
       </div>
     </div>
   </div>`;
-  document.getElementById('medContainer').insertAdjacentHTML('beforeend',html);
+  medContainer.innerHTML = html;
   atualizarBotaoDeclaracao();
 }
 
-function removerGrupoMedicamento(btn) {
-  const grupos = document.querySelectorAll('.grupo');
-  if (grupos.length > 1) {
-    btn.closest('.grupo').remove();
-  } else {
-    const g = btn.closest('.grupo');
-    g.querySelectorAll('input:not([type="radio"])').forEach(i => i.value = '');
-    g.querySelectorAll('select').forEach(s => s.selectedIndex = 0);
-    const wrapperTipo = g.querySelector('.tipo-comprimido-wrapper');
-    if (wrapperTipo) wrapperTipo.style.display = 'none';
+function lerDadosFormularioMedicamento() {
+  const g = document.getElementById('grupoFormularioMedicamento');
+  if (!g) return null;
+  const nome = g.querySelector('.nome').value.trim();
+  const qtd = g.querySelector('.qtd').value.trim();
+  const forma = g.querySelector('.forma').value;
+  const outroForma = g.querySelector('.outroForma').value.trim();
+  const tipoComprimido = (forma === 'cps' || forma === 'cap') ? (g.querySelector('.tipo-comprimido')?.value || '') : '';
+  const pos = g.querySelector('.pos').value.trim();
+  const rContinuo = g.querySelector('input[value="continuo"]');
+  const usoTipo = (rContinuo && rContinuo.checked) ? 'continuo' : 'determinado';
+  const dias = usoTipo === 'determinado' ? (g.querySelector('.qtd-dias')?.value.trim() || '') : '';
+
+  return {
+    nome,
+    qtd,
+    forma,
+    outroForma,
+    tipoComprimido,
+    pos,
+    usoTipo,
+    dias
+  };
+}
+
+function limparCamposFormularioMedicamento(focarNome = false) {
+  const g = document.getElementById('grupoFormularioMedicamento');
+  if (!g) return;
+  g.querySelectorAll('input:not([type="radio"])').forEach(i => {
+    i.value = '';
+    i.classList.remove('campo-invalido');
+  });
+  g.querySelectorAll('select').forEach(s => s.selectedIndex = 0);
+  const wrapperTipo = g.querySelector('.tipo-comprimido-wrapper');
+  if (wrapperTipo) wrapperTipo.style.display = 'none';
+  const outroWrapper = g.querySelector('.outro-wrapper');
+  if (outroWrapper) outroWrapper.style.display = 'none';
+
+  const rCont = g.querySelector('input[value="continuo"]');
+  if (rCont) {
+    rCont.checked = true;
+    toggleOpcaoDias(rCont);
   }
+
+  indiceEdicaoMedicamento = -1;
+  const textoBtn = document.getElementById('textoBtnAdicionarMed');
+  const modoManipulado = document.getElementById('medContainer').classList.contains('modo-manipulado') && tipoReceitaAtiva === 'especial';
+  if (textoBtn) {
+    textoBtn.textContent = modoManipulado ? 'Adicionar componente à fórmula' : 'Adicionar medicamento à prescrição';
+  }
+
+  renderizarListaMedicamentosAdicionados();
   atualizarBotaoDeclaracao();
+
+  if (focarNome) {
+    const inputNome = g.querySelector('.nome');
+    if (inputNome) inputNome.focus();
+  }
+}
+
+function adicionarMedicamentoNaLista() {
+  const g = document.getElementById('grupoFormularioMedicamento');
+  if (!g) return;
+  const dados = lerDadosFormularioMedicamento();
+  const inputNome = g.querySelector('.nome');
+
+  if (!dados || !dados.nome) {
+    inputNome.classList.add('campo-invalido');
+    alert("Por favor, informe o nome do medicamento antes de adicionar.");
+    inputNome.focus();
+    return;
+  }
+
+  dados.nome = normalizarNomeMedicamento(dados.nome);
+
+  if (indiceEdicaoMedicamento >= 0 && indiceEdicaoMedicamento < medicamentosPrescricao.length) {
+    medicamentosPrescricao[indiceEdicaoMedicamento] = dados;
+  } else {
+    medicamentosPrescricao.push(dados);
+  }
+
+  limparCamposFormularioMedicamento(true);
+}
+
+function editarMedicamentoDaLista(index) {
+  const med = medicamentosPrescricao[index];
+  const g = document.getElementById('grupoFormularioMedicamento');
+  if (!med || !g) return;
+
+  indiceEdicaoMedicamento = index;
+
+  g.querySelector('.nome').value = med.nome || '';
+  g.querySelector('.nome').classList.remove('campo-invalido');
+  g.querySelector('.qtd').value = med.qtd || '';
+  const selectForma = g.querySelector('.forma');
+  selectForma.value = med.forma || '';
+  atualizarVisibilidadeTipoComprimido(selectForma);
+  g.querySelector('.outroForma').value = med.outroForma || '';
+  if (g.querySelector('.tipo-comprimido')) {
+    g.querySelector('.tipo-comprimido').value = (med.forma === 'cps' || med.forma === 'cap') ? (med.tipoComprimido || '') : '';
+  }
+  g.querySelector('.pos').value = med.pos || '';
+
+  if (med.forma === 'outros') {
+    g.querySelector('.outro-wrapper').style.display = 'block';
+  } else {
+    g.querySelector('.outro-wrapper').style.display = 'none';
+  }
+
+  if (med.usoTipo === 'determinado') {
+    const rDet = g.querySelector('input[value="determinado"]');
+    if (rDet) {
+      rDet.checked = true;
+      toggleOpcaoDias(rDet);
+      g.querySelector('.qtd-dias').value = med.dias || '';
+    }
+  } else {
+    const rCont = g.querySelector('input[value="continuo"]');
+    if (rCont) {
+      rCont.checked = true;
+      toggleOpcaoDias(rCont);
+    }
+  }
+
+  const textoBtn = document.getElementById('textoBtnAdicionarMed');
+  if (textoBtn) {
+    textoBtn.textContent = 'Salvar alterações do medicamento';
+  }
+
+  renderizarListaMedicamentosAdicionados();
+  atualizarBotaoDeclaracao();
+  const inputNome = g.querySelector('.nome');
+  if (inputNome) {
+    inputNome.focus();
+    inputNome.select();
+  }
+}
+
+function removerMedicamentoDaLista(index) {
+  if (index < 0 || index >= medicamentosPrescricao.length) return;
+  medicamentosPrescricao.splice(index, 1);
+
+  if (indiceEdicaoMedicamento === index) {
+    limparCamposFormularioMedicamento(false);
+  } else if (indiceEdicaoMedicamento > index) {
+    indiceEdicaoMedicamento--;
+  }
+
+  renderizarListaMedicamentosAdicionados();
+  atualizarBotaoDeclaracao();
+}
+
+function renderizarListaMedicamentosAdicionados() {
+  const container = document.getElementById('listaMedicamentosAdicionados');
+  const contador = document.getElementById('contadorMedsAdicionados');
+  if (!container) return;
+
+  const modoManipulado = document.getElementById('medContainer')?.classList.contains('modo-manipulado') && tipoReceitaAtiva === 'especial';
+
+  if (contador) {
+    contador.textContent = modoManipulado
+      ? `${medicamentosPrescricao.length} componente(s)`
+      : `${medicamentosPrescricao.length} medicamento(s)`;
+  }
+
+  if (medicamentosPrescricao.length === 0) {
+    container.innerHTML = `<div class="lista-meds-vazia">Nenhum ${modoManipulado ? 'componente' : 'medicamento'} adicionado à prescrição ainda. Preencha os campos acima e clique em <strong>${modoManipulado ? 'Adicionar componente à fórmula' : 'Adicionar medicamento à prescrição'}</strong>.</div>`;
+    return;
+  }
+
+  container.innerHTML = '';
+
+  medicamentosPrescricao.forEach((med, index) => {
+    const card = document.createElement('div');
+    card.className = 'card-med-adicionado' + (indiceEdicaoMedicamento === index ? ' em-edicao' : '');
+
+    let tagsHtml = '';
+    if (!modoManipulado) {
+      const formaFinal = med.forma === 'outros' ? med.outroForma : pluralizarUnidadeComum(med.forma, med.qtd);
+      const qtdTexto = `${med.qtd || ''} ${formaFinal || ''}`.trim();
+      const tipoCompTag = ((med.forma === 'cps' || med.forma === 'cap') && med.tipoComprimido)
+        ? `<span class="tag">${med.tipoComprimido}</span>`
+        : '';
+      const usoTexto = med.usoTipo === 'determinado'
+        ? (med.dias ? `Tempo determinado: ${med.dias} dias` : 'Tempo determinado')
+        : 'Uso contínuo';
+
+      tagsHtml = `
+        <div class="card-med-adicionado-tags">
+          ${qtdTexto ? `<span class="tag">${qtdTexto}</span>` : ''}
+          ${tipoCompTag}
+          ${med.pos ? `<span class="tag tag-posologia">${med.pos}</span>` : ''}
+          ${tipoReceitaAtiva === 'comum' ? `<span class="tag">${usoTexto}</span>` : ''}
+        </div>
+      `;
+    } else {
+      tagsHtml = `
+        <div class="card-med-adicionado-tags">
+          <span class="tag tag-manipulado">Componente da Fórmula</span>
+        </div>
+      `;
+    }
+
+    card.innerHTML = `
+      <span class="card-med-badge-num">${index + 1}</span>
+      <div class="card-med-adicionado-info">
+        <div class="card-med-adicionado-titulo">${med.nome}</div>
+        ${tagsHtml}
+      </div>
+      <div class="card-med-adicionado-acoes">
+        <button type="button" class="btn-util btn-acao-card-med" onclick="editarMedicamentoDaLista(${index})" title="Editar este item">Editar</button>
+        <button type="button" class="btn-remover-med btn-acao-card-med" onclick="removerMedicamentoDaLista(${index})" title="Remover da prescrição">Excluir</button>
+      </div>
+    `;
+
+    container.appendChild(card);
+  });
 }
 
 function toggleOpcaoDias(radio) {
@@ -5452,48 +5814,17 @@ function toggleOpcaoDias(radio) {
 }
 
 function adicionarMedicamentoCompleto(med){
-  let grupos = document.querySelectorAll('.grupo');
-  let grupoDestino = null;
-  grupos.forEach(g=>{
-    let nome = g.querySelector('.nome').value.trim();
-    if(!grupoDestino && nome === '') { grupoDestino = g; }
+  medicamentosPrescricao.push({
+    nome: med.nome || '',
+    qtd: med.qtd || '',
+    forma: med.forma || '',
+    outroForma: med.outroForma || '',
+    tipoComprimido: (med.forma === 'cps' || med.forma === 'cap') ? (med.tipoComprimido || '') : '',
+    pos: med.pos || '',
+    usoTipo: med.usoTipo === 'determinado' ? 'determinado' : 'continuo',
+    dias: med.usoTipo === 'determinado' ? (med.dias || '') : ''
   });
-  if(!grupoDestino){
-    addCampos();
-    grupos = document.querySelectorAll('.grupo');
-    grupoDestino = grupos[grupos.length - 1];
-  }
-  grupoDestino.querySelector('.nome').value = med.nome || '';
-  grupoDestino.querySelector('.qtd').value = med.qtd || '';
-  const selectForma = grupoDestino.querySelector('.forma');
-  selectForma.value = med.forma || '';
-  atualizarVisibilidadeTipoComprimido(selectForma);
-  grupoDestino.querySelector('.outroForma').value = med.outroForma || '';
-  if (grupoDestino.querySelector('.tipo-comprimido')) {
-    grupoDestino.querySelector('.tipo-comprimido').value = (med.forma === 'cps' || med.forma === 'cap') ? (med.tipoComprimido || '') : '';
-  }
-  grupoDestino.querySelector('.pos').value = med.pos || '';
-
-  if(med.forma === 'outros'){
-    grupoDestino.querySelector('.outro-wrapper').style.display = 'block';
-  }else{
-    grupoDestino.querySelector('.outro-wrapper').style.display = 'none';
-  }
-
-  if(med.usoTipo === 'determinado') {
-    let rDet = grupoDestino.querySelector('input[value="determinado"]');
-    if(rDet) {
-      rDet.checked = true;
-      toggleOpcaoDias(rDet);
-      grupoDestino.querySelector('.qtd-dias').value = med.dias || '';
-    }
-  } else {
-    let rCont = grupoDestino.querySelector('input[value="continuo"]');
-    if(rCont) {
-      rCont.checked = true;
-      toggleOpcaoDias(rCont);
-    }
-  }
+  renderizarListaMedicamentosAdicionados();
   atualizarBotaoDeclaracao();
 }
 
@@ -5511,19 +5842,17 @@ function carregarFormulaManipuladaNaTela(formula) {
     ? formula.componentes
     : (formula.nome ? String(formula.nome).split(' + ').map(s => s.trim()).filter(Boolean) : []);
 
-  const medContainer = document.getElementById('medContainer');
-  medContainer.innerHTML = '';
-  const totalGruposNecessarios = Math.max(1, componentes.length);
-  for (let i = 0; i < totalGruposNecessarios; i++) {
-    addCampos();
-  }
-
-  const grupos = Array.from(document.querySelectorAll('.grupo'));
-  componentes.forEach((comp, idx) => {
-    if (grupos[idx]) {
-      grupos[idx].querySelector('.nome').value = comp;
-    }
-  });
+  medicamentosPrescricao = componentes.map(comp => ({
+    nome: comp,
+    qtd: '',
+    forma: '',
+    outroForma: '',
+    tipoComprimido: '',
+    pos: '',
+    usoTipo: 'continuo',
+    dias: ''
+  }));
+  limparCamposFormularioMedicamento(false);
 
   document.getElementById('qtdFormula').value = formula.qtd || '';
   const selectFormaFormula = document.getElementById('formaFormula');
@@ -5533,6 +5862,7 @@ function carregarFormulaManipuladaNaTela(formula) {
     document.getElementById('outroFormaFormula').value = formula.outroForma || '';
   }
   document.getElementById('posologiaFormula').value = formula.pos || '';
+  renderizarListaMedicamentosAdicionados();
   atualizarBotaoDeclaracao();
 }
 
@@ -5687,13 +6017,24 @@ function adicionarMedicamentosSelecionados(){
 /* =========================================
    MODAL E IMPRESSÃO DA DECLARAÇÃO DE ENTREGA
 ========================================= */
+function garantirMedicamentoDigitadoNaLista() {
+  const dadosForm = lerDadosFormularioMedicamento();
+  if (dadosForm && dadosForm.nome) {
+    dadosForm.nome = normalizarNomeMedicamento(dadosForm.nome);
+    if (indiceEdicaoMedicamento >= 0 && indiceEdicaoMedicamento < medicamentosPrescricao.length) {
+      medicamentosPrescricao[indiceEdicaoMedicamento] = dadosForm;
+    } else {
+      medicamentosPrescricao.push(dadosForm);
+    }
+    limparCamposFormularioMedicamento(false);
+  }
+}
+
 function abrirModalDeclaracao() {
-  let temMed = false;
-  document.querySelectorAll('.grupo .nome').forEach(i => {
-    if (i.value.trim() !== '') temMed = true;
-  });
+  garantirMedicamentoDigitadoNaLista();
+  const temMed = medicamentosPrescricao.some(m => (m.nome || '').trim() !== '');
   if (!temMed) {
-    alert("Adicione pelo menos um medicamento na tela para gerar a declaração.");
+    alert("Adicione pelo menos um medicamento na lista para gerar a declaração.");
     return;
   }
   const acsLogado = obterUsuarioLogado();
@@ -5764,10 +6105,9 @@ async function gerarDeclaracaoEntrega() {
   let idx = 1;
 
   if (modoManipulado) {
-    let componentes = [];
-    document.querySelectorAll('.grupo .nome').forEach(n => {
-      if (n.value.trim()) componentes.push(n.value.trim());
-    });
+    let componentes = medicamentosPrescricao
+      .map(m => (m.nome || '').trim())
+      .filter(Boolean);
     let qtdF = document.getElementById('qtdFormula').value.trim();
     let formaF = document.getElementById('formaFormula').value;
     let formaFinalF = formaF === 'outros'
@@ -5782,16 +6122,16 @@ async function gerarDeclaracaoEntrega() {
         <td class="col-qtd">${qtdTexto}</td>
       </tr>`;
   } else {
-    document.querySelectorAll('.grupo').forEach(g => {
-      const nome = g.querySelector('.nome').value.trim();
+    medicamentosPrescricao.forEach(m => {
+      const nome = (m.nome || '').trim();
       if (!nome) return;
 
-      const qtd = g.querySelector('.qtd').value.trim();
-      const forma = g.querySelector('.forma').value;
+      const qtd = (m.qtd || '').trim();
+      const forma = m.forma || '';
       const formaFinal = forma === 'outros'
-        ? g.querySelector('.outroForma').value.trim()
+        ? (m.outroForma || '').trim()
         : pluralizarUnidadeComum(forma, qtd);
-      const tipoComp = (forma === 'cps' || forma === 'cap') ? (g.querySelector('.tipo-comprimido')?.value.trim() || "") : "";
+      const tipoComp = (forma === 'cps' || forma === 'cap') ? (m.tipoComprimido || '').trim() : "";
       const qtdTexto = `${qtd} ${formaFinal}`.trim() || "-";
       const qtdComTipo = tipoComp ? `${qtdTexto}<br><small style="font-weight:600;">${tipoComp}</small>` : qtdTexto;
 
@@ -5991,9 +6331,10 @@ function calcularIdade(dataISO) {
 function validarCamposImpressao() {
   const inputPaciente = document.getElementById('paciente');
   const nomePaciente = inputPaciente.value.trim();
+  const inputMedForm = document.querySelector('#grupoFormularioMedicamento .nome');
   
   inputPaciente.classList.remove('campo-invalido');
-  document.querySelectorAll('.grupo .nome').forEach(el => el.classList.remove('campo-invalido'));
+  if (inputMedForm) inputMedForm.classList.remove('campo-invalido');
 
   if (!nomePaciente) {
     inputPaciente.classList.add('campo-invalido');
@@ -6002,23 +6343,16 @@ function validarCamposImpressao() {
     return false;
   }
 
-  let temMedicamento = false;
-  let primeiroCampoMedVazio = null;
+  garantirMedicamentoDigitadoNaLista();
 
-  document.querySelectorAll('.grupo .nome').forEach(inputMed => {
-    if (inputMed.value.trim() !== '') {
-      temMedicamento = true;
-    } else if (!primeiroCampoMedVazio) {
-      primeiroCampoMedVazio = inputMed;
-    }
-  });
+  const temMedicamento = medicamentosPrescricao.some(m => (m.nome || '').trim() !== '');
 
   if (!temMedicamento) {
-    if (primeiroCampoMedVazio) {
-      primeiroCampoMedVazio.classList.add('campo-invalido');
-      primeiroCampoMedVazio.focus();
+    if (inputMedForm) {
+      inputMedForm.classList.add('campo-invalido');
+      inputMedForm.focus();
     }
-    alert("Por favor, informe pelo menos um medicamento antes de imprimir a receita.");
+    alert("Por favor, adicione pelo menos um medicamento à lista antes de imprimir a receita.");
     return false;
   }
 
@@ -6200,10 +6534,9 @@ async function imprimir(){
   const modoManipulado = document.getElementById('medContainer').classList.contains('modo-manipulado') && tipoReceitaAtiva === 'especial';
 
   if (modoManipulado) {
-    let componentes = [];
-    document.querySelectorAll('.grupo .nome').forEach(n => {
-      if (n.value.trim()) componentes.push(n.value.trim());
-    });
+    let componentes = medicamentosPrescricao
+      .map(m => (m.nome || '').trim())
+      .filter(Boolean);
     let qtdF = document.getElementById('qtdFormula').value.trim();
     let formaF = document.getElementById('formaFormula').value;
     let formaFinalF = formaF === 'outros' ? document.getElementById('outroFormaFormula').value : formaF;
@@ -6290,16 +6623,15 @@ async function imprimir(){
   }
 
   let meds = [];
-  document.querySelectorAll('.grupo').forEach(g=>{
-    let nome = g.querySelector('.nome').value;
-    let qtd = formatarNumero(g.querySelector('.qtd').value);
-    let forma = g.querySelector('.forma').value;
-    let outroForma = g.querySelector('.outroForma').value;
-    let pos = g.querySelector('.pos').value;
-    let tipoComprimido = (forma === 'cps' || forma === 'cap') ? (g.querySelector('.tipo-comprimido')?.value || '') : '';
-    let rContinuo = g.querySelector('input[value="continuo"]');
-    let isContinuo = rContinuo ? rContinuo.checked : true;
-    let dias = g.querySelector('.qtd-dias')?.value || "";
+  medicamentosPrescricao.forEach(m => {
+    let nome = (m.nome || '').trim();
+    let qtd = formatarNumero(m.qtd);
+    let forma = m.forma || '';
+    let outroForma = m.outroForma || '';
+    let pos = m.pos || '';
+    let tipoComprimido = (forma === 'cps' || forma === 'cap') ? (m.tipoComprimido || '') : '';
+    let isContinuo = m.usoTipo !== 'determinado';
+    let dias = m.dias || "";
 
     if(nome){
       meds.push({nome, qtd, forma, outroForma, tipoComprimido, pos, isContinuo, dias});
@@ -7044,10 +7376,11 @@ document.addEventListener('click', function(e){
   }
 });
 
-/* INICIALIZA TEMA, LOGIN DO ACS E PRIMEIRA LINHA DE MEDICAMENTO */
+/* INICIALIZA TEMA, LOGIN DO ACS E FORMULÁRIO FIXO DE MEDICAMENTO */
 inicializarTemaSalvo();
 atualizarInterfaceUsuarioLogado();
-addCampos();
+criarFormularioFixoMedicamento();
+renderizarListaMedicamentosAdicionados();
 </script>
 
 </body>
