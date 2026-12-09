@@ -1381,6 +1381,41 @@ input[readonly] {
   box-shadow: 0 0 0 3px var(--panel-glow);
 }
 
+.card-med-adicionado.nao-imprimir {
+  opacity: 0.58;
+  border-style: dashed;
+  background: var(--bg-subtle);
+}
+
+.card-med-adicionado.nao-imprimir .card-med-adicionado-titulo {
+  text-decoration: line-through;
+  color: var(--text-secondary);
+}
+
+.check-imprimir-med {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  padding: 4px 9px;
+  border-radius: 8px;
+  cursor: pointer;
+  user-select: none;
+  margin-right: 4px;
+}
+
+.check-imprimir-med input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: var(--brand);
+  cursor: pointer;
+}
+
 .card-med-badge-num {
   position: absolute;
   left: 13px;
@@ -4929,7 +4964,7 @@ function formatarDataBR(dataIso) {
 function atualizarBotaoDeclaracao() {
   const btn = document.getElementById('btnDeclaracaoEntrega');
   if (!btn) return;
-  const temNaLista = medicamentosPrescricao.some(m => (m.nome || '').trim() !== '');
+  const temNaLista = medicamentosPrescricao.some(m => (m.nome || '').trim() !== '' && m.imprimir !== false);
   const inputForm = document.querySelector('#medContainer .grupo .nome');
   const temNoForm = inputForm ? inputForm.value.trim() !== '' : false;
   btn.disabled = !(temNaLista || temNoForm);
@@ -5754,6 +5789,10 @@ function lerDadosFormularioMedicamento() {
   const usoTipo = (rContinuo && rContinuo.checked) ? 'continuo' : 'determinado';
   const dias = usoTipo === 'determinado' ? (g.querySelector('.qtd-dias')?.value.trim() || '') : '';
 
+  const imprimirAtual = (indiceEdicaoMedicamento >= 0 && medicamentosPrescricao[indiceEdicaoMedicamento])
+    ? medicamentosPrescricao[indiceEdicaoMedicamento].imprimir !== false
+    : true;
+
   return {
     nome,
     qtd,
@@ -5762,7 +5801,8 @@ function lerDadosFormularioMedicamento() {
     tipoComprimido,
     pos,
     usoTipo,
-    dias
+    dias,
+    imprimir: imprimirAtual
   };
 }
 
@@ -5893,17 +5933,25 @@ function removerMedicamentoDaLista(index) {
   atualizarBotaoDeclaracao();
 }
 
+function alternarImpressaoMedicamento(index, marcado) {
+  if (index < 0 || index >= medicamentosPrescricao.length) return;
+  medicamentosPrescricao[index].imprimir = marcado;
+  renderizarListaMedicamentosAdicionados();
+  atualizarBotaoDeclaracao();
+}
+
 function renderizarListaMedicamentosAdicionados() {
   const container = document.getElementById('listaMedicamentosAdicionados');
   const contador = document.getElementById('contadorMedsAdicionados');
   if (!container) return;
 
   const modoManipulado = document.getElementById('medContainer')?.classList.contains('modo-manipulado') && tipoReceitaAtiva === 'especial';
+  const totalParaImprimir = medicamentosPrescricao.filter(m => m.imprimir !== false).length;
 
   if (contador) {
     contador.textContent = modoManipulado
-      ? `${medicamentosPrescricao.length} componente(s)`
-      : `${medicamentosPrescricao.length} medicamento(s)`;
+      ? `${totalParaImprimir} de ${medicamentosPrescricao.length} componente(s) para imprimir`
+      : `${totalParaImprimir} de ${medicamentosPrescricao.length} para imprimir`;
   }
 
   if (medicamentosPrescricao.length === 0) {
@@ -5914,8 +5962,11 @@ function renderizarListaMedicamentosAdicionados() {
   container.innerHTML = '';
 
   medicamentosPrescricao.forEach((med, index) => {
+    const vaiImprimir = med.imprimir !== false;
     const card = document.createElement('div');
-    card.className = 'card-med-adicionado' + (indiceEdicaoMedicamento === index ? ' em-edicao' : '');
+    card.className = 'card-med-adicionado'
+      + (indiceEdicaoMedicamento === index ? ' em-edicao' : '')
+      + (!vaiImprimir ? ' nao-imprimir' : '');
 
     let tagsHtml = '';
     if (!modoManipulado) {
@@ -5930,6 +5981,7 @@ function renderizarListaMedicamentosAdicionados() {
 
       tagsHtml = `
         <div class="card-med-adicionado-tags">
+          ${!vaiImprimir ? `<span class="tag" style="background:var(--danger-soft); color:var(--danger); border-color:#fecdd3;">Não sairá na impressão</span>` : ''}
           ${qtdTexto ? `<span class="tag">${qtdTexto}</span>` : ''}
           ${tipoCompTag}
           ${med.pos ? `<span class="tag tag-posologia">${med.pos}</span>` : ''}
@@ -5939,6 +5991,7 @@ function renderizarListaMedicamentosAdicionados() {
     } else {
       tagsHtml = `
         <div class="card-med-adicionado-tags">
+          ${!vaiImprimir ? `<span class="tag" style="background:var(--danger-soft); color:var(--danger); border-color:#fecdd3;">Não sairá na impressão</span>` : ''}
           <span class="tag tag-manipulado">Componente da Fórmula</span>
         </div>
       `;
@@ -5951,6 +6004,10 @@ function renderizarListaMedicamentosAdicionados() {
         ${tagsHtml}
       </div>
       <div class="card-med-adicionado-acoes">
+        <label class="check-imprimir-med" title="Marque para incluir este item na impressão">
+          <input type="checkbox" ${vaiImprimir ? 'checked' : ''} onchange="alternarImpressaoMedicamento(${index}, this.checked)">
+          Imprimir
+        </label>
         <button type="button" class="btn-util btn-acao-card-med" onclick="editarMedicamentoDaLista(${index})" title="Editar este item">Editar</button>
         <button type="button" class="btn-remover-med btn-acao-card-med" onclick="removerMedicamentoDaLista(${index})" title="Remover da prescrição">Excluir</button>
       </div>
@@ -5981,7 +6038,8 @@ function adicionarMedicamentoCompleto(med){
     tipoComprimido: (med.forma === 'cps' || med.forma === 'cap') ? (med.tipoComprimido || '') : '',
     pos: med.pos || '',
     usoTipo: med.usoTipo === 'determinado' ? 'determinado' : 'continuo',
-    dias: med.usoTipo === 'determinado' ? (med.dias || '') : ''
+    dias: med.usoTipo === 'determinado' ? (med.dias || '') : '',
+    imprimir: true
   });
   renderizarListaMedicamentosAdicionados();
   atualizarBotaoDeclaracao();
@@ -6191,9 +6249,9 @@ function garantirMedicamentoDigitadoNaLista() {
 
 function abrirModalDeclaracao() {
   garantirMedicamentoDigitadoNaLista();
-  const temMed = medicamentosPrescricao.some(m => (m.nome || '').trim() !== '');
+  const temMed = medicamentosPrescricao.some(m => (m.nome || '').trim() !== '' && m.imprimir !== false);
   if (!temMed) {
-    alert("Adicione pelo menos um medicamento na lista para gerar a declaração.");
+    alert("Adicione ou marque pelo menos um medicamento para imprimir na declaração.");
     return;
   }
   const acsLogado = obterUsuarioLogado();
@@ -6273,6 +6331,7 @@ async function gerarDeclaracaoEntrega() {
 
   if (modoManipulado) {
     let componentes = medicamentosPrescricao
+      .filter(m => m.imprimir !== false)
       .map(m => (m.nome || '').trim())
       .filter(Boolean);
     let qtdF = document.getElementById('qtdFormula').value.trim();
@@ -6290,6 +6349,7 @@ async function gerarDeclaracaoEntrega() {
       </tr>`;
   } else {
     medicamentosPrescricao.forEach(m => {
+      if (m.imprimir === false) return;
       const nome = (m.nome || '').trim();
       if (!nome) return;
 
@@ -6512,14 +6572,14 @@ function validarCamposImpressao() {
 
   garantirMedicamentoDigitadoNaLista();
 
-  const temMedicamento = medicamentosPrescricao.some(m => (m.nome || '').trim() !== '');
+  const temMedicamento = medicamentosPrescricao.some(m => (m.nome || '').trim() !== '' && m.imprimir !== false);
 
   if (!temMedicamento) {
     if (inputMedForm) {
       inputMedForm.classList.add('campo-invalido');
       inputMedForm.focus();
     }
-    alert("Por favor, adicione pelo menos um medicamento à lista antes de imprimir a receita.");
+    alert("Por favor, adicione ou marque pelo menos um medicamento para imprimir na receita.");
     return false;
   }
 
@@ -6702,6 +6762,7 @@ async function imprimir(){
 
   if (modoManipulado) {
     let componentes = medicamentosPrescricao
+      .filter(m => m.imprimir !== false)
       .map(m => (m.nome || '').trim())
       .filter(Boolean);
     let qtdF = document.getElementById('qtdFormula').value.trim();
@@ -6791,6 +6852,7 @@ async function imprimir(){
 
   let meds = [];
   medicamentosPrescricao.forEach(m => {
+    if (m.imprimir === false) return;
     let nome = (m.nome || '').trim();
     let qtd = formatarNumero(m.qtd);
     let forma = m.forma || '';
@@ -7517,7 +7579,9 @@ document.addEventListener('blur', function(e) {
   if (el.id === 'paciente' || el.id === 'buscaRua' || el.id === 'mae') {
     el.value = capitalizarTexto(el.value);
     if (el.id === 'buscaRua') atualizarEndereco();
-    salvarPacienteDebounced();
+    if (el.id !== 'paciente') {
+      salvarPacienteDebounced();
+    }
   }
 }, true);
 
@@ -7532,7 +7596,6 @@ document.getElementById('uf').addEventListener('change', () => {
 document.getElementById('paciente').addEventListener('input', () => {
   atualizarBotaoMedicamentos();
   verificarCamposFaltantesExame();
-  salvarPacienteDebounced();
 });
 document.getElementById('rg').addEventListener('input', salvarPacienteDebounced);
 document.getElementById('telefone').addEventListener('input', salvarPacienteDebounced);
