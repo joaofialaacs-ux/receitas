@@ -394,10 +394,6 @@
             </svg>
             <h2 class="text-white font-bold text-base">Preenchimento dos Campos da Ficha</h2>
           </div>
-          <button type="button" onclick="fillSampleData()"
-            class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#d97706] hover:bg-[#b45309] text-white transition cursor-pointer">
-            Preencher Exemplo
-          </button>
         </div>
 
         <!-- Abas de Navegação Rápida do Formulário -->
@@ -529,8 +525,8 @@
 
             <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
               <div class="col-span-2 sm:col-span-2">
-                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">R.G. (9 dígitos)</label>
-                <input type="text" id="inp_rg" maxlength="9" placeholder="123456789"
+                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">CPF (11 dígitos)</label>
+                <input type="text" id="inp_cpf" maxlength="14" placeholder="12345678901"
                   class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs uppercase focus:outline-none focus:ring-2 focus:ring-[#10b981]" />
               </div>
               <div>
@@ -781,14 +777,10 @@
                 class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs uppercase focus:outline-none focus:ring-2 focus:ring-[#10b981]"></textarea>
             </div>
 
-            <div class="flex justify-between pt-1">
+            <div class="flex justify-start pt-1">
               <button type="button" onclick="switchTab('tab-conduta')"
                 class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 text-slate-700 hover:bg-slate-300 transition cursor-pointer">
                 ← Anterior
-              </button>
-              <button type="button" onclick="printFilledForm()"
-                class="px-3 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-[#fbbf24] to-[#d97706] text-[#022c22] shadow hover:shadow-md transition cursor-pointer">
-                Imprimir Guia Agora
               </button>
             </div>
           </div>
@@ -901,7 +893,7 @@
             <div style="margin-top: 4px;">
               <div class="ficha-label" style="margin-bottom: 1px;">IDENTIFICAÇÃO DO PACIENTE</div>
 
-              <!-- Linha 1: MATRÍCULA (7) | EST. (2) | R.G. (9) | DC (1) | SEQ. (2) | DATA NASC. (6) | SEXO -->
+              <!-- Linha 1: MATRÍCULA (7) | EST. (2) | CPF (11) | DC (1) | SEQ. (2) | DATA NASC. (6) | SEXO -->
               <div style="display: flex; align-items: flex-end; gap: 7px;">
                 <div style="width: 18%;">
                   <div class="ficha-label-sm">MATRÍCULA</div>
@@ -912,8 +904,8 @@
                   <div class="comb-grid" id="out_est"></div>
                 </div>
                 <div style="width: 24%;">
-                  <div class="ficha-label-sm">R.G.</div>
-                  <div class="comb-grid" id="out_rg"></div>
+                  <div class="ficha-label-sm">CPF</div>
+                  <div class="comb-grid" id="out_cpf"></div>
                 </div>
                 <div style="width: 2.8%;">
                   <div class="ficha-label-sm">DC</div>
@@ -1267,7 +1259,7 @@
       // 3. Identificação do Paciente
       renderCharGrid('out_matricula', 7, getVal('inp_matricula'), false);
       renderCharGrid('out_est', 2, getVal('inp_est'), false);
-      renderCharGrid('out_rg', 9, getVal('inp_rg').replace(/\W/g, ''), false);
+      renderCharGrid('out_cpf', 11, getVal('inp_cpf').replace(/\D/g, ''), false);
       renderCharGrid('out_dc', 1, getVal('inp_dc'), false);
       renderCharGrid('out_seq', 2, getVal('inp_seq'), false);
       renderCharGrid('out_nasc', 6, formatSixDigitDate(getVal('inp_nasc')), false);
@@ -1420,66 +1412,6 @@
       document.getElementById('inp_municipio').value = DEFAULTS.municipio;
       document.getElementById('inp_cod_mun').value = DEFAULTS.codMun;
       document.getElementById('inp_origem').value = DEFAULTS.origem;
-
-      updateBannerState();
-      updatePreview();
-    }
-
-    /**
-     * Preenche dados fictícios de demonstração para testar rapidamente
-     */
-    function fillSampleData() {
-      isBlankMode = false;
-      document.getElementById('inp_num_ordem').value = '0004821';
-      document.getElementById('inp_cod_unidade').value = '005649';
-      document.getElementById('inp_data_atend').value = '101226';
-      document.getElementById('inp_horario_topo').value = '09:15';
-
-      document.getElementById('inp_nome_mae').value = 'MARIA APARECIDA DOS SANTOS SILVA';
-      document.getElementById('inp_cns').value = '704 2019 8452 1109';
-      document.getElementById('inp_medico').value = 'DR. CARLOS EDUARDO MENDES';
-      document.getElementById('inp_horario_med').value = '09:30';
-      document.getElementById('inp_sala').value = '03';
-      document.getElementById('inp_num_sala').value = '12';
-      document.getElementById('inp_rubrica').value = 'CEM';
-
-      document.getElementById('inp_matricula').value = '0098412';
-      document.getElementById('inp_est').value = 'SP';
-      document.getElementById('inp_rg').value = '34892154';
-      document.getElementById('inp_dc').value = '7';
-      document.getElementById('inp_seq').value = '01';
-      document.getElementById('inp_nasc').value = '220478';
-      document.getElementById('inp_sexo').value = '12';
-
-      document.getElementById('inp_nome_paciente').value = 'JOSE ROBERTO DA SILVA';
-      document.getElementById('inp_endereco').value = 'RUA ABRAHAO LINZ 420';
-      document.getElementById('inp_cep1').value = '17190';
-      document.getElementById('inp_cep2').value = '000';
-      document.getElementById('inp_bairro').value = 'CENTRO';
-      document.getElementById('inp_municipio').value = 'REGINÓPOLIS';
-      document.getElementById('inp_cod_mun').value = '3542503';
-
-      document.getElementById('inp_tipo_atend').value = '39';
-      document.getElementById('inp_enc_unidade').value = '';
-      document.getElementById('inp_enc_outra').value = '49';
-
-      document.getElementById('inp_procedimento').value = '030101007';
-      document.getElementById('inp_espec').value = '01';
-      document.getElementById('inp_tipo').value = '02';
-      document.getElementById('inp_gr').value = '03';
-      document.getElementById('inp_pr').value = '01';
-      document.getElementById('inp_cid').value = 'I10';
-      document.getElementById('inp_cr').value = '001';
-
-      document.getElementById('inp_origem').value = 'C.S. III REGINÓPOLIS';
-      document.getElementById('inp_destino').value = 'AME BAURU - CARDIOLOGIA';
-      document.getElementById('inp_motivo').value = 'PACIENTE COM HIPERTENSAO ARTERIAL SISTEMICA DE DIFICIL CONTROLE, APRESENTANDO EPISODIOS DE PRECORDIALGIA AOS MEDIOS ESFORCOS E DISPNEIA LEVE. SOLICITO AVALIACAO ESPECIALIZADA EM CARDIOLOGIA E ECOCARDIOGRAMA TRANSTORACICO.';
-      document.getElementById('inp_guia_dia').value = '10';
-      document.getElementById('inp_guia_mes').value = '12';
-      document.getElementById('inp_guia_ano').value = '2026';
-
-      document.getElementById('inp_contra_nome').value = '';
-      document.getElementById('inp_contra_avaliacao').value = '';
 
       updateBannerState();
       updatePreview();
