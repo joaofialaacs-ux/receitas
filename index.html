@@ -3873,7 +3873,7 @@ button:disabled {
 		  <button 
 			  id="btn-novo-registro" 
 			  type="button" 
-			  onclick="window.location.reload()" 
+			  onclick="novoAtendimentoSemRecarregar()" 
 			  style="width: 100%; display: block; padding: 10px; margin-top: 10px;"
 			>
 			  Novo
@@ -4638,6 +4638,70 @@ let cacheMedicamentos = [];
 let cacheProcedimentos = [];
 let cacheHistoricoExames = [];
 
+const CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 horas de validade no navegador
+const KEYS_CACHE_LOCAL = {
+  acs: 'jbf_cache_acs_v1',
+  medicamentos: 'jbf_cache_meds_v1',
+  exames: 'jbf_cache_exames_v1'
+};
+
+function lerCacheLocal(chave) {
+  try {
+    const bruto = localStorage.getItem(chave);
+    if (!bruto) return null;
+    const obj = JSON.parse(bruto);
+    if (!obj || !Array.isArray(obj.dados) || !obj.timestamp) return null;
+    if (Date.now() - obj.timestamp > CACHE_TTL_MS) return null;
+    return obj.dados;
+  } catch (e) {
+    return null;
+  }
+}
+
+function salvarCacheLocal(chave, dados) {
+  try {
+    localStorage.setItem(chave, JSON.stringify({
+      timestamp: Date.now(),
+      dados: dados
+    }));
+  } catch (e) {
+    console.warn('Cache local cheio ou indisponível:', e);
+  }
+}
+
+function novoAtendimentoSemRecarregar() {
+  document.getElementById('paciente').value = '';
+  document.getElementById('paciente').classList.remove('campo-invalido');
+  document.getElementById('rg').value = '';
+  document.getElementById('cns').value = '';
+  document.getElementById('sexo').value = '';
+  document.getElementById('nascimento').value = '';
+  document.getElementById('mae').value = '';
+  document.getElementById('buscaRua').value = '';
+  document.getElementById('numero').value = '';
+  document.getElementById('bairro').value = '';
+  document.getElementById('cidade').value = 'Reginópolis';
+  document.getElementById('uf').value = 'SP';
+  document.getElementById('endereco').value = '';
+  document.getElementById('telefone').value = '';
+
+  const just = document.getElementById('justificativa');
+  const obs = document.getElementById('observacoes');
+  if (just) just.value = '';
+  if (obs) obs.value = '';
+
+  enderecoSelecionadoExame = { rua: '', bairro: '', cidade: 'Reginópolis', estado: 'SP', cep: '' };
+  procedimentosSelecionados = [];
+  if (typeof atualizarContadorExames === 'function') atualizarContadorExames();
+  if (typeof renderizarListaProcedimentosTela === 'function') renderizarListaProcedimentosTela();
+
+  resetarMedicamentosTela();
+  atualizarBotaoMedicamentos();
+  verificarCamposFaltantesExame();
+  document.querySelectorAll('.sugestoes').forEach(s => s.innerHTML = '');
+  document.getElementById('paciente').focus();
+}
+
 let moduloAtivo = 'receituario'; // 'receituario' | 'exames'
 let procedimentosSelecionados = [];
 let examesEmVisualizacao = [];
@@ -4667,84 +4731,67 @@ function atualizarStatusNuvem(texto, tipo = 'ok') {
   if (tipo === 'sincronizando') badge.classList.add('sincronizando');
 }
 
+async function carregarCatalogosIniciaisOtimizados() {
+  if (!firebaseAtivo || !db) return;
+
+  // 1. ACS (Cache Local 24h + .get() único se expirado)
+  const acsLocal = lerCacheLocal(KEYS_CACHE_LOCAL.acs);
+  if (acsLocal) {
+    cacheACS = acsLocal;
+  } else {
+    const snapAcs = await db.collection("agentes_acs").get();
+    cacheACS = [];
+    snapAcs.forEach(doc => cacheACS.push({ _docId: doc.id, ...doc.data() }));
+    cacheACS.sort((a, b) => (a.nome || '').localeCompare(b.nome || '', 'pt-BR'));
+    salvarCacheLocal(KEYS_CACHE_LOCAL.acs, cacheACS);
+  }
+
+  // 2. Catálogo de Medicamentos (Cache Local 24h + .get() único se expirado)
+  const medsLocal = lerCacheLocal(KEYS_CACHE_LOCAL.medicamentos);
+  if (medsLocal) {
+    cacheMedicamentos = medsLocal;
+  } else {
+    const snapMeds = await db.collection("catalogo_medicamentos").get();
+    const listaMeds = [];
+    snapMeds.forEach(doc => {
+      const data = doc.data();
+      if (data && data.nome) listaMeds.push(String(data.nome).trim());
+    });
+    listaMeds.sort((a, b) => a.localeCompare(b, 'pt-BR'));
+    cacheMedicamentos = listaMeds;
+    salvarCacheLocal(KEYS_CACHE_LOCAL.medicamentos, cacheMedicamentos);
+  }
+
+  // 3. Catálogo de Exames (Cache Local 24h + .get() único se expirado)
+  const examesLocal = lerCacheLocal(KEYS_CACHE_LOCAL.exames);
+  if (examesLocal) {
+    cacheProcedimentos = examesLocal;
+    renderizarListaProcedimentosTela();
+  } else {
+    const snapExames = await db.collection("catalogo_exames").get();
+    const listaExames = [];
+    snapExames.forEach(doc => {
+      const data = doc.data();
+      if (data && data.nome) listaExames.push(String(data.nome).trim().toUpperCase());
+    });
+    listaExames.sort((a, b) => a.localeCompare(b, 'pt-BR'));
+    cacheProcedimentos = listaExames;
+    salvarCacheLocal(KEYS_CACHE_LOCAL.exames, cacheProcedimentos);
+    renderizarListaProcedimentosTela();
+  }
+
+  atualizarStatusNuvem("● Conectado (Modo Econômico)", "ok");
+}
+
 try {
   if (firebaseConfig.apiKey && !firebaseConfig.apiKey.includes("SUA_API_KEY")) {
     firebase.initializeApp(firebaseConfig);
     db = firebase.firestore();
     firebaseAtivo = true;
-
-    // 1. Coleção compartilhada de pacientes no Google Firestore
-    db.collection("pacientes").onSnapshot(snapshot => {
-      cachePacientes = [];
-      snapshot.forEach(doc => {
-        cachePacientes.push({ _docId: doc.id, ...doc.data() });
-      });
-      cachePacientes.sort((a, b) => (a.nome || '').localeCompare(b.nome || '', 'pt-BR'));
-      atualizarBotaoMedicamentos();
-      atualizarStatusNuvem("● Sincronizado com Google Cloud", "ok");
-    }, erro => {
-      console.error("Erro Firestore pacientes:", erro);
+    carregarCatalogosIniciaisOtimizados().catch(erro => {
+      console.error("Erro ao carregar catálogos:", erro);
       atualizarStatusNuvem("⚠ Erro de conexão com Firebase", "erro");
     });
-
-    // 2. Coleção de Agentes Comunitários de Saúde (ACS)
-    db.collection("agentes_acs").onSnapshot(snapshot => {
-      cacheACS = [];
-      snapshot.forEach(doc => {
-        cacheACS.push({ _docId: doc.id, ...doc.data() });
-      });
-      cacheACS.sort((a, b) => (a.nome || '').localeCompare(b.nome || '', 'pt-BR'));
-    });
-
-    // 3. Catálogo de medicamentos no Firestore
-    db.collection("catalogo_medicamentos").onSnapshot(snapshot => {
-      const lista = [];
-      snapshot.forEach(doc => {
-        const data = doc.data();
-        const nomeMed = (data && data.nome) ? String(data.nome).trim() : "";
-        if (nomeMed) {
-          lista.push(nomeMed);
-        }
-      });
-      lista.sort((a, b) => a.localeCompare(b, 'pt-BR'));
-      cacheMedicamentos = lista;
-    }, erro => {
-      console.error("Erro Firestore catalogo_medicamentos:", erro);
-      atualizarStatusNuvem("⚠ Erro ao carregar medicamentos", "erro");
-    });
-
-    // 4. Catálogo de procedimentos / exames no Firestore
-    db.collection("catalogo_exames").onSnapshot(snapshot => {
-      const lista = [];
-      snapshot.forEach(doc => {
-        const data = doc.data();
-        const nomeExame = (data && data.nome) ? String(data.nome).trim().toUpperCase() : "";
-        if (nomeExame) {
-          lista.push(nomeExame);
-        }
-      });
-      lista.sort((a, b) => a.localeCompare(b, 'pt-BR'));
-      cacheProcedimentos = lista;
-      renderizarListaProcedimentosTela();
-    }, erro => {
-      console.error("Erro Firestore catalogo_exames:", erro);
-    });
-
-    // 5. Histórico de solicitações de exames no Firestore
-    db.collection("solicitacoes_exames").onSnapshot(snapshot => {
-      const lista = [];
-      snapshot.forEach(doc => {
-        lista.push({ _docId: doc.id, ...doc.data() });
-      });
-      lista.sort((a, b) => (Number(b.timestamp || 0)) - (Number(a.timestamp || 0)));
-      cacheHistoricoExames = lista;
-      if (document.getElementById('modalHistoricoExames').style.display === 'flex') {
-        renderizarTabelaHistorico();
-      }
-    }, erro => {
-      console.error("Erro Firestore solicitacoes_exames:", erro);
-    });
-
   } else {
     atualizarStatusNuvem("⚠ Configure firebaseConfig no código", "erro");
   }
@@ -4938,6 +4985,11 @@ async function sincronizarMedicamentosCatalogoNaImpressao() {
     });
 
     await batch.commit();
+    novosParaSalvar.forEach(n => {
+      if (!cacheMedicamentos.includes(n)) cacheMedicamentos.push(n);
+    });
+    cacheMedicamentos.sort((a, b) => a.localeCompare(b, 'pt-BR'));
+    salvarCacheLocal(KEYS_CACHE_LOCAL.medicamentos, cacheMedicamentos);
     sinalizarSalvamento();
   } catch (e) {
     console.error("Erro ao salvar medicamentos no catalogo_medicamentos:", e);
@@ -5049,7 +5101,15 @@ async function salvarACSNaLista(nome, cpf) {
     cpf: cpf || (existente ? existente.cpf : '') || ''
   };
   try {
-    await db.collection("agentes_acs").doc(existente ? existente._docId : docId).set(dadosACS, { merge: true });
+    const finalDocId = existente ? existente._docId : docId;
+    await db.collection("agentes_acs").doc(finalDocId).set(dadosACS, { merge: true });
+    if (existente) {
+      Object.assign(existente, dadosACS);
+    } else {
+      cacheACS.push({ _docId: finalDocId, ...dadosACS });
+    }
+    cacheACS.sort((a, b) => (a.nome || '').localeCompare(b.nome || '', 'pt-BR'));
+    salvarCacheLocal(KEYS_CACHE_LOCAL.acs, cacheACS);
   } catch (e) {
     console.error("Erro ao salvar ACS no Firestore:", e);
   }
@@ -5196,6 +5256,7 @@ async function salvarPaciente(registrarPrescricaoMedicamentos = true){
     }
   }
 
+  let temMedPrescritoHoje = medicamentosFinal.some(m => m && m.dataSolicitacao === dataHojeISO);
   let dadosPaciente = {
     nome: nome,
     cpf: document.getElementById('rg').value,
@@ -5211,12 +5272,20 @@ async function salvarPaciente(registrarPrescricaoMedicamentos = true){
     uf: document.getElementById('uf').value,
     telefone: document.getElementById('telefone').value,
     medicamentos: medicamentosFinal,
+    ...(temMedPrescritoHoje ? { ultimaDataPrescricao: dataHojeISO } : {}),
     atualizadoEm: firebase.firestore.FieldValue.serverTimestamp()
   };
 
   try {
     const targetDocId = existe ? existe._docId : docId;
     await db.collection("pacientes").doc(targetDocId).set(dadosPaciente, { merge: true });
+    const registroLocal = { _docId: targetDocId, ...dadosPaciente };
+    if (existe) {
+      Object.assign(existe, registroLocal);
+    } else {
+      cachePacientes.push(registroLocal);
+    }
+    atualizarBotaoMedicamentos();
     sinalizarSalvamento();
   } catch (e) {
     console.error("Erro ao salvar paciente no Firestore:", e);
@@ -5263,6 +5332,7 @@ async function removerPacienteCompleto() {
     try {
       atualizarStatusNuvem("⟳ Removendo da nuvem...", "sincronizando");
       await db.collection("pacientes").doc(pacienteAtual._docId).delete();
+      cachePacientes = cachePacientes.filter(p => p._docId !== pacienteAtual._docId);
 
       document.getElementById('paciente').value = '';
       document.getElementById('rg').value = '';
@@ -5291,10 +5361,30 @@ async function removerPacienteCompleto() {
 /* =========================================
    BACKUP E IMPORTAÇÃO PARA A NUVEM (JSON)
 ========================================= */
-function fazerBackup() {
-  const listaPacientes = obterPacientes().map(({ _docId, atualizadoEm, ...resto }) => resto);
-  const listaExamesCatalogo = [...cacheProcedimentos];
-  const listaHistorico = cacheHistoricoExames.map(({ _docId, ...resto }) => resto);
+async function fazerBackup() {
+  let listaPacientes = obterPacientes().map(({ _docId, atualizadoEm, ...resto }) => resto);
+  let listaExamesCatalogo = [...cacheProcedimentos];
+  let listaHistorico = cacheHistoricoExames.map(({ _docId, ...resto }) => resto);
+
+  if (firebaseAtivo && db) {
+    try {
+      atualizarStatusNuvem("⟳ Preparando backup completo...", "sincronizando");
+      const [snapPac, snapHist] = await Promise.all([
+        db.collection("pacientes").get(),
+        db.collection("solicitacoes_exames").get()
+      ]);
+      listaPacientes = [];
+      snapPac.forEach(doc => {
+        const { atualizadoEm, ...resto } = doc.data();
+        listaPacientes.push(resto);
+      });
+      listaHistorico = [];
+      snapHist.forEach(doc => listaHistorico.push(doc.data()));
+      sinalizarSalvamento();
+    } catch (e) {
+      console.error("Erro ao coletar backup completo:", e);
+    }
+  }
 
   if (!listaPacientes.length && !listaExamesCatalogo.length && !listaHistorico.length) {
     alert("Não há dados no banco para exportar.");
@@ -5436,15 +5526,58 @@ function restaurarBackup(input) {
 /* =========================================
    AUTOCOMPLETES E NAVEGAÇÃO POR TECLADO
 ========================================= */
+let _timerBuscaPaciente = null;
 function buscarPaciente(input){
   input.classList.remove('campo-invalido');
-  let termo = input.value.toLowerCase().trim();
-  let resultados = obterPacientes().filter(item => (item.nome || '').toLowerCase().includes(termo));
-  renderizarSugestoesPaciente(resultados);
+  const termo = input.value.trim();
+  const box = document.getElementById('sugestoesPaciente');
+
+  if (termo.length < 3) {
+    box.innerHTML = termo.length > 0
+      ? '<div class="item-sugestao" style="color:var(--text-secondary);">Digite pelo menos 3 letras para pesquisar...</div>'
+      : '';
+    return;
+  }
+
+  clearTimeout(_timerBuscaPaciente);
+  _timerBuscaPaciente = setTimeout(async () => {
+    if (!firebaseAtivo || !db) return;
+    const termoCap = capitalizarTexto(termo);
+    const termoLower = termo.toLowerCase();
+
+    const locais = cachePacientes.filter(p => (p.nome || '').toLowerCase().includes(termoLower));
+    if (locais.length > 0) renderizarSugestoesPaciente(locais);
+
+    try {
+      const snap = await db.collection("pacientes")
+        .where("nome", ">=", termoCap)
+        .where("nome", "<=", termoCap + "")
+        .limit(15)
+        .get();
+
+      snap.forEach(doc => {
+        const dados = { _docId: doc.id, ...doc.data() };
+        const idx = cachePacientes.findIndex(p => p._docId === doc.id);
+        if (idx >= 0) cachePacientes[idx] = dados;
+        else cachePacientes.push(dados);
+      });
+
+      const atualizados = cachePacientes.filter(p => (p.nome || '').toLowerCase().includes(termoLower));
+      renderizarSugestoesPaciente(atualizados);
+    } catch (e) {
+      console.error("Erro na busca de pacientes:", e);
+    }
+  }, 350);
 }
 
 function mostrarPacientes(){
-  renderizarSugestoesPaciente(obterPacientes());
+  const input = document.getElementById('paciente');
+  const termo = input.value.trim();
+  if (termo.length >= 3) {
+    buscarPaciente(input);
+  } else if (cachePacientes.length > 0) {
+    renderizarSugestoesPaciente(cachePacientes.slice(0, 15));
+  }
 }
 
 function resetarMedicamentosTela() {
@@ -7152,11 +7285,18 @@ async function salvarNovoProcedimentoNuvem() {
       criadoEm: firebase.firestore.FieldValue.serverTimestamp()
     }, { merge: true });
 
+    if (!cacheProcedimentos.includes(novoTexto)) {
+      cacheProcedimentos.push(novoTexto);
+      cacheProcedimentos.sort((a, b) => a.localeCompare(b, 'pt-BR'));
+      salvarCacheLocal(KEYS_CACHE_LOCAL.exames, cacheProcedimentos);
+    }
+
     if (!procedimentosSelecionados.includes(novoTexto)) {
       procedimentosSelecionados.push(novoTexto);
       atualizarContadorExames();
     }
 
+    renderizarListaProcedimentosTela();
     input.value = "";
     sinalizarSalvamento();
   } catch (e) {
@@ -7173,8 +7313,11 @@ async function removerProcedimentoNuvem(nomeProc) {
     atualizarStatusNuvem("⟳ Removendo exame...", "sincronizando");
     const docId = gerarIdDocumento(nomeProc);
     await db.collection("catalogo_exames").doc(docId).delete();
+    cacheProcedimentos = cacheProcedimentos.filter(p => p !== nomeProc);
+    salvarCacheLocal(KEYS_CACHE_LOCAL.exames, cacheProcedimentos);
     procedimentosSelecionados = procedimentosSelecionados.filter(p => p !== nomeProc);
     atualizarContadorExames();
+    renderizarListaProcedimentosTela();
     sinalizarSalvamento();
   } catch (e) {
     console.error("Erro ao remover exame do Firestore:", e);
@@ -7224,19 +7367,41 @@ async function registrarSolicitacaoExamesNaNuvem(listaExames) {
 
   try {
     await db.collection("solicitacoes_exames").doc(idRegistro).set(registro);
+    cacheHistoricoExames.unshift({ _docId: idRegistro, ...registro });
   } catch (e) {
     console.error("Erro ao salvar histórico de exames no Firestore:", e);
   }
 }
 
-function abrirPainelHistorico() {
+async function abrirPainelHistorico() {
   const nomePaciente = document.getElementById('paciente').value.trim();
   document.getElementById('subtituloPacienteHistorico').textContent = nomePaciente
     ? `Paciente: ${nomePaciente}`
-    : "Paciente: Todos / Nenhum paciente selecionado";
+    : "Paciente: Últimas 25 solicitações gerais";
+
+  const corpo = document.getElementById('corpoHistoricoExames');
+  corpo.innerHTML = '<div style="text-align: center; padding: 28px; color: var(--text-secondary);">Carregando histórico...</div>';
+  document.getElementById('modalHistoricoExames').style.display = 'flex';
+
+  if (firebaseAtivo && db) {
+    try {
+      let query = db.collection("solicitacoes_exames");
+      if (nomePaciente) {
+        query = query.where("pacienteNome", "==", nomePaciente).limit(25);
+      } else {
+        query = query.orderBy("timestamp", "desc").limit(25);
+      }
+      const snap = await query.get();
+      const lista = [];
+      snap.forEach(doc => lista.push({ _docId: doc.id, ...doc.data() }));
+      lista.sort((a, b) => Number(b.timestamp || 0) - Number(a.timestamp || 0));
+      cacheHistoricoExames = lista;
+    } catch (e) {
+      console.error("Erro ao carregar histórico de exames:", e);
+    }
+  }
 
   renderizarTabelaHistorico();
-  document.getElementById('modalHistoricoExames').style.display = 'flex';
 }
 
 function fecharPainelHistorico() {
@@ -7315,6 +7480,8 @@ async function excluirRegistroHistorico(docId) {
   try {
     atualizarStatusNuvem("⟳ Removendo registro...", "sincronizando");
     await db.collection("solicitacoes_exames").doc(docId).delete();
+    cacheHistoricoExames = cacheHistoricoExames.filter(item => item._docId !== docId);
+    renderizarTabelaHistorico();
     sinalizarSalvamento();
   } catch (e) {
     console.error("Erro ao excluir registro do histórico:", e);
@@ -7338,6 +7505,9 @@ async function excluirTodoHistoricoPaciente() {
       batch.delete(db.collection("solicitacoes_exames").doc(reg._docId));
     });
     await batch.commit();
+    const idsExcluidos = new Set(registros.map(r => r._docId));
+    cacheHistoricoExames = cacheHistoricoExames.filter(item => !idsExcluidos.has(item._docId));
+    renderizarTabelaHistorico();
     sinalizarSalvamento();
   } catch (e) {
     console.error("Erro ao excluir todo histórico:", e);
@@ -7629,7 +7799,7 @@ function fecharModalRelatorioDiario() {
   document.getElementById('modalRelatorioDiario').style.display = 'none';
 }
 
-function gerarRelatorioDiario() {
+async function gerarRelatorioDiario() {
   const dataSelecionada = document.getElementById('dataRelatorioDiario').value;
   const corpo = document.getElementById('corpoRelatorioDiario');
   const resumo = document.getElementById('resumoContadorRelatorio');
@@ -7643,6 +7813,23 @@ function gerarRelatorioDiario() {
     resumo.textContent = '0 registro(s) encontrado(s)';
     btnImprimir.disabled = true;
     return;
+  }
+
+  if (firebaseAtivo && db) {
+    corpo.innerHTML = '<div style="padding: 24px; text-align: center; color: var(--text-secondary);">Consultando prescrições da data...</div>';
+    try {
+      const snap = await db.collection("pacientes")
+        .where("ultimaDataPrescricao", "==", dataSelecionada)
+        .get();
+      snap.forEach(doc => {
+        const dados = { _docId: doc.id, ...doc.data() };
+        const idx = cachePacientes.findIndex(p => p._docId === doc.id);
+        if (idx >= 0) cachePacientes[idx] = dados;
+        else cachePacientes.push(dados);
+      });
+    } catch (e) {
+      console.error("Erro ao consultar relatório diário:", e);
+    }
   }
 
   cachePacientes.forEach(paciente => {
