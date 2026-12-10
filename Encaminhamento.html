@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema SUS-SP | Guia de Encaminhamento Ambulatorial</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter para UI e Liberation Sans / Arial Narrow fallback para ficha oficial -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       ESTILOS GERAIS DA INTERFACE (TEMA VERDE ESMERALDA & DOURADO)
+       ========================================================================== */
+    :root {
+      --emerald-950: #022c22;
+      --emerald-900: #064e3b;
+      --emerald-800: #065f46;
+      --emerald-700: #047857;
+      --emerald-500: #10b981;
+      --gold-600: #b45309;
+      --gold-500: #d97706;
+      --gold-400: #fbbf24;
+      --gold-100: #fef3c7;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #ecfdf5 0%, #f8fafc 45%, #fffbeb 100%);
+      color: #1e293b;
+      min-height: 100vh;
+    }
+
+    /* Barra de rolagem personalizada */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #047857;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #064e3b;
+    }
+
+    /* ==========================================================================
+       ESTILOS DO DOCUMENTO OFICIAL SUS-SP (#printable-document)
+       Reprodução fiel à imagem Encaminhamento.png (Folha A4 Retrato)
+       ========================================================================== */
+    .sheet-wrapper {
+      background: #cbd5e1;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.15);
+      overflow-x: auto;
+      display: flex;
+      justify-content: center;
+    }
+
+    #printable-document {
+      width: 210mm;
+      min-width: 210mm;
+      height: 292mm;
+      min-height: 292mm;
+      background: #ffffff;
+      color: #000000;
+      font-family: Arial, Helvetica, sans-serif;
+      padding: 6mm 7mm;
+      box-sizing: border-box;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      user-select: none;
+    }
+
+    /* Tipografia da Ficha */
+    .ficha-title-sus {
+      font-size: 16pt;
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.3px;
+    }
+    .ficha-subtitle {
+      font-size: 9.5pt;
+      font-weight: 500;
+      line-height: 1.15;
+    }
+    .ficha-doc-type {
+      font-size: 9.5pt;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-top: 3px;
+    }
+    .ficha-label {
+      font-size: 7.2pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1px;
+    }
+    .ficha-label-sm {
+      font-size: 6.2pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    /* Caixa com borda dupla (Carimbo, Quadros de Seleção, Guia Especializada) */
+    .double-box {
+      border: 2px solid #000;
+      padding: 1.5px;
+    }
+    .double-box-inner {
+      border: 1px solid #000;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Estilo "Pente" (divisórias abertas em cima, fechadas embaixo e nas laterais) */
+    .comb-grid {
+      display: flex;
+      align-items: flex-end;
+      border-bottom: 1.2px solid #000;
+      border-left: 1.2px solid #000;
+      border-right: 1.2px solid #000;
+      height: 16px;
+    }
+    .comb-cell {
+      flex: 1;
+      height: 9px;
+      border-right: 1px solid #000;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      font-size: 8.5pt;
+      font-weight: 700;
+      line-height: 13px;
+      padding-bottom: 1px;
+      position: relative;
+    }
+    .comb-cell:last-child {
+      border-right: none;
+    }
+    .comb-cell span {
+      position: relative;
+      top: -1px;
+    }
+
+    /* Caixas fechadas (Código de Unidade, CEP, Cód. Municipal) */
+    .closed-grid {
+      display: flex;
+      border: 1.2px solid #000;
+      height: 17px;
+    }
+    .closed-cell {
+      flex: 1;
+      border-right: 1px solid #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8.8pt;
+      font-weight: 700;
+    }
+    .closed-cell:last-child {
+      border-right: none;
+    }
+
+    /* Linhas preenchíveis sublinhadas */
+    .fill-line {
+      border-bottom: 1.1px solid #000;
+      display: inline-block;
+      min-height: 13px;
+      font-size: 8.5pt;
+      font-weight: 700;
+      padding: 0 4px;
+      vertical-align: bottom;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: clip;
+    }
+
+    /* Listas de opções nas 3 colunas */
+    .option-row {
+      display: flex;
+      align-items: center;
+      font-size: 6.4pt;
+      line-height: 1.38;
+      font-weight: 500;
+      letter-spacing: -0.15px;
+    }
+    .option-code {
+      width: 14px;
+      display: inline-block;
+    }
+    .option-paren {
+      width: 16px;
+      display: inline-flex;
+      justify-content: space-between;
+      margin-right: 3px;
+      font-weight: 700;
+    }
+    .option-mark {
+      font-weight: 900;
+      font-size: 7.5pt;
+      color: #000;
+    }
+
+    /* Linhas pautadas para texto longo (Motivo e Avaliação) */
+    .lined-textarea-container {
+      position: relative;
+      width: 100%;
+    }
+    .ruled-line {
+      border-bottom: 1px solid #000;
+      height: 16.5px;
+      width: 100%;
+    }
+    .lined-text-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      font-size: 8.3pt;
+      font-weight: 600;
+      line-height: 16.5px;
+      color: #000;
+      word-break: break-word;
+      overflow: hidden;
+    }
+
+    /* ==========================================================================
+       CONFIGURAÇÃO DE IMPRESSÃO (@media print)
+       ========================================================================== */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 4mm;
+      }
+
+      html, body {
+        width: 210mm;
+        height: 297mm;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-container {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        display: block !important;
+      }
+
+      .sheet-wrapper {
+        background: transparent !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        overflow: visible !important;
+        display: block !important;
+      }
+
+      #printable-document {
+        width: 202mm !important;
+        min-width: 202mm !important;
+        height: 288mm !important;
+        min-height: 288mm !important;
+        margin: 0 auto !important;
+        padding: 3mm 4mm !important;
+        box-shadow: none !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- ========================================================================
+       CABEÇALHO INSTITUCIONAL VERDE ESMERALDA & DOURADO (OCULTO NA IMPRESSÃO)
+       ======================================================================== -->
+  <header class="no-print bg-gradient-to-r from-[#022c22] via-[#064e3b] to-[#047857] text-white shadow-xl border-b-4 border-[#d97706] sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <!-- Marca e Ícones -->
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[#fbbf24] to-[#b45309] p-0.5 shadow-lg flex-shrink-0">
+            <div class="w-full h-full bg-[#064e3b] rounded-[10px] flex items-center justify-center">
+              <!-- Ícone Cruz Médica + Prontuário SVG -->
+              <svg class="w-7 h-7 text-[#fbbf24]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <path d="M12 11v6"/>
+                <path d="M9 14h6"/>
+              </svg>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-[#d97706]/25 text-[#fbbf24] border border-[#fbbf24]/40 rounded-full">
+                SUS - SP • Sistema Oficial
+              </span>
+              <span class="hidden sm:inline-block text-xs text-emerald-200">C.S. III Reginópolis</span>
+            </div>
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white mt-0.5">
+              Emissor de Guia de Encaminhamento Ambulatorial
+            </h1>
+          </div>
+        </div>
+
+        <!-- Barra de Ações Principais -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" onclick="printFilledForm()"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-[#022c22] bg-gradient-to-r from-[#fbbf24] to-[#f59e0b] hover:from-[#fde68a] hover:to-[#fbbf24] shadow-md hover:shadow-lg transition-all cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+              <polyline points="6 9 6 2 18 2 18 9"/>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+              <rect x="6" y="14" width="12" height="8"/>
+            </svg>
+            Imprimir Guia Preenchida
+          </button>
+
+          <button type="button" onclick="printBlankForm()"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-[#065f46] hover:bg-[#047857] border border-[#fbbf24]/60 shadow-md transition-all cursor-pointer">
+            <svg class="w-4 h-4 text-[#fbbf24]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+            </svg>
+            Gerar e Imprimir em Branco
+          </button>
+
+          <button type="button" onclick="resetFormDefaults()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-sm font-medium text-emerald-100 hover:text-white bg-emerald-950/60 hover:bg-emerald-950 border border-emerald-700/70 transition-all cursor-pointer"
+            title="Restaurar valores padrão da ficha">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+              <path d="M3 3v5h5"/>
+            </svg>
+            Limpar
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner de Status / Modo de Visualização (Oculto na impressão) -->
+  <div id="status-banner" class="no-print max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+    <div class="bg-white border-l-4 border-[#d97706] rounded-xl shadow-sm px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 text-sm text-slate-700">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#10b981] animate-pulse"></span>
+        <span id="status-text">
+          <strong>Modo Preenchimento Ativo:</strong> Digite os dados à esquerda e visualize a ficha oficial SUS-SP em tempo real à direita.
+        </span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" id="toggle-blank-preview-btn" onclick="toggleBlankPreview()"
+          class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-amber-400 bg-amber-50 text-amber-900 hover:bg-amber-100 transition cursor-pointer">
+          Visualizar Modelo em Branco
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       ÁREA PRINCIPAL: FORMULÁRIO (ESQUERDA) + VISUALIZAÇÃO DA FICHA (DIREITA)
+       ======================================================================== -->
+  <main class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6 print-container">
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+      <!-- COLUNA DO FORMULÁRIO INTERATIVO (OCULTA NA IMPRESSÃO) -->
+      <section class="no-print xl:col-span-5 bg-white rounded-2xl shadow-xl border border-emerald-200/80 overflow-hidden">
+        <!-- Cabeçalho da Seção de Preenchimento -->
+        <div class="bg-gradient-to-r from-[#064e3b] to-[#047857] px-5 py-3 border-b-2 border-[#d97706] flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <svg class="w-5 h-5 text-[#fbbf24]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+            </svg>
+            <h2 class="text-white font-bold text-base">Preenchimento dos Campos da Ficha</h2>
+          </div>
+          <button type="button" onclick="fillSampleData()"
+            class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#d97706] hover:bg-[#b45309] text-white transition cursor-pointer">
+            Preencher Exemplo
+          </button>
+        </div>
+
+        <!-- Abas de Navegação Rápida do Formulário -->
+        <div class="bg-emerald-50/80 px-3 py-1.5 border-b border-emerald-200 flex flex-wrap gap-1.5" role="tablist">
+          <button type="button" onclick="switchTab('tab-cabecalho')" id="btn-tab-cabecalho"
+            class="tab-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-[#064e3b] text-[#fbbf24] shadow-sm transition cursor-pointer">
+            1. Cabeçalho & Atendimento
+          </button>
+          <button type="button" onclick="switchTab('tab-paciente')" id="btn-tab-paciente"
+            class="tab-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-emerald-900 hover:bg-emerald-200/70 transition cursor-pointer">
+            2. Paciente
+          </button>
+          <button type="button" onclick="switchTab('tab-conduta')" id="btn-tab-conduta"
+            class="tab-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-emerald-900 hover:bg-emerald-200/70 transition cursor-pointer">
+            3. Classificação & Códigos
+          </button>
+          <button type="button" onclick="switchTab('tab-guia')" id="btn-tab-guia"
+            class="tab-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-emerald-900 hover:bg-emerald-200/70 transition cursor-pointer">
+            4. Guia & Contra-Referência
+          </button>
+        </div>
+
+        <!-- Corpo do Formulário (Compacto sem scroll interno) -->
+        <form id="sus-form" class="p-3.5" onsubmit="return false;">
+
+          <!-- ================= ABA 1: CABEÇALHO & DADOS DO ATENDIMENTO ================= -->
+          <div id="tab-cabecalho" class="tab-panel space-y-2">
+            <div class="flex items-center gap-1.5 pb-1 border-b border-amber-300">
+              <span class="w-1.5 h-3.5 bg-[#d97706] rounded-full"></span>
+              <h3 class="text-xs font-extrabold text-[#064e3b] uppercase tracking-wide">Identificação da Unidade e Atendimento</h3>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Nº Ordem (7)</label>
+                <input type="text" id="inp_num_ordem" maxlength="7" placeholder="0001425"
+                  class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs uppercase focus:outline-none focus:ring-2 focus:ring-[#10b981] focus:border-[#047857]" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Cód. Unidade (6)</label>
+                <input type="text" id="inp_cod_unidade" maxlength="6" value="005649"
+                  class="w-full rounded-lg border border-amber-400 bg-amber-50/40 px-2 py-1 text-xs font-semibold uppercase focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Data (DDMMAA)</label>
+                <input type="text" id="inp_data_atend" maxlength="8" placeholder="101226"
+                  class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs uppercase focus:outline-none focus:ring-2 focus:ring-[#10b981]" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Horário (hs.)</label>
+                <input type="text" id="inp_horario_topo" maxlength="8" placeholder="08:30"
+                  class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs uppercase focus:outline-none focus:ring-2 focus:ring-[#10b981]" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Nome da Mãe</label>
+                <input type="text" id="inp_nome_mae" maxlength="55" placeholder="Nome completo da mãe do paciente"
+                  class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs uppercase focus:outline-none focus:ring-2 focus:ring-[#10b981]" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">CNS (Cartão SUS)</label>
+                <input type="text" id="inp_cns" maxlength="18" placeholder="700 0000 0000 0000"
+                  class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs uppercase focus:outline-none focus:ring-2 focus:ring-[#10b981]" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-4 sm:grid-cols-6 gap-2">
+              <div class="col-span-4 sm:col-span-3">
+                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Médico</label>
+                <input type="text" id="inp_medico" maxlength="35" placeholder="Nome do profissional"
+                  class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs uppercase focus:outline-none focus:ring-2 focus:ring-[#10b981]" />
+              </div>
+              <div class="col-span-2 sm:col-span-1">
+                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Horário</label>
+                <input type="text" id="inp_horario_med" maxlength="10" placeholder="09:00"
+                  class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs uppercase focus:outline-none focus:ring-2 focus:ring-[#10b981]" />
+              </div>
+              <div class="col-span-1 sm:col-span-1">
+                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Sala</label>
+                <input type="text" id="inp_sala" maxlength="6" placeholder="02"
+                  class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs uppercase focus:outline-none focus:ring-2 focus:ring-[#10b981]" />
+              </div>
+              <div class="col-span-1 sm:col-span-1">
+                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Nº</label>
+                <input type="text" id="inp_num_sala" maxlength="6" placeholder="05"
+                  class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs uppercase focus:outline-none focus:ring-2 focus:ring-[#10b981]" />
+              </div>
+              <div class="col-span-4 sm:col-span-6">
+                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Rúbrica</label>
+                <input type="text" id="inp_rubrica" maxlength="15" placeholder="Rúbrica / Sigla"
+                  class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs uppercase focus:outline-none focus:ring-2 focus:ring-[#10b981]" />
+              </div>
+            </div>
+
+            <div class="flex justify-end pt-1">
+              <button type="button" onclick="switchTab('tab-paciente')"
+                class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#047857] text-white hover:bg-[#064e3b] transition cursor-pointer">
+                Próximo: Identificação do Paciente →
+              </button>
+            </div>
+          </div>
+
+          <!-- ================= ABA 2: IDENTIFICAÇÃO DO PACIENTE ================= -->
+          <div id="tab-paciente" class="tab-panel hidden space-y-2">
+            <div class="flex items-center gap-1.5 pb-1 border-b border-amber-300">
+              <span class="w-1.5 h-3.5 bg-[#d97706] rounded-full"></span>
+              <h3 class="text-xs font-extrabold text-[#064e3b] uppercase tracking-wide">Identificação do Paciente</h3>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div class="col-span-2">
+                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Matrícula (7 dígitos)</label>
+                <input type="text" id="inp_matricula" maxlength="7" placeholder="1234567"
+                  class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs uppercase focus:outline-none focus:ring-2 focus:ring-[#10b981]" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">EST. (UF)</label>
+                <input type="text" id="inp_est" maxlength="2" placeholder="SP"
+                  class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs uppercase focus:outline-none focus:ring-2 focus:ring-[#10b981]" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Nasc. (DDMMAA)</label>
+                <input type="text" id="inp_nasc" maxlength="8" placeholder="150585"
+                  class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs uppercase focus:outline-none focus:ring-2 focus:ring-[#10b981]" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
+              <div class="col-span-2 sm:col-span-2">
+                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">R.G. (9 dígitos)</label>
+                <input type="text" id="inp_rg" maxlength="9" placeholder="123456789"
+                  class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs uppercase focus:outline-none focus:ring-2 focus:ring-[#10b981]" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">DC</label>
+                <input type="text" id="inp_dc" maxlength="1" placeholder="X"
+                  class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs uppercase focus:outline-none focus:ring-2 focus:ring-[#10b981]" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">SEQ.</label>
+                <input type="text" id="inp_seq" maxlength="2" placeholder="01"
+                  class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs uppercase focus:outline-none focus:ring-2 focus:ring-[#10b981]" />
+              </div>
+              <div class="col-span-3 sm:col-span-2">
+                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Sexo</label>
+                <select id="inp_sexo"
+                  class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs focus:outline-none focus:ring-2 focus:ring-[#10b981]">
+                  <option value="">--</option>
+                  <option value="12">12 - MASC.</option>
+                  <option value="25">25 - FEM.</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Nome do Paciente (até 28 caracteres)</label>
+              <input type="text" id="inp_nome_paciente" maxlength="28" placeholder="NOME COMPLETO DO PACIENTE"
+                class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs uppercase focus:outline-none focus:ring-2 focus:ring-[#10b981]" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Endereço (até 24 caracteres)</label>
+                <input type="text" id="inp_endereco" maxlength="24" placeholder="RUA / AVENIDA E NUMERO"
+                  class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs uppercase focus:outline-none focus:ring-2 focus:ring-[#10b981]" />
+              </div>
+              <div class="grid grid-cols-5 gap-1">
+                <div class="col-span-3">
+                  <label class="block text-[11px] font-bold text-slate-700 mb-0.5">CEP (5)</label>
+                  <input type="text" id="inp_cep1" maxlength="5" value="17190"
+                    class="w-full rounded-lg border border-amber-400 bg-amber-50/40 px-2 py-1 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+                </div>
+                <div class="col-span-2">
+                  <label class="block text-[11px] font-bold text-slate-700 mb-0.5">CEP (3)</label>
+                  <input type="text" id="inp_cep2" maxlength="3" value="000"
+                    class="w-full rounded-lg border border-amber-400 bg-amber-50/40 px-2 py-1 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Bairro (16)</label>
+                <input type="text" id="inp_bairro" maxlength="16" placeholder="CENTRO"
+                  class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs uppercase focus:outline-none focus:ring-2 focus:ring-[#10b981]" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Município</label>
+                <input type="text" id="inp_municipio" maxlength="22" value="REGINÓPOLIS"
+                  class="w-full rounded-lg border border-amber-400 bg-amber-50/40 px-2 py-1 text-xs font-semibold uppercase focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Cód. Municipal (7)</label>
+                <input type="text" id="inp_cod_mun" maxlength="7" value="3542503"
+                  class="w-full rounded-lg border border-amber-400 bg-amber-50/40 px-2 py-1 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+              </div>
+            </div>
+
+            <div class="flex justify-between pt-1">
+              <button type="button" onclick="switchTab('tab-cabecalho')"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 text-slate-700 hover:bg-slate-300 transition cursor-pointer">
+                ← Anterior
+              </button>
+              <button type="button" onclick="switchTab('tab-conduta')"
+                class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#047857] text-white hover:bg-[#064e3b] transition cursor-pointer">
+                Próximo: Classificação & Códigos →
+              </button>
+            </div>
+          </div>
+
+          <!-- ================= ABA 3: CLASSIFICAÇÃO E CÓDIGOS ================= -->
+          <div id="tab-conduta" class="tab-panel hidden space-y-2">
+            <div class="flex items-center gap-1.5 pb-1 border-b border-amber-300">
+              <span class="w-1.5 h-3.5 bg-[#d97706] rounded-full"></span>
+              <h3 class="text-xs font-extrabold text-[#064e3b] uppercase tracking-wide">Tipo de Atendimento e Encaminhamento</h3>
+            </div>
+
+            <div class="grid grid-cols-1 gap-2">
+              <!-- Tipo de Atendimento -->
+              <div class="bg-emerald-50/60 p-2 rounded-lg border border-emerald-200">
+                <label class="block text-[11px] font-extrabold text-[#064e3b] mb-0.5">1. Tipo de Atendimento</label>
+                <select id="inp_tipo_atend"
+                  class="w-full rounded-lg border border-emerald-300 bg-white px-2 py-1 text-xs focus:outline-none focus:ring-2 focus:ring-[#10b981]">
+                  <option value="">-- Nenhum selecionado --</option>
+                  <option value="13">13 - URGÊNCIA / EMERGÊNCIA</option>
+                  <option value="26">26 - PRONTO ATENDIMENTO U.B.S</option>
+                  <option value="39">39 - PRIMEIRA CONSULTA</option>
+                  <option value="52">52 - CONSULTA DE RETORNO</option>
+                  <option value="65">65 - URGÊNCIA / EMERGÊNCIA REFERÊNCIA</option>
+                  <option value="78">78 - CONSULTA REFERENCIADA</option>
+                  <option value="91">91 - 1º ATENDIMENTO DO ANO NA UNIDADE</option>
+                </select>
+              </div>
+
+              <!-- Encaminhamento na Unidade -->
+              <div class="bg-emerald-50/60 p-2 rounded-lg border border-emerald-200">
+                <label class="block text-[11px] font-extrabold text-[#064e3b] mb-0.5">2. Encaminhamento na Unidade</label>
+                <select id="inp_enc_unidade"
+                  class="w-full rounded-lg border border-emerald-300 bg-white px-2 py-1 text-xs focus:outline-none focus:ring-2 focus:ring-[#10b981]">
+                  <option value="">-- Nenhum selecionado --</option>
+                  <option value="11">11 - RETORNO NA MESMA UNIDADE</option>
+                  <option value="24">24 - ALTA</option>
+                  <option value="37">37 - ÓBITO</option>
+                  <option value="50">50 - ENCAMINHAMENTO PARA PROGRAMA</option>
+                  <option value="63">63 - INTERNAÇÃO</option>
+                  <option value="76">76 - AUSENTOU-SE SEM CONDUTA</option>
+                </select>
+              </div>
+
+              <!-- Encaminhamento à Outra Unidade -->
+              <div class="bg-amber-50/70 p-2 rounded-lg border border-amber-300">
+                <label class="block text-[11px] font-extrabold text-[#b45309] mb-0.5">3. Encaminhamento à Outra Unidade</label>
+                <select id="inp_enc_outra"
+                  class="w-full rounded-lg border border-amber-300 bg-white px-2 py-1 text-xs focus:outline-none focus:ring-2 focus:ring-[#d97706]">
+                  <option value="">-- Nenhum selecionado --</option>
+                  <option value="10">10 - AMBULATORIAL BÁSICA</option>
+                  <option value="23">23 - URGÊNCIA / EMERGÊNCIA</option>
+                  <option value="36">36 - EXAMES PARA DIAGNOSE</option>
+                  <option value="49">49 - AMBULATORIAL ESPECIALIZADA</option>
+                  <option value="62">62 - INTERNAÇÃO</option>
+                  <option value="75">75 - PROCEDIMENTO E TERAPIA DE ALTO CUSTO</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Códigos Técnicos (Procedimento, Espec, Tipo, GR, PR, CID, CR) -->
+            <div>
+              <label class="block text-[11px] font-extrabold text-[#064e3b] mb-1">Códigos de Procedimento e CID</label>
+              <div class="grid grid-cols-4 sm:grid-cols-4 gap-1.5">
+                <div class="col-span-2">
+                  <label class="block text-[10px] font-bold text-slate-600 mb-0.5">PROCEDIMENTO (9)</label>
+                  <input type="text" id="inp_procedimento" maxlength="9" placeholder="030101007"
+                    class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs uppercase focus:outline-none focus:ring-2 focus:ring-[#10b981]" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-600 mb-0.5">ESPEC. (2)</label>
+                  <input type="text" id="inp_espec" maxlength="2" placeholder="01"
+                    class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs uppercase focus:outline-none focus:ring-2 focus:ring-[#10b981]" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-600 mb-0.5">TIPO (2)</label>
+                  <input type="text" id="inp_tipo" maxlength="2" placeholder="02"
+                    class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs uppercase focus:outline-none focus:ring-2 focus:ring-[#10b981]" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-600 mb-0.5">GR (2)</label>
+                  <input type="text" id="inp_gr" maxlength="2" placeholder="03"
+                    class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs uppercase focus:outline-none focus:ring-2 focus:ring-[#10b981]" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-600 mb-0.5">PR (2)</label>
+                  <input type="text" id="inp_pr" maxlength="2" placeholder="01"
+                    class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs uppercase focus:outline-none focus:ring-2 focus:ring-[#10b981]" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-600 mb-0.5">CID (4)</label>
+                  <input type="text" id="inp_cid" maxlength="4" placeholder="I10"
+                    class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs uppercase focus:outline-none focus:ring-2 focus:ring-[#10b981]" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-600 mb-0.5">CR (3)</label>
+                  <input type="text" id="inp_cr" maxlength="3" placeholder="001"
+                    class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs uppercase focus:outline-none focus:ring-2 focus:ring-[#10b981]" />
+                </div>
+              </div>
+            </div>
+
+            <div class="flex justify-between pt-1">
+              <button type="button" onclick="switchTab('tab-paciente')"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 text-slate-700 hover:bg-slate-300 transition cursor-pointer">
+                ← Anterior
+              </button>
+              <button type="button" onclick="switchTab('tab-guia')"
+                class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#047857] text-white hover:bg-[#064e3b] transition cursor-pointer">
+                Próximo: Guia & Contra-Referência →
+              </button>
+            </div>
+          </div>
+
+          <!-- ================= ABA 4: GUIA ESPECIALIZADA & CONTRA-REFERÊNCIA ================= -->
+          <div id="tab-guia" class="tab-panel hidden space-y-2">
+            <div class="flex items-center gap-1.5 pb-1 border-b border-amber-300">
+              <span class="w-1.5 h-3.5 bg-[#d97706] rounded-full"></span>
+              <h3 class="text-xs font-extrabold text-[#064e3b] uppercase tracking-wide">Guia de Encaminhamento e Serviços Especializados</h3>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Origem</label>
+                <input type="text" id="inp_origem" maxlength="35" value="C.S. III REGINÓPOLIS"
+                  class="w-full rounded-lg border border-amber-400 bg-amber-50/40 px-2 py-1 text-xs font-semibold uppercase focus:outline-none focus:ring-2 focus:ring-[#d97706]" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Destino</label>
+                <input type="text" id="inp_destino" maxlength="35" placeholder="Ex: AME BAURU / CARDIOLOGIA"
+                  class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs uppercase focus:outline-none focus:ring-2 focus:ring-[#10b981]" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Motivo do Encaminhamento (Quadro Clínico / Justificativa)</label>
+              <textarea id="inp_motivo" rows="2" maxlength="680"
+                placeholder="Descreva o quadro clínico, exames realizados e motivo do encaminhamento..."
+                class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs uppercase focus:outline-none focus:ring-2 focus:ring-[#10b981]"></textarea>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Data - Dia</label>
+                <input type="text" id="inp_guia_dia" maxlength="2" placeholder="10"
+                  class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs text-center focus:outline-none focus:ring-2 focus:ring-[#10b981]" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Data - Mês</label>
+                <input type="text" id="inp_guia_mes" maxlength="2" placeholder="12"
+                  class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs text-center focus:outline-none focus:ring-2 focus:ring-[#10b981]" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Data - Ano</label>
+                <input type="text" id="inp_guia_ano" maxlength="4" placeholder="2026"
+                  class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs text-center focus:outline-none focus:ring-2 focus:ring-[#10b981]" />
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 pt-1 pb-1 border-b border-amber-300">
+              <span class="w-1.5 h-3.5 bg-[#047857] rounded-full"></span>
+              <h3 class="text-xs font-extrabold text-[#064e3b] uppercase tracking-wide">Contra - Referência / Parecer do Especialista (Opcional)</h3>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Nome (Contra-Referência)</label>
+              <input type="text" id="inp_contra_nome" maxlength="65" placeholder="Deixe em branco para preenchimento pelo especialista"
+                class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs uppercase focus:outline-none focus:ring-2 focus:ring-[#10b981]" />
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Avaliação</label>
+              <textarea id="inp_contra_avaliacao" rows="2" maxlength="320" placeholder="Deixe em branco para parecer futuro do especialista..."
+                class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs uppercase focus:outline-none focus:ring-2 focus:ring-[#10b981]"></textarea>
+            </div>
+
+            <div class="flex justify-between pt-1">
+              <button type="button" onclick="switchTab('tab-conduta')"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 text-slate-700 hover:bg-slate-300 transition cursor-pointer">
+                ← Anterior
+              </button>
+              <button type="button" onclick="printFilledForm()"
+                class="px-3 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-[#fbbf24] to-[#d97706] text-[#022c22] shadow hover:shadow-md transition cursor-pointer">
+                Imprimir Guia Agora
+              </button>
+            </div>
+          </div>
+
+        </form>
+      </section>
+
+      <!-- ======================================================================
+           COLUNA DA VISUALIZAÇÃO DA FOLHA A4 OFICIAL (IDÊNTICA À IMAGEM)
+           ====================================================================== -->
+      <section class="xl:col-span-7 print-container">
+        <div class="no-print flex items-center justify-between mb-2 px-1">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-900 flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-[#d97706]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            Pré-visualização Fiel para Impressão (Formato A4)
+          </span>
+          <span class="text-xs text-slate-500">Escala real 210mm × 297mm</span>
+        </div>
+
+        <div class="sheet-wrapper">
+          <!-- DOCUMENTO OFICIAL SUS-SP -->
+          <div id="printable-document">
+
+            <!-- ================= 1. CABEÇALHO SUPERIOR ================= -->
+            <div style="display: flex; justify-content: space-between; align-items: stretch; gap: 8px;">
+
+              <!-- Esquerda: Brasão de São Paulo + Títulos SUS-SP -->
+              <div style="display: flex; align-items: flex-start; gap: 8px; width: 31%;">
+                <!-- Caixa do Brasão do Estado de São Paulo -->
+                <div style="width: 68px; height: 74px; border: 1.5px solid #000; display: flex; align-items: center; justify-content: center; padding: 2px; flex-shrink: 0; background: #fff;">
+                  <img src="brasao_sao_paulo.png" alt="Brasão do Estado de São Paulo" style="width: 100%; height: 100%; object-fit: contain; display: block;" onerror="this.onerror=null; this.src='https://placehold.co/62x68/ffffff/000000?text=SP';" />
+                </div>
+
+                <!-- Textos SUS - SP -->
+                <div>
+                  <div class="ficha-title-sus">SUS -SP</div>
+                  <div class="ficha-subtitle">FICHA DE<br/>ATENDIMENTO<br/>AMBULATORIAL</div>
+                  <div class="ficha-doc-type">GUIA DE<br/>ENCAMINHAMENTO</div>
+                </div>
+              </div>
+
+              <!-- Centro: CARIMBO OU ETIQUETA -->
+              <div style="width: 45%; display: flex; flex-direction: column;">
+                <div style="text-align: center; font-size: 7.5pt; font-weight: 700; margin-bottom: 2px;">
+                  CARIMBO OU ETIQUETA
+                </div>
+                <div class="double-box" style="flex: 1; min-height: 76px;">
+                  <div class="double-box-inner"></div>
+                </div>
+              </div>
+
+              <!-- Direita: NÚMERO DE ORDEM, CÓDIGO DE UNIDADE, DATA DO ATENDIMENTO, Horário -->
+              <div style="width: 24%; display: flex; flex-direction: column; justify-content: space-between;">
+                <!-- Número de Ordem (7 divisórias) -->
+                <div>
+                  <div class="ficha-label-sm">NÚMERO DE ORDEM</div>
+                  <div class="comb-grid" id="out_num_ordem"></div>
+                </div>
+
+                <!-- Código de Unidade (6 caixas fechadas: 0 0 5 6 4 9) -->
+                <div style="margin-top: 2px;">
+                  <div class="ficha-label-sm">CÓDIGO DE UNIDADE</div>
+                  <div class="closed-grid" id="out_cod_unidade"></div>
+                </div>
+
+                <!-- Data do Atendimento (6 divisórias) -->
+                <div style="margin-top: 2px;">
+                  <div class="ficha-label-sm">DATA DO ATENDIMENTO</div>
+                  <div class="comb-grid" id="out_data_atend"></div>
+                </div>
+
+                <!-- Horário -->
+                <div style="margin-top: 3px; display: flex; align-items: flex-end; font-size: 7.5pt; font-weight: 600;">
+                  <span>Horário</span>
+                  <span class="fill-line" id="out_horario_topo" style="flex: 1; margin: 0 3px; text-align: center;"></span>
+                  <span>hs.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- ================= 2. NOME DA MÃE / CNS / MÉDICO ================= -->
+            <div style="margin-top: 5px; display: flex; flex-direction: column; gap: 5px;">
+              <!-- Linha Nome da Mãe + CNS -->
+              <div style="display: flex; align-items: flex-end; gap: 6px;">
+                <span class="ficha-label" style="white-space: nowrap;">NOME DA MÃE:</span>
+                <span class="fill-line" id="out_nome_mae" style="flex: 1;"></span>
+                <span class="ficha-label" style="white-space: nowrap;">CNS:</span>
+                <span class="fill-line" id="out_cns" style="width: 175px;"></span>
+              </div>
+
+              <!-- Linha Médico + Horário + Sala + Nº + Rúbrica -->
+              <div style="display: flex; align-items: flex-end; gap: 5px;">
+                <span class="ficha-label" style="white-space: nowrap;">MÉDICO:</span>
+                <span class="fill-line" id="out_medico" style="flex: 1;"></span>
+                <span class="ficha-label" style="white-space: nowrap;">HORÁRIO:</span>
+                <span class="fill-line" id="out_horario_med" style="width: 82px;"></span>
+                <span class="ficha-label" style="white-space: nowrap;">SALA:</span>
+                <span class="fill-line" id="out_sala" style="width: 44px; text-align: center;"></span>
+                <span class="ficha-label" style="white-space: nowrap;">Nº</span>
+                <span class="fill-line" id="out_num_sala" style="width: 48px; text-align: center;"></span>
+                <span class="ficha-label" style="white-space: nowrap;">RÚBRICA:</span>
+                <span class="fill-line" id="out_rubrica" style="width: 62px;"></span>
+              </div>
+            </div>
+
+            <!-- ================= 3. IDENTIFICAÇÃO DO PACIENTE ================= -->
+            <div style="margin-top: 4px;">
+              <div class="ficha-label" style="margin-bottom: 1px;">IDENTIFICAÇÃO DO PACIENTE</div>
+
+              <!-- Linha 1: MATRÍCULA (7) | EST. (2) | R.G. (9) | DC (1) | SEQ. (2) | DATA NASC. (6) | SEXO -->
+              <div style="display: flex; align-items: flex-end; gap: 7px;">
+                <div style="width: 18%;">
+                  <div class="ficha-label-sm">MATRÍCULA</div>
+                  <div class="comb-grid" id="out_matricula"></div>
+                </div>
+                <div style="width: 5.2%;">
+                  <div class="ficha-label-sm">EST.</div>
+                  <div class="comb-grid" id="out_est"></div>
+                </div>
+                <div style="width: 24%;">
+                  <div class="ficha-label-sm">R.G.</div>
+                  <div class="comb-grid" id="out_rg"></div>
+                </div>
+                <div style="width: 2.8%;">
+                  <div class="ficha-label-sm">DC</div>
+                  <div class="comb-grid" id="out_dc"></div>
+                </div>
+                <div style="width: 5.2%;">
+                  <div class="ficha-label-sm">SEQ.</div>
+                  <div class="comb-grid" id="out_seq"></div>
+                </div>
+                <div style="width: 15.5%;">
+                  <div class="ficha-label-sm">DATA NASC.</div>
+                  <div class="comb-grid" id="out_nasc"></div>
+                </div>
+                <div style="flex: 1;">
+                  <div class="ficha-label-sm">SEXO</div>
+                  <div style="border-bottom: 1.2px solid #000; border-left: 1.2px solid #000; border-right: 1.2px solid #000; height: 16px; display: flex; align-items: flex-end; justify-content: space-around; padding: 0 3px 1px 3px; font-size: 6.3pt; font-weight: 700;">
+                    <span>12 (<span id="out_sexo_12" style="display:inline-block; width:8px; text-align:center;"></span>) MASC.</span>
+                    <span>25 (<span id="out_sexo_25" style="display:inline-block; width:8px; text-align:center;"></span>) FEM.</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Linha 2: NOME (28 divisórias) -->
+              <div style="margin-top: 7px; display: flex; align-items: flex-end;">
+                <div style="border-bottom: 1.2px solid #000; border-left: 1.2px solid #000; height: 16px; padding: 0 6px 1px 4px; display: flex; align-items: flex-end;">
+                  <span class="ficha-label-sm">NOME</span>
+                </div>
+                <div class="comb-grid" id="out_nome_paciente" style="flex: 1; border-left: 1px solid #000;"></div>
+              </div>
+
+              <!-- Linha 3: END. (24 divisórias) + CEP [1][7][1][9][0] - [0][0][0] -->
+              <div style="margin-top: 7px; display: flex; align-items: flex-end; gap: 8px;">
+                <div style="flex: 1; display: flex; align-items: flex-end;">
+                  <div style="border-bottom: 1.2px solid #000; border-left: 1.2px solid #000; height: 16px; padding: 0 6px 1px 4px; display: flex; align-items: flex-end;">
+                    <span class="ficha-label-sm">END.</span>
+                  </div>
+                  <div class="comb-grid" id="out_endereco" style="flex: 1; border-left: 1px solid #000;"></div>
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 4px;">
+                  <span class="ficha-label-sm">CEP</span>
+                  <div class="closed-grid" id="out_cep1" style="width: 96px;"></div>
+                  <span style="font-weight: 700;">-</span>
+                  <div class="closed-grid" id="out_cep2" style="width: 58px;"></div>
+                </div>
+              </div>
+
+              <!-- Linha 4: BAIRRO (16 divisórias) + MUNICÍPIO REGINÓPOLIS + CÓD. MUNICIPAL [3][5][4][2][5][0][3] -->
+              <div style="margin-top: 6px; display: flex; align-items: flex-end; gap: 8px;">
+                <div style="width: 48%; display: flex; align-items: flex-end;">
+                  <div style="border-bottom: 1.2px solid #000; border-left: 1.2px solid #000; height: 16px; padding: 0 5px 1px 4px; display: flex; align-items: flex-end;">
+                    <span class="ficha-label-sm">BAIRRO</span>
+                  </div>
+                  <div class="comb-grid" id="out_bairro" style="flex: 1; border-left: 1px solid #000;"></div>
+                </div>
+
+                <div style="flex: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: 6px;">
+                  <div style="display: flex; align-items: flex-end; gap: 8px; padding-bottom: 1px;">
+                    <span class="ficha-label-sm">MUNICÍPIO</span>
+                    <span id="out_municipio" style="font-size: 9pt; font-weight: 800; letter-spacing: 0.2px;">REGINÓPOLIS</span>
+                  </div>
+
+                  <div style="width: 132px;">
+                    <div class="ficha-label-sm" style="margin-bottom: 1px;">CÓD. MUNICIPAL</div>
+                    <div class="closed-grid" id="out_cod_mun"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ================= 4. TRÊS COLUNAS DE SELEÇÃO (BORDA DUPLA) ================= -->
+            <div style="margin-top: 6px; display: grid; grid-template-columns: 1fr 1fr 1.12fr; gap: 6px;">
+
+              <!-- Coluna 1: TIPO DE ATENDIMENTO -->
+              <div class="double-box">
+                <div class="double-box-inner" style="padding: 4px 6px;">
+                  <div style="text-align: center; font-size: 7.4pt; font-weight: 800; margin-bottom: 3px;">TIPO DE ATENDIMENTO</div>
+                  <div class="option-row"><span class="option-code">13</span><span class="option-paren">( <span class="option-mark" id="mark_ta_13"></span> )</span><span>URGÊNCIA / EMERGÊNCIA</span></div>
+                  <div class="option-row"><span class="option-code">26</span><span class="option-paren">( <span class="option-mark" id="mark_ta_26"></span> )</span><span>PRONTO ATENDIMENTO U.B.S</span></div>
+                  <div class="option-row"><span class="option-code">39</span><span class="option-paren">( <span class="option-mark" id="mark_ta_39"></span> )</span><span>PRIMEIRA CONSULTA</span></div>
+                  <div class="option-row"><span class="option-code">52</span><span class="option-paren">( <span class="option-mark" id="mark_ta_52"></span> )</span><span>CONSULTA DE RETORNO</span></div>
+                  <div class="option-row"><span class="option-code">65</span><span class="option-paren">( <span class="option-mark" id="mark_ta_65"></span> )</span><span>URGÊNCIA / EMERGÊNCIA REFERÊNCIA</span></div>
+                  <div class="option-row"><span class="option-code">78</span><span class="option-paren">( <span class="option-mark" id="mark_ta_78"></span> )</span><span>CONSULTA REFERENCIADA</span></div>
+                  <div class="option-row"><span class="option-code">91</span><span class="option-paren">( <span class="option-mark" id="mark_ta_91"></span> )</span><span>1º ATENDIMENTO DO ANO NA UNIDADE</span></div>
+                </div>
+              </div>
+
+              <!-- Coluna 2: ENCAMINHAMENTO NA UNIDADE -->
+              <div class="double-box">
+                <div class="double-box-inner" style="padding: 4px 6px;">
+                  <div style="text-align: center; font-size: 7.4pt; font-weight: 800; margin-bottom: 3px;">ENCAMINHAMENTO NA UNIDADE</div>
+                  <div class="option-row"><span class="option-code">11</span><span class="option-paren">( <span class="option-mark" id="mark_eu_11"></span> )</span><span>RETORNO NA MESMA UNIDADE</span></div>
+                  <div class="option-row"><span class="option-code">24</span><span class="option-paren">( <span class="option-mark" id="mark_eu_24"></span> )</span><span>ALTA</span></div>
+                  <div class="option-row"><span class="option-code">37</span><span class="option-paren">( <span class="option-mark" id="mark_eu_37"></span> )</span><span>ÓBITO</span></div>
+                  <div class="option-row"><span class="option-code">50</span><span class="option-paren">( <span class="option-mark" id="mark_eu_50"></span> )</span><span>ENCAMINHAMENTO PARA PROGRAMA</span></div>
+                  <div class="option-row"><span class="option-code">63</span><span class="option-paren">( <span class="option-mark" id="mark_eu_63"></span> )</span><span>INTERNAÇÃO</span></div>
+                  <div class="option-row"><span class="option-code">76</span><span class="option-paren">( <span class="option-mark" id="mark_eu_76"></span> )</span><span>AUSENTOU-SE SEM CONDUTA</span></div>
+                </div>
+              </div>
+
+              <!-- Coluna 3: ENCAMINHAMENTO À OUTRA UNIDADE -->
+              <div class="double-box">
+                <div class="double-box-inner" style="padding: 4px 6px;">
+                  <div style="text-align: center; font-size: 7.4pt; font-weight: 800; margin-bottom: 3px;">ENCAMINHAMENTO À OUTRA UNIDADE</div>
+                  <div class="option-row"><span class="option-code">10</span><span class="option-paren">( <span class="option-mark" id="mark_eo_10"></span> )</span><span>AMBULATORIAL BÁSICA</span></div>
+                  <div class="option-row"><span class="option-code">23</span><span class="option-paren">( <span class="option-mark" id="mark_eo_23"></span> )</span><span>URGÊNCIA / EMERGÊNCIA</span></div>
+                  <div class="option-row"><span class="option-code">36</span><span class="option-paren">( <span class="option-mark" id="mark_eo_36"></span> )</span><span>EXAMES PARA DIAGNOSE</span></div>
+                  <div class="option-row"><span class="option-code">49</span><span class="option-paren">( <span class="option-mark" id="mark_eo_49"></span> )</span><span>AMBULATORIAL ESPECIALIZADA</span></div>
+                  <div class="option-row"><span class="option-code">62</span><span class="option-paren">( <span class="option-mark" id="mark_eo_62"></span> )</span><span>INTERNAÇÃO</span></div>
+                  <div class="option-row"><span class="option-code">75</span><span class="option-paren">( <span class="option-mark" id="mark_eo_75"></span> )</span><span>PROCEDIMENTO E TERAPIA DE ALTO CUSTO</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ================= 5. LINHA DE CÓDIGOS (PROCEDIMENTO, ESPEC, TIPO, GR, PR, CID, CR) ================= -->
+            <div style="margin-top: 5px; display: flex; align-items: flex-end; gap: 6px;">
+              <div style="width: 26%;">
+                <div class="ficha-label-sm">PROCEDIMENTO</div>
+                <div class="comb-grid" id="out_procedimento"></div>
+              </div>
+              <div style="width: 8%;">
+                <div class="ficha-label-sm">ESPEC.</div>
+                <div class="comb-grid" id="out_espec"></div>
+              </div>
+              <div style="width: 8%;">
+                <div class="ficha-label-sm">TIPO</div>
+                <div class="comb-grid" id="out_tipo"></div>
+              </div>
+              <div style="width: 8%;">
+                <div class="ficha-label-sm">GR</div>
+                <div class="comb-grid" id="out_gr"></div>
+              </div>
+              <div style="width: 8%;">
+                <div class="ficha-label-sm">PR</div>
+                <div class="comb-grid" id="out_pr"></div>
+              </div>
+              <div style="flex: 1;">
+                <div class="ficha-label-sm">CID</div>
+                <div class="comb-grid" id="out_cid"></div>
+              </div>
+              <div style="width: 12%;">
+                <div class="ficha-label-sm">CR</div>
+                <div class="comb-grid" id="out_cr"></div>
+              </div>
+            </div>
+
+            <!-- ================= 6. ASSINATURAS DO RESPONSÁVEL ================= -->
+            <div style="margin-top: 5px; border-top: 1.5px solid #000; display: grid; grid-template-columns: 1fr 1fr; height: 42px;">
+              <div style="border-right: 1.5px solid #000; text-align: center; padding-top: 3px; font-size: 6.4pt; font-weight: 700;">
+                CARIMBO DE IDENTIFICAÇÃO DO RESPONSÁVEL
+              </div>
+              <div style="text-align: center; padding-top: 3px; font-size: 6.4pt; font-weight: 700;">
+                ASSINATURA DO PROFISSIONAL RESPONSÁVEL
+              </div>
+            </div>
+
+            <!-- ================= 7. GUIA DE ENCAMINHAMENTO E SERVIÇOS ESPECIALIZADOS ================= -->
+            <div class="double-box" style="margin-top: 3px;">
+              <div class="double-box-inner" style="padding: 5px 8px 6px 8px;">
+                <div style="text-align: center; font-size: 8.6pt; font-weight: 800; letter-spacing: 0.2px; margin-bottom: 4px;">
+                  GUIA DE ENCAMINHAMENTO E SERVIÇOS ESPECIALIZADOS
+                </div>
+
+                <!-- Origem / Destino -->
+                <div style="display: flex; align-items: flex-end; gap: 6px; margin-bottom: 5px;">
+                  <span class="ficha-label" style="white-space: nowrap;">ORIGEM :</span>
+                  <span class="fill-line" id="out_origem" style="width: 53%; text-align: center; font-size: 9.2pt; font-weight: 800;">C.S. III REGINÓPOLIS</span>
+                  <span class="ficha-label" style="white-space: nowrap;">DESTINO:</span>
+                  <span class="fill-line" id="out_destino" style="flex: 1;"></span>
+                </div>
+
+                <!-- Motivo do Encaminhamento (8 linhas pautadas) -->
+                <div class="lined-textarea-container">
+                  <div class="ruled-line" style="display: flex; align-items: flex-end;">
+                    <span class="ficha-label" style="background: #fff; padding-right: 4px; position: relative; z-index: 2;">MOTIVO DO ENCAMINHAMENTO:</span>
+                  </div>
+                  <div class="ruled-line"></div>
+                  <div class="ruled-line"></div>
+                  <div class="ruled-line"></div>
+                  <div class="ruled-line"></div>
+                  <div class="ruled-line"></div>
+                  <div class="ruled-line"></div>
+                  <div class="ruled-line"></div>
+
+                  <!-- Texto sobreposto alinhado às linhas -->
+                  <div id="out_motivo" class="lined-text-overlay" style="text-indent: 170px; max-height: 132px;"></div>
+                </div>
+
+                <!-- Rodapé da Guia: DATA: ____/____/______ e ASSINATURA / CARIMBO DO SOLICITANTE -->
+                <div style="margin-top: 14px; display: flex; justify-content: space-between; align-items: flex-end;">
+                  <div style="display: flex; align-items: flex-end; gap: 3px; font-size: 7.5pt; font-weight: 700;">
+                    <span>DATA:</span>
+                    <span class="fill-line" id="out_guia_dia" style="width: 34px; text-align: center;"></span>
+                    <span>/</span>
+                    <span class="fill-line" id="out_guia_mes" style="width: 34px; text-align: center;"></span>
+                    <span>/</span>
+                    <span class="fill-line" id="out_guia_ano" style="width: 52px; text-align: center;"></span>
+                  </div>
+
+                  <div style="width: 48%; text-align: center;">
+                    <div style="border-bottom: 1.2px solid #000; height: 14px; margin-bottom: 2px;"></div>
+                    <div style="font-size: 6.3pt; font-weight: 700;">ASSINATURA / CARIMBO DO SOLICITANTE</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ================= 8. CONTRA - REFERÊNCIA / PARECER DO ESPECIALISTA ================= -->
+            <div style="margin-top: 4px;">
+              <div style="text-align: center; font-size: 8.6pt; font-weight: 800; letter-spacing: 0.2px; margin-bottom: 2px;">
+                CONTRA - REFERÊNCIA/PARECER DO ESPECIALISTA
+              </div>
+
+              <div style="border: 1.5px solid #000; padding: 4px 8px 6px 8px;">
+                <!-- Nome -->
+                <div style="display: flex; align-items: flex-end; gap: 4px; margin-bottom: 3px;">
+                  <span class="ficha-label" style="white-space: nowrap;">NOME:</span>
+                  <span class="fill-line" id="out_contra_nome" style="flex: 1;"></span>
+                </div>
+
+                <!-- Avaliação (4 linhas pautadas) -->
+                <div class="lined-textarea-container">
+                  <div class="ruled-line" style="display: flex; align-items: flex-end;">
+                    <span class="ficha-label" style="background: #fff; padding-right: 4px; position: relative; z-index: 2;">AVALIAÇÃO:</span>
+                  </div>
+                  <div class="ruled-line"></div>
+                  <div class="ruled-line"></div>
+                  <div class="ruled-line"></div>
+
+                  <div id="out_contra_avaliacao" class="lined-text-overlay" style="text-indent: 58px; max-height: 66px;"></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       SCRIPT DE CONTROLE, SINCRONIZAÇÃO EM TEMPO REAL E IMPRESSÃO
+       ======================================================================== -->
+  <script>
+    // Estado global para controlar se a ficha está no modo "Em Branco" (apenas padrões da imagem)
+    let isBlankMode = false;
+
+    // Valores padrão fixos da imagem original Encaminhamento.png
+    const DEFAULTS = {
+      codUnidade: '005649',
+      cep1: '17190',
+      cep2: '000',
+      municipio: 'REGINÓPOLIS',
+      codMun: '3542503',
+      origem: 'C.S. III REGINÓPOLIS'
+    };
+
+    /**
+     * Renderiza grades de caracteres no estilo "pente" (.comb-grid) ou caixa fechada (.closed-grid)
+     */
+    function renderCharGrid(elementId, count, value, isClosed = false) {
+      const container = document.getElementById(elementId);
+      if (!container) return;
+
+      const cleanVal = (value || '').toUpperCase();
+      const cellClass = isClosed ? 'closed-cell' : 'comb-cell';
+      let html = '';
+
+      for (let i = 0; i < count; i++) {
+        const ch = cleanVal[i] ? escapeHtml(cleanVal[i]) : '';
+        html += `<div class="${cellClass}"><span>${ch}</span></div>`;
+      }
+      container.innerHTML = html;
+    }
+
+    /**
+     * Escapa caracteres HTML para segurança
+     */
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /**
+     * Limpa símbolos comuns de data para caber nas 6 divisórias (DDMMAA)
+     */
+    function formatSixDigitDate(raw) {
+      if (!raw) return '';
+      const digits = raw.replace(/\D/g, '');
+      if (digits.length === 8) {
+        // Converte DDMMAAAA -> DDMMAA
+        return digits.slice(0, 4) + digits.slice(6, 8);
+      }
+      return digits.slice(0, 6);
+    }
+
+    /**
+     * Atualiza toda a visualização da ficha oficial (#printable-document)
+     */
+    function updatePreview() {
+      const getVal = (id) => {
+        if (isBlankMode) return '';
+        const el = document.getElementById(id);
+        return el ? el.value.trim().toUpperCase() : '';
+      };
+
+      // Campos com valores padrão da imagem (mantidos mesmo no modo em branco)
+      const codUnidade = isBlankMode
+        ? DEFAULTS.codUnidade
+        : (document.getElementById('inp_cod_unidade').value.trim().toUpperCase() || DEFAULTS.codUnidade);
+
+      const cep1 = isBlankMode
+        ? DEFAULTS.cep1
+        : (document.getElementById('inp_cep1').value.trim() || DEFAULTS.cep1);
+
+      const cep2 = isBlankMode
+        ? DEFAULTS.cep2
+        : (document.getElementById('inp_cep2').value.trim() || DEFAULTS.cep2);
+
+      const municipio = isBlankMode
+        ? DEFAULTS.municipio
+        : (document.getElementById('inp_municipio').value.trim().toUpperCase() || DEFAULTS.municipio);
+
+      const codMun = isBlankMode
+        ? DEFAULTS.codMun
+        : (document.getElementById('inp_cod_mun').value.trim() || DEFAULTS.codMun);
+
+      const origem = isBlankMode
+        ? DEFAULTS.origem
+        : (document.getElementById('inp_origem').value.trim().toUpperCase() || DEFAULTS.origem);
+
+      // 1. Cabeçalho Direito
+      renderCharGrid('out_num_ordem', 7, getVal('inp_num_ordem'), false);
+      renderCharGrid('out_cod_unidade', 6, codUnidade, true);
+      renderCharGrid('out_data_atend', 6, formatSixDigitDate(getVal('inp_data_atend')), false);
+      document.getElementById('out_horario_topo').textContent = getVal('inp_horario_topo');
+
+      // 2. Linhas de Atendimento
+      document.getElementById('out_nome_mae').textContent = getVal('inp_nome_mae');
+      document.getElementById('out_cns').textContent = getVal('inp_cns');
+      document.getElementById('out_medico').textContent = getVal('inp_medico');
+      document.getElementById('out_horario_med').textContent = getVal('inp_horario_med');
+      document.getElementById('out_sala').textContent = getVal('inp_sala');
+      document.getElementById('out_num_sala').textContent = getVal('inp_num_sala');
+      document.getElementById('out_rubrica').textContent = getVal('inp_rubrica');
+
+      // 3. Identificação do Paciente
+      renderCharGrid('out_matricula', 7, getVal('inp_matricula'), false);
+      renderCharGrid('out_est', 2, getVal('inp_est'), false);
+      renderCharGrid('out_rg', 9, getVal('inp_rg').replace(/\W/g, ''), false);
+      renderCharGrid('out_dc', 1, getVal('inp_dc'), false);
+      renderCharGrid('out_seq', 2, getVal('inp_seq'), false);
+      renderCharGrid('out_nasc', 6, formatSixDigitDate(getVal('inp_nasc')), false);
+
+      const sexo = getVal('inp_sexo');
+      document.getElementById('out_sexo_12').textContent = sexo === '12' ? 'X' : '';
+      document.getElementById('out_sexo_25').textContent = sexo === '25' ? 'X' : '';
+
+      renderCharGrid('out_nome_paciente', 28, getVal('inp_nome_paciente'), false);
+      renderCharGrid('out_endereco', 24, getVal('inp_endereco'), false);
+      renderCharGrid('out_cep1', 5, cep1, true);
+      renderCharGrid('out_cep2', 3, cep2, true);
+
+      renderCharGrid('out_bairro', 16, getVal('inp_bairro'), false);
+      document.getElementById('out_municipio').textContent = municipio;
+      renderCharGrid('out_cod_mun', 7, codMun, true);
+
+      // 4. Três Colunas de Seleção (Marca 'X' no selecionado)
+      const taCodes = ['13', '26', '39', '52', '65', '78', '91'];
+      const selectedTa = getVal('inp_tipo_atend');
+      taCodes.forEach(c => {
+        document.getElementById(`mark_ta_${c}`).textContent = (selectedTa === c) ? 'X' : '';
+      });
+
+      const euCodes = ['11', '24', '37', '50', '63', '76'];
+      const selectedEu = getVal('inp_enc_unidade');
+      euCodes.forEach(c => {
+        document.getElementById(`mark_eu_${c}`).textContent = (selectedEu === c) ? 'X' : '';
+      });
+
+      const eoCodes = ['10', '23', '36', '49', '62', '75'];
+      const selectedEo = getVal('inp_enc_outra');
+      eoCodes.forEach(c => {
+        document.getElementById(`mark_eo_${c}`).textContent = (selectedEo === c) ? 'X' : '';
+      });
+
+      // 5. Códigos Técnicos
+      renderCharGrid('out_procedimento', 9, getVal('inp_procedimento'), false);
+      renderCharGrid('out_espec', 2, getVal('inp_espec'), false);
+      renderCharGrid('out_tipo', 2, getVal('inp_tipo'), false);
+      renderCharGrid('out_gr', 2, getVal('inp_gr'), false);
+      renderCharGrid('out_pr', 2, getVal('inp_pr'), false);
+      renderCharGrid('out_cid', 4, getVal('inp_cid').replace('.', ''), false);
+      renderCharGrid('out_cr', 3, getVal('inp_cr'), false);
+
+      // 6. Guia de Encaminhamento e Serviços Especializados
+      document.getElementById('out_origem').textContent = origem;
+      document.getElementById('out_destino').textContent = getVal('inp_destino');
+      document.getElementById('out_motivo').textContent = getVal('inp_motivo');
+      document.getElementById('out_guia_dia').textContent = getVal('inp_guia_dia');
+      document.getElementById('out_guia_mes').textContent = getVal('inp_guia_mes');
+      document.getElementById('out_guia_ano').textContent = getVal('inp_guia_ano');
+
+      // 7. Contra-Referência
+      document.getElementById('out_contra_nome').textContent = getVal('inp_contra_nome');
+      document.getElementById('out_contra_avaliacao').textContent = getVal('inp_contra_avaliacao');
+    }
+
+    /**
+     * Alterna entre as abas do formulário
+     */
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.add('hidden');
+      });
+      document.getElementById(tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-[#064e3b]', 'text-[#fbbf24]', 'font-bold', 'shadow-sm');
+        btn.classList.add('text-emerald-900', 'font-semibold');
+      });
+
+      const activeBtn = document.getElementById(`btn-${tabId}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-emerald-900', 'font-semibold');
+        activeBtn.classList.add('bg-[#064e3b]', 'text-[#fbbf24]', 'font-bold', 'shadow-sm');
+      }
+    }
+
+    /**
+     * Atualiza visual do banner de status
+     */
+    function updateBannerState() {
+      const statusText = document.getElementById('status-text');
+      const toggleBtn = document.getElementById('toggle-blank-preview-btn');
+
+      if (isBlankMode) {
+        statusText.innerHTML = '<strong>Modo Guia em Branco Ativo:</strong> Exibindo apenas os dados institucionais padrão da ficha original (C.S. III Reginópolis) prontos para impressão.';
+        toggleBtn.textContent = 'Voltar para Guia Preenchida';
+        toggleBtn.classList.remove('bg-amber-50', 'text-amber-900');
+        toggleBtn.classList.add('bg-[#064e3b]', 'text-[#fbbf24]', 'border-[#064e3b]');
+      } else {
+        statusText.innerHTML = '<strong>Modo Preenchimento Ativo:</strong> Digite os dados à esquerda e visualize a ficha oficial SUS-SP em tempo real à direita.';
+        toggleBtn.textContent = 'Visualizar Modelo em Branco';
+        toggleBtn.classList.remove('bg-[#064e3b]', 'text-[#fbbf24]', 'border-[#064e3b]');
+        toggleBtn.classList.add('bg-amber-50', 'text-amber-900');
+      }
+    }
+
+    /**
+     * Alterna visualização em branco sem apagar o que o usuário digitou no formulário
+     */
+    function toggleBlankPreview() {
+      isBlankMode = !isBlankMode;
+      updateBannerState();
+      updatePreview();
+    }
+
+    /**
+     * Imprime a ficha com os dados preenchidos pelo usuário
+     */
+    function printFilledForm() {
+      isBlankMode = false;
+      updateBannerState();
+      updatePreview();
+      setTimeout(() => {
+        window.print();
+      }, 120);
+    }
+
+    /**
+     * Gera e imprime a guia em branco (mantendo apenas os valores padrão da imagem original)
+     */
+    function printBlankForm() {
+      const previousMode = isBlankMode;
+      isBlankMode = true;
+      updateBannerState();
+      updatePreview();
+
+      setTimeout(() => {
+        window.print();
+        // Restaura o estado anterior após abrir a caixa de impressão
+        isBlankMode = previousMode;
+        updateBannerState();
+        updatePreview();
+      }, 120);
+    }
+
+    /**
+     * Limpa todos os campos e restaura os valores padrão da imagem
+     */
+    function resetFormDefaults() {
+      isBlankMode = false;
+      const form = document.getElementById('sus-form');
+      form.reset();
+
+      document.getElementById('inp_cod_unidade').value = DEFAULTS.codUnidade;
+      document.getElementById('inp_cep1').value = DEFAULTS.cep1;
+      document.getElementById('inp_cep2').value = DEFAULTS.cep2;
+      document.getElementById('inp_municipio').value = DEFAULTS.municipio;
+      document.getElementById('inp_cod_mun').value = DEFAULTS.codMun;
+      document.getElementById('inp_origem').value = DEFAULTS.origem;
+
+      updateBannerState();
+      updatePreview();
+    }
+
+    /**
+     * Preenche dados fictícios de demonstração para testar rapidamente
+     */
+    function fillSampleData() {
+      isBlankMode = false;
+      document.getElementById('inp_num_ordem').value = '0004821';
+      document.getElementById('inp_cod_unidade').value = '005649';
+      document.getElementById('inp_data_atend').value = '101226';
+      document.getElementById('inp_horario_topo').value = '09:15';
+
+      document.getElementById('inp_nome_mae').value = 'MARIA APARECIDA DOS SANTOS SILVA';
+      document.getElementById('inp_cns').value = '704 2019 8452 1109';
+      document.getElementById('inp_medico').value = 'DR. CARLOS EDUARDO MENDES';
+      document.getElementById('inp_horario_med').value = '09:30';
+      document.getElementById('inp_sala').value = '03';
+      document.getElementById('inp_num_sala').value = '12';
+      document.getElementById('inp_rubrica').value = 'CEM';
+
+      document.getElementById('inp_matricula').value = '0098412';
+      document.getElementById('inp_est').value = 'SP';
+      document.getElementById('inp_rg').value = '34892154';
+      document.getElementById('inp_dc').value = '7';
+      document.getElementById('inp_seq').value = '01';
+      document.getElementById('inp_nasc').value = '220478';
+      document.getElementById('inp_sexo').value = '12';
+
+      document.getElementById('inp_nome_paciente').value = 'JOSE ROBERTO DA SILVA';
+      document.getElementById('inp_endereco').value = 'RUA ABRAHAO LINZ 420';
+      document.getElementById('inp_cep1').value = '17190';
+      document.getElementById('inp_cep2').value = '000';
+      document.getElementById('inp_bairro').value = 'CENTRO';
+      document.getElementById('inp_municipio').value = 'REGINÓPOLIS';
+      document.getElementById('inp_cod_mun').value = '3542503';
+
+      document.getElementById('inp_tipo_atend').value = '39';
+      document.getElementById('inp_enc_unidade').value = '';
+      document.getElementById('inp_enc_outra').value = '49';
+
+      document.getElementById('inp_procedimento').value = '030101007';
+      document.getElementById('inp_espec').value = '01';
+      document.getElementById('inp_tipo').value = '02';
+      document.getElementById('inp_gr').value = '03';
+      document.getElementById('inp_pr').value = '01';
+      document.getElementById('inp_cid').value = 'I10';
+      document.getElementById('inp_cr').value = '001';
+
+      document.getElementById('inp_origem').value = 'C.S. III REGINÓPOLIS';
+      document.getElementById('inp_destino').value = 'AME BAURU - CARDIOLOGIA';
+      document.getElementById('inp_motivo').value = 'PACIENTE COM HIPERTENSAO ARTERIAL SISTEMICA DE DIFICIL CONTROLE, APRESENTANDO EPISODIOS DE PRECORDIALGIA AOS MEDIOS ESFORCOS E DISPNEIA LEVE. SOLICITO AVALIACAO ESPECIALIZADA EM CARDIOLOGIA E ECOCARDIOGRAMA TRANSTORACICO.';
+      document.getElementById('inp_guia_dia').value = '10';
+      document.getElementById('inp_guia_mes').value = '12';
+      document.getElementById('inp_guia_ano').value = '2026';
+
+      document.getElementById('inp_contra_nome').value = '';
+      document.getElementById('inp_contra_avaliacao').value = '';
+
+      updateBannerState();
+      updatePreview();
+    }
+
+    // Inicialização ao carregar a página
+    window.addEventListener('DOMContentLoaded', () => {
+      const formElements = document.querySelectorAll('#sus-form input, #sus-form select, #sus-form textarea');
+      formElements.forEach(el => {
+        el.addEventListener('input', () => {
+          if (isBlankMode) {
+            isBlankMode = false;
+            updateBannerState();
+          }
+          updatePreview();
+        });
+        el.addEventListener('change', () => {
+          if (isBlankMode) {
+            isBlankMode = false;
+            updateBannerState();
+          }
+          updatePreview();
+        });
+      });
+
+      // Renderiza inicialmente com os padrões da imagem
+      updatePreview();
+    });
+  </script>
+</body>
+</html>
