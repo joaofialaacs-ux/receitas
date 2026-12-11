@@ -653,18 +653,25 @@
         color: #000;
       }
 
-      /* Destaque com efeito de etiqueta invertida P&B para as vacinas */
+      /* Container das etiquetas individuais de vacinas */
+      .vaccines-list-print {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 5px 0;
+      }
+
+      /* Destaque com efeito de etiqueta invertida P&B individual para cada vacina */
       .vaccine-highlight {
         display: inline-block;
         background: #000;
         color: #fff;
         font-family: 'Oswald', sans-serif;
-        font-size: 13.5px;
+        font-size: 13px;
         font-weight: 700;
         letter-spacing: 0.7px;
-        padding: 1px 8px;
+        padding: 2px 9px;
         border-radius: 5px;
-        margin: 2px 0;
         text-transform: uppercase;
       }
 
@@ -768,7 +775,7 @@
                 <path d="M19 3l2 2M16 6l2 2M8 14l8-8 2 2-8 8H8v-2zM5 19l3-3"/>
               </svg>
             </span>
-            Vacinas em Atraso
+            Vacinas em Atraso (separe por vírgula)
           </label>
           <input id="vacinas" type="text" placeholder="Ex: Dupla Adulto (dT), Influenza, Febre Amarela" />
         </div>
@@ -784,10 +791,10 @@
                   <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/>
                 </svg>
               </span>
-              Buscar Rua em Reginópolis/SP (ViaCEP)
+              Buscar Rua em Reginópolis/SP (Busca Automática com 3 letras)
             </label>
             <div class="search-inline">
-              <input id="buscaRua" type="text" placeholder="Digite parte do nome da rua (mín. 3 letras)..." />
+              <input id="buscaRua" type="text" autocomplete="off" placeholder="Digite parte do nome da rua (mín. 3 letras)..." />
               <button type="button" id="btnBuscarRua" class="btn-gold">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#081833" stroke-width="2.5">
                   <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/>
@@ -916,6 +923,8 @@
     let logradouroSelecionado = '';
     let bairroSelecionado = '';
     let cepSelecionado = '';
+    let debounceTimer = null;
+    let ultimoTermoBuscado = '';
     let notificacoes = JSON.parse(localStorage.getItem('notificacoes_reginopolis_v2')) || [];
 
     // Exclusividade dos checkboxes de dias
@@ -942,13 +951,20 @@
     numeroCasaInput.addEventListener('input', atualizarEnderecoMontado);
 
     // Busca ViaCEP por nome de rua em Reginópolis/SP
-    async function buscarRuaViaCep() {
+    async function buscarRuaViaCep(forcarBusca = false) {
       const termo = buscaRuaInput.value.trim();
+
       if (termo.length < 3) {
-        alert('Digite pelo menos 3 letras do nome da rua para buscar.');
+        cepResults.style.display = 'none';
+        ultimoTermoBuscado = '';
         return;
       }
 
+      if (!forcarBusca && termo === ultimoTermoBuscado) {
+        return;
+      }
+
+      ultimoTermoBuscado = termo;
       btnBuscarRua.disabled = true;
       btnBuscarRua.textContent = 'Buscando...';
       cepResults.style.display = 'block';
@@ -995,11 +1011,32 @@
       }
     }
 
-    btnBuscarRua.addEventListener('click', buscarRuaViaCep);
+    // Dispara automaticamente ao digitar no mínimo 3 caracteres (com pausa de 350ms)
+    buscaRuaInput.addEventListener('input', () => {
+      clearTimeout(debounceTimer);
+      const termo = buscaRuaInput.value.trim();
+
+      if (termo.length < 3) {
+        cepResults.style.display = 'none';
+        ultimoTermoBuscado = '';
+        return;
+      }
+
+      debounceTimer = setTimeout(() => {
+        buscarRuaViaCep(false);
+      }, 350);
+    });
+
+    btnBuscarRua.addEventListener('click', () => {
+      clearTimeout(debounceTimer);
+      buscarRuaViaCep(true);
+    });
+
     buscaRuaInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         e.preventDefault();
-        buscarRuaViaCep();
+        clearTimeout(debounceTimer);
+        buscarRuaViaCep(true);
       }
     });
 
@@ -1033,6 +1070,16 @@
       // Atualiza área oculta de impressão (A4 Preto e Branco)
       printArea.innerHTML = '';
       notificacoes.forEach(item => {
+        // Separa as vacinas por vírgula e gera um quadro negro para cada uma
+        const listaVacinas = item.vacinas
+          .split(',')
+          .map(v => v.trim())
+          .filter(v => v.length > 0);
+
+        const quadrosVacinasHtml = listaVacinas
+          .map(vacina => `<span class="vaccine-highlight">💉 ${vacina.toUpperCase()}</span>`)
+          .join('');
+
         const card = document.createElement('div');
         card.className = 'print-card';
         card.innerHTML = `
@@ -1058,7 +1105,7 @@
 
           <div class="print-body">
             Prezado(a) usuário(a), consta em nossos registros do Sistema Único de Saúde (SUS) que a caderneta de vacinação encontra-se com pendência(s) para:
-            <div><span class="vaccine-highlight">💉 ${item.vacinas.toUpperCase()}</span></div>
+            <div class="vaccines-list-print">${quadrosVacinasHtml}</div>
             Solicitamos o comparecimento ao <strong>Centro de Saúde III de Reginópolis</strong> (Conj. Hab. Issa Salmen, 441) munido(a) de documento com foto, Cartão SUS/CPF e Carteira de Vacinação.
             <div class="schedule-box">
               ATENDIMENTO: ${item.dias.toUpperCase()} • HORÁRIO: ${item.horario.toUpperCase()}
@@ -1113,6 +1160,8 @@
       logradouroSelecionado = '';
       bairroSelecionado = '';
       cepSelecionado = '';
+      ultimoTermoBuscado = '';
+      cepResults.style.display = 'none';
       nomeInput.focus();
     });
 
