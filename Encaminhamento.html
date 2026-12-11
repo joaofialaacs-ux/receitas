@@ -368,19 +368,19 @@
   <!-- ========================================================================
        ÁREA PRINCIPAL: FORMULÁRIO (ESQUERDA) + VISUALIZAÇÃO DA FICHA (DIREITA)
        ======================================================================== -->
-  <main class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6 print-container">
-    <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+  <main class="w-full xl:pl-64 px-4 sm:px-6 py-6 print-container">
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
 
       <!-- COLUNA DO FORMULÁRIO INTERATIVO (OCULTA NA IMPRESSÃO) -->
-      <section class="no-print xl:col-span-5 bg-white rounded-2xl shadow-xl border border-emerald-200/80 overflow-hidden">
+      <section class="no-print xl:col-span-4 bg-white rounded-2xl shadow-xl border border-emerald-200/80 overflow-hidden">
         <!-- Cabeçalho da Seção de Preenchimento -->
-        <div class="bg-gradient-to-r from-[#064e3b] to-[#047857] px-5 py-3 border-b-2 border-[#d97706] flex items-center justify-between">
+        <div class="bg-gradient-to-r from-[#064e3b] to-[#047857] px-4 py-3 border-b-2 border-[#d97706] flex items-center justify-between">
           <div class="flex items-center gap-2.5">
             <svg class="w-5 h-5 text-[#fbbf24]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
               <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
             </svg>
-            <h2 class="text-white font-bold text-base">Preenchimento dos Campos da Ficha</h2>
+            <h2 class="text-white font-bold text-sm">Preenchimento dos Campos da Ficha</h2>
           </div>
         </div>
 
@@ -780,7 +780,7 @@
       <!-- ======================================================================
            COLUNA DA VISUALIZAÇÃO DA FOLHA A4 OFICIAL (IDÊNTICA À IMAGEM)
            ====================================================================== -->
-      <section class="xl:col-span-7 print-container">
+      <section class="xl:col-span-8 print-container">
         <div class="no-print flex items-center justify-between mb-2 px-1">
           <span class="text-xs font-bold uppercase tracking-wider text-emerald-900 flex items-center gap-1.5">
             <svg class="w-4 h-4 text-[#d97706]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
