@@ -1,0 +1,1130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sistema de Notificação de Vacinas - CS III Reginópolis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Montserrat:wght@400;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --azul-escuro: #081833;
+      --azul-metalico: linear-gradient(135deg, #0d2b5c 0%, #1a4b96 45%, #0b2249 100%);
+      --azul-card: #ffffff;
+      --dourado-metalico: linear-gradient(135deg, #bf953f 0%, #fcf6ba 35%, #b38728 70%, #fbf5b7 100%);
+      --dourado-solido: #c59b27;
+      --dourado-borda: #d4af37;
+      --texto-escuro: #0f2342;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: radial-gradient(circle at top, #13346b 0%, #071329 100%);
+      margin: 0;
+      padding: 20px 16px 40px;
+      color: var(--texto-escuro);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Cabeçalho com Ondas, Azul Metálico e Dourado */
+    .hero-header {
+      background: var(--azul-metalico);
+      border: 3px solid var(--dourado-borda);
+      border-radius: 28px 28px 0 0;
+      border-bottom: none;
+      padding: 26px 28px 10px;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-header::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -20%;
+      width: 60%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+      transform: rotate(25deg);
+      pointer-events: none;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .badge-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      background: var(--dourado-metalico);
+      padding: 3px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+      flex-shrink: 0;
+    }
+
+    .badge-icon-inner {
+      width: 100%;
+      height: 100%;
+      background: #0a1f44;
+      border-radius: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-title h1 {
+      margin: 0;
+      font-family: 'Cinzel', serif;
+      font-size: 23px;
+      font-weight: 900;
+      background: var(--dourado-metalico);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.5px;
+      text-shadow: 0 2px 10px rgba(212, 175, 55, 0.25);
+    }
+
+    .hero-title p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: #dbe8ff;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+
+    .sus-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1.5px solid var(--dourado-borda);
+      border-radius: 50px;
+      padding: 8px 16px;
+      backdrop-filter: blur(4px);
+    }
+
+    .sus-pill span {
+      font-size: 12px;
+      font-weight: 700;
+      color: #fcf6ba;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    /* Divisor em Onda Dourada */
+    .wave-divider {
+      display: block;
+      width: 100%;
+      height: 36px;
+      background: var(--azul-metalico);
+      border-left: 3px solid var(--dourado-borda);
+      border-right: 3px solid var(--dourado-borda);
+    }
+
+    /* Card Principal de Preenchimento */
+    .main-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f3f7ff 100%);
+      border: 3px solid var(--dourado-borda);
+      border-top: none;
+      border-radius: 0 0 28px 28px;
+      padding: 24px 28px 30px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+      position: relative;
+    }
+
+    .section-banner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(90deg, #0e2e63, #1d4d9c);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 16px;
+      border-left: 6px solid var(--dourado-borda);
+      margin-bottom: 18px;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .grid-row {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .col-12 { grid-column: span 12; }
+    .col-8 { grid-column: span 8; }
+    .col-7 { grid-column: span 7; }
+    .col-6 { grid-column: span 6; }
+    .col-5 { grid-column: span 5; }
+    .col-4 { grid-column: span 4; }
+    .col-3 { grid-column: span 3; }
+
+    @media (max-width: 768px) {
+      .col-8, .col-7, .col-6, .col-5, .col-4, .col-3 {
+        grid-column: span 12;
+      }
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: #0d2b5c;
+      margin-bottom: 6px;
+    }
+
+    .label-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0d2b5c, #1f54ab);
+      border: 1px solid var(--dourado-borda);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #b8c9e6;
+      border-radius: 14px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: #081833;
+      background: #fff;
+      transition: all 0.25s ease;
+      box-shadow: inset 0 2px 4px rgba(13, 43, 92, 0.06);
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--dourado-borda);
+      box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.25);
+    }
+
+    /* Bloco ViaCEP */
+    .viacep-box {
+      background: linear-gradient(135deg, #eef4ff 0%, #fdf9ec 100%);
+      border: 2px dashed var(--dourado-borda);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .search-inline {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-gold {
+      background: var(--dourado-metalico);
+      color: #081833;
+      border: 2px solid #9e761d;
+      border-radius: 14px;
+      padding: 0 18px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 12px rgba(179, 135, 40, 0.35);
+      white-space: nowrap;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(179, 135, 40, 0.5);
+    }
+
+    .btn-gold:active {
+      transform: translateY(0);
+    }
+
+    .cep-results {
+      margin-top: 10px;
+      display: none;
+      max-height: 170px;
+      overflow-y: auto;
+      background: #fff;
+      border: 1.5px solid #c59b27;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+
+    .cep-item {
+      padding: 10px 14px;
+      border-bottom: 1px solid #eee;
+      cursor: pointer;
+      font-size: 13.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.15s;
+    }
+
+    .cep-item:last-child { border-bottom: none; }
+    .cep-item:hover { background: #fdf5dc; }
+    .cep-tag {
+      background: #0d2b5c;
+      color: #fcf6ba;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 20px;
+    }
+
+    /* Checkboxes Estilizados */
+    .dias-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .dia-chip {
+      position: relative;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .dia-chip input {
+      position: absolute;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .dia-chip span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 50px;
+      background: #fff;
+      border: 2px solid #b8c9e6;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0d2b5c;
+      transition: all 0.2s ease;
+    }
+
+    .dia-chip input:checked + span {
+      background: var(--azul-metalico);
+      color: #fcf6ba;
+      border-color: var(--dourado-borda);
+      box-shadow: 0 4px 10px rgba(13, 43, 92, 0.3);
+    }
+
+    /* Barra de Ações */
+    .actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 2px solid #e1e9f8;
+    }
+
+    .btn-primary-blue {
+      flex: 1;
+      min-width: 220px;
+      background: var(--azul-metalico);
+      color: #fcf6ba;
+      border: 2px solid var(--dourado-borda);
+      border-radius: 16px;
+      padding: 14px 22px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 6px 18px rgba(13, 43, 92, 0.35);
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary-blue:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(13, 43, 92, 0.45);
+    }
+
+    .btn-print-gold {
+      flex: 1;
+      min-width: 220px;
+      background: var(--dourado-metalico);
+      color: #081833;
+      border: 2px solid #8f6814;
+      border-radius: 16px;
+      padding: 14px 22px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 15px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 6px 18px rgba(197, 155, 39, 0.45);
+      transition: all 0.2s ease;
+    }
+
+    .btn-print-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(197, 155, 39, 0.6);
+    }
+
+    /* Fila Compacta na Tela (Sem Poluir com Amostra Grande) */
+    .queue-panel {
+      margin-top: 22px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 2.5px solid var(--dourado-borda);
+      border-radius: 22px;
+      padding: 16px 22px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .queue-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .queue-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      color: #0d2b5c;
+      font-size: 15px;
+    }
+
+    .counter-pill {
+      background: var(--azul-metalico);
+      color: #fcf6ba;
+      border: 1.5px solid var(--dourado-borda);
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+    }
+
+    .btn-clear-all {
+      background: #fff0f0;
+      color: #b71c1c;
+      border: 1.5px solid #ef9a9a;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .queue-list {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .queue-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #f4f7fd;
+      border: 1px solid #d1dff7;
+      border-left: 5px solid #1a4b96;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+    }
+
+    .queue-item-info strong {
+      color: #081833;
+      display: block;
+    }
+
+    .queue-item-info small {
+      color: #4a6085;
+      font-weight: 600;
+    }
+
+    .btn-del-item {
+      background: #e53935;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: #5c7094;
+      font-size: 13.5px;
+      padding: 10px 0 4px;
+      font-weight: 600;
+    }
+
+    /* Ocultar Área de Impressão na Tela */
+    #printArea {
+      display: none;
+    }
+
+    /* ============================================================
+       ESTILOS EXCLUSIVOS DE IMPRESSÃO A4 (PRETO E BRANCO ARTISTICO)
+       ============================================================ */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm 12mm;
+      }
+
+      body {
+        background: #fff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        color: #000 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      #printArea {
+        display: block !important;
+        width: 100%;
+      }
+
+      .print-card {
+        border: 2.5px solid #000;
+        border-radius: 16px;
+        padding: 12px 16px;
+        margin-bottom: 12px;
+        position: relative;
+        background: #fff;
+        page-break-inside: avoid;
+      }
+
+      /* Linha de recorte pontilhada entre notificações */
+      .print-card:not(:nth-child(3n)):not(:last-child)::after {
+        content: "✂ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -";
+        position: absolute;
+        bottom: -11px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 9px;
+        color: #444;
+        letter-spacing: 1px;
+      }
+
+      /* Quebra de página exata a cada 3 notificações */
+      .print-card:nth-child(3n) {
+        page-break-after: always;
+        margin-bottom: 0;
+      }
+
+      .print-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 2px solid #000;
+        padding-bottom: 7px;
+        margin-bottom: 9px;
+      }
+
+      .print-header-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      /* Efeito tipográfico diferenciado P&B: Sombra sólida deslocada + contorno */
+      .print-title {
+        font-family: 'Oswald', sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        color: #000;
+        text-shadow: 1.5px 1.5px 0px #bdbdbd;
+        line-height: 1.1;
+      }
+
+      .print-subtitle {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        color: #000;
+      }
+
+      .print-badge-sus {
+        border: 2px solid #000;
+        border-radius: 8px;
+        padding: 3px 8px;
+        font-family: 'Oswald', sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.8px;
+        background: #ededed;
+        box-shadow: 2px 2px 0 #000;
+      }
+
+      .print-patient-box {
+        background: #f2f2f2;
+        border: 1.5px solid #000;
+        border-radius: 10px;
+        padding: 6px 10px;
+        margin-bottom: 8px;
+      }
+
+      .print-patient-name {
+        font-family: 'Oswald', sans-serif;
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+        color: #000;
+      }
+
+      .print-address {
+        font-size: 11px;
+        font-weight: 700;
+        margin-top: 2px;
+        color: #111;
+      }
+
+      .print-body {
+        font-size: 12.5px;
+        line-height: 1.42;
+        color: #000;
+      }
+
+      /* Destaque com efeito de etiqueta invertida P&B para as vacinas */
+      .vaccine-highlight {
+        display: inline-block;
+        background: #000;
+        color: #fff;
+        font-family: 'Oswald', sans-serif;
+        font-size: 13.5px;
+        font-weight: 700;
+        letter-spacing: 0.7px;
+        padding: 1px 8px;
+        border-radius: 5px;
+        margin: 2px 0;
+        text-transform: uppercase;
+      }
+
+      .schedule-box {
+        margin-top: 6px;
+        border: 1.5px dashed #000;
+        border-radius: 8px;
+        padding: 5px 10px;
+        font-size: 12px;
+        font-weight: 700;
+        background: #fafafa;
+      }
+
+      .print-footer {
+        margin-top: 10px;
+        padding-top: 7px;
+        border-top: 1.5px solid #000;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .sign-line {
+        display: inline-block;
+        border-bottom: 1.5px solid #000;
+        width: 175px;
+        height: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container no-print">
+    <!-- Cabeçalho Metálico -->
+    <header class="hero-header">
+      <div class="header-top">
+        <div class="brand-left">
+          <div class="badge-icon">
+            <div class="badge-icon-inner">
+              <!-- Ícone Vetorial Seringa + Escudo Imunização -->
+              <svg width="40" height="40" viewBox="0 0 64 64" fill="none">
+                <path d="M32 4L10 13V30C10 44.5 19.4 57.6 32 61C44.6 57.6 54 44.5 54 30V13L32 4Z" fill="#163e82" stroke="#fcf6ba" stroke-width="3"/>
+                <path d="M41 19L45 23M38 22L42 26M23 41L18 46M26 38L37 27L33 23L22 34L26 38Z" stroke="#fcf6ba" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M29 29L33 33" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="hero-title">
+            <h1>NOTIFICAÇÃO DE VACINAS EM ATRASO</h1>
+            <p>CENTRO DE SAÚDE III DE REGINÓPOLIS • VIGILÂNCIA EPIDEMIOLÓGICA &amp; SALA DE VACINAS</p>
+          </div>
+        </div>
+
+        <div class="sus-pill">
+          <!-- Cruz Oficial SUS Estilizada -->
+          <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
+            <rect x="13" y="3" width="10" height="30" rx="2.5" fill="#fcf6ba"/>
+            <rect x="3" y="13" width="30" height="10" rx="2.5" fill="#fcf6ba"/>
+            <circle cx="18" cy="18" r="3" fill="#0d2b5c"/>
+          </svg>
+          <span>SUS<br>Reginópolis - SP</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Onda Decorativa Azul Metálico e Dourado -->
+    <svg class="wave-divider" viewBox="0 0 1200 60" preserveAspectRatio="none">
+      <path d="M0,15 C300,55 450,-15 750,25 C950,50 1100,10 1200,20 L1200,60 L0,60 Z" fill="#d4af37" opacity="0.45"/>
+      <path d="M0,25 C280,65 520,-5 820,32 C1000,52 1120,22 1200,30 L1200,60 L0,60 Z" fill="#ffffff"/>
+    </svg>
+
+    <!-- Formulário Principal -->
+    <main class="main-card">
+      <div class="section-banner">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fcf6ba" stroke-width="2.2">
+          <path d="M18 2l4 4M15 5l4 4M9 11l6-6 4 4-6 6H9v-4zM5 19l4-4M3 21l2-2"/>
+        </svg>
+        <span>Dados do Paciente e Imunobiológicos Pendentes</span>
+      </div>
+
+      <div class="grid-row">
+        <div class="field-group col-7">
+          <label class="field-label" for="nome">
+            <span class="label-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fcf6ba" stroke-width="2.5">
+                <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/>
+              </svg>
+            </span>
+            Nome Completo do Paciente
+          </label>
+          <input id="nome" type="text" placeholder="Ex: Maria Aparecida da Silva" />
+        </div>
+
+        <div class="field-group col-5">
+          <label class="field-label" for="vacinas">
+            <span class="label-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fcf6ba" stroke-width="2.5">
+                <path d="M19 3l2 2M16 6l2 2M8 14l8-8 2 2-8 8H8v-2zM5 19l3-3"/>
+              </svg>
+            </span>
+            Vacinas em Atraso
+          </label>
+          <input id="vacinas" type="text" placeholder="Ex: Dupla Adulto (dT), Influenza, Febre Amarela" />
+        </div>
+      </div>
+
+      <!-- Busca de Endereço pelo ViaCEP (Reginópolis/SP) -->
+      <div class="viacep-box">
+        <div class="grid-row" style="margin-bottom: 10px;">
+          <div class="field-group col-8">
+            <label class="field-label" for="buscaRua">
+              <span class="label-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fcf6ba" stroke-width="2.5">
+                  <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/>
+                </svg>
+              </span>
+              Buscar Rua em Reginópolis/SP (ViaCEP)
+            </label>
+            <div class="search-inline">
+              <input id="buscaRua" type="text" placeholder="Digite parte do nome da rua (mín. 3 letras)..." />
+              <button type="button" id="btnBuscarRua" class="btn-gold">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#081833" stroke-width="2.5">
+                  <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/>
+                </svg>
+                Buscar Rua
+              </button>
+            </div>
+            <div id="cepResults" class="cep-results"></div>
+          </div>
+
+          <div class="field-group col-4">
+            <label class="field-label" for="numeroCasa">
+              <span class="label-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fcf6ba" stroke-width="2.5">
+                  <path d="M3 10.5L12 3l9 7.5V21H3V10.5z"/>
+                </svg>
+              </span>
+              Número / Compl.
+            </label>
+            <input id="numeroCasa" type="text" placeholder="Ex: 441 - Fundos" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="enderecoCompleto">
+            <span class="label-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fcf6ba" stroke-width="2.5">
+                <path d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z"/><circle cx="12" cy="11" r="2"/>
+              </svg>
+            </span>
+            Endereço Completo para a Notificação (Preenchido pelo ViaCEP ou Manual)
+          </label>
+          <input id="enderecoCompleto" type="text" placeholder="O logradouro e bairro selecionados aparecerão aqui..." />
+        </div>
+      </div>
+
+      <!-- Horário e Dias de Atendimento -->
+      <div class="grid-row">
+        <div class="field-group col-12">
+          <label class="field-label" for="horario">
+            <span class="label-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fcf6ba" stroke-width="2.5">
+                <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+              </svg>
+            </span>
+            Horário da Sala de Vacinas
+          </label>
+          <input id="horario" type="text" value="07:30 h às 11:00 h e das 13:30 h às 16:30 h" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">
+          <span class="label-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fcf6ba" stroke-width="2.5">
+              <rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/>
+            </svg>
+          </span>
+          Dias da Semana Disponíveis
+        </label>
+        <div class="dias-grid">
+          <label class="dia-chip"><input type="checkbox" value="Segunda-feira"><span>Segunda-feira</span></label>
+          <label class="dia-chip"><input type="checkbox" value="Terça-feira"><span>Terça-feira</span></label>
+          <label class="dia-chip"><input type="checkbox" value="Quarta-feira"><span>Quarta-feira</span></label>
+          <label class="dia-chip"><input type="checkbox" value="Quinta-feira"><span>Quinta-feira</span></label>
+          <label class="dia-chip"><input type="checkbox" value="Sexta-feira"><span>Sexta-feira</span></label>
+          <label class="dia-chip"><input type="checkbox" value="Segunda a Sexta-feira" id="todosDias" checked><span>Segunda a Sexta-feira</span></label>
+        </div>
+      </div>
+
+      <!-- Botões Principais -->
+      <div class="actions-bar">
+        <button type="button" id="addBtn" class="btn-primary-blue">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fcf6ba" stroke-width="2.5">
+            <circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>
+          </svg>
+          Adicionar à Fila de Impressão
+        </button>
+
+        <button type="button" id="printBtn" class="btn-print-gold">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#081833" stroke-width="2.5">
+            <path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>
+          </svg>
+          Imprimir Notificações (A4 P&amp;B)
+        </button>
+      </div>
+    </main>
+
+    <!-- Lista Compacta de Controle (Sem Amostra Gigante) -->
+    <section class="queue-panel">
+      <div class="queue-header">
+        <div class="queue-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0d2b5c" stroke-width="2.5">
+            <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+          </svg>
+          <span>Pacientes Prontos para Impressão</span>
+          <span id="countBadge" class="counter-pill">0</span>
+        </div>
+        <button type="button" id="clearAllBtn" class="btn-clear-all" style="display:none;">Limpar Tudo</button>
+      </div>
+      <div id="queueList" class="queue-list"></div>
+    </section>
+  </div>
+
+  <!-- Área Oculta Exclusiva para Impressão A4 em Preto e Branco -->
+  <div id="printArea"></div>
+
+  <script>
+    const nomeInput = document.getElementById('nome');
+    const vacinasInput = document.getElementById('vacinas');
+    const buscaRuaInput = document.getElementById('buscaRua');
+    const btnBuscarRua = document.getElementById('btnBuscarRua');
+    const cepResults = document.getElementById('cepResults');
+    const numeroCasaInput = document.getElementById('numeroCasa');
+    const enderecoCompletoInput = document.getElementById('enderecoCompleto');
+    const horarioInput = document.getElementById('horario');
+    const addBtn = document.getElementById('addBtn');
+    const printBtn = document.getElementById('printBtn');
+    const clearAllBtn = document.getElementById('clearAllBtn');
+    const queueList = document.getElementById('queueList');
+    const countBadge = document.getElementById('countBadge');
+    const printArea = document.getElementById('printArea');
+    const checkboxes = document.querySelectorAll('.dias-grid input[type=checkbox]');
+    const todosDias = document.getElementById('todosDias');
+
+    let logradouroSelecionado = '';
+    let bairroSelecionado = '';
+    let cepSelecionado = '';
+    let notificacoes = JSON.parse(localStorage.getItem('notificacoes_reginopolis_v2')) || [];
+
+    // Exclusividade dos checkboxes de dias
+    checkboxes.forEach(cb => {
+      cb.addEventListener('change', () => {
+        if (cb === todosDias && cb.checked) {
+          checkboxes.forEach(c => { if (c !== todosDias) c.checked = false; });
+        } else if (cb !== todosDias && cb.checked) {
+          todosDias.checked = false;
+        }
+      });
+    });
+
+    // Atualiza o campo de endereço completo ao digitar o número
+    function atualizarEnderecoMontado() {
+      if (!logradouroSelecionado) return;
+      const num = numeroCasaInput.value.trim();
+      const parteNum = num ? `, nº ${num}` : '';
+      const parteBairro = bairroSelecionado ? ` - ${bairroSelecionado}` : '';
+      const parteCep = cepSelecionado ? ` (CEP: ${cepSelecionado})` : '';
+      enderecoCompletoInput.value = `${logradouroSelecionado}${parteNum}${parteBairro} - Reginópolis/SP${parteCep}`;
+    }
+
+    numeroCasaInput.addEventListener('input', atualizarEnderecoMontado);
+
+    // Busca ViaCEP por nome de rua em Reginópolis/SP
+    async function buscarRuaViaCep() {
+      const termo = buscaRuaInput.value.trim();
+      if (termo.length < 3) {
+        alert('Digite pelo menos 3 letras do nome da rua para buscar.');
+        return;
+      }
+
+      btnBuscarRua.disabled = true;
+      btnBuscarRua.textContent = 'Buscando...';
+      cepResults.style.display = 'block';
+      cepResults.innerHTML = '<div class="cep-item">Consultando base ViaCEP de Reginópolis/SP...</div>';
+
+      try {
+        const url = `https://viacep.com.br/ws/SP/Reginopolis/${encodeURIComponent(termo)}/json/`;
+        const resp = await fetch(url);
+        const dados = await resp.json();
+
+        if (!Array.isArray(dados) || dados.length === 0) {
+          cepResults.innerHTML = '<div class="cep-item">Nenhum logradouro encontrado com esse nome em Reginópolis.</div>';
+        } else {
+          cepResults.innerHTML = '';
+          dados.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'cep-item';
+            div.innerHTML = `
+              <div>
+                <strong>${item.logradouro || 'Logradouro sem nome'}</strong>
+                <div style="font-size:12px;color:#555;">Bairro: ${item.bairro || 'Centro / Área Urbana'}</div>
+              </div>
+              <span class="cep-tag">${item.cep}</span>
+            `;
+            div.onclick = () => {
+              logradouroSelecionado = item.logradouro;
+              bairroSelecionado = item.bairro || '';
+              cepSelecionado = item.cep || '';
+              atualizarEnderecoMontado();
+              cepResults.style.display = 'none';
+              numeroCasaInput.focus();
+            };
+            cepResults.appendChild(div);
+          });
+        }
+      } catch (e) {
+        cepResults.innerHTML = '<div class="cep-item">Erro ao consultar o ViaCEP. Verifique sua conexão ou preencha manualmente.</div>';
+      } finally {
+        btnBuscarRua.disabled = false;
+        btnBuscarRua.innerHTML = `
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#081833" stroke-width="2.5">
+            <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/>
+          </svg> Buscar Rua`;
+      }
+    }
+
+    btnBuscarRua.addEventListener('click', buscarRuaViaCep);
+    buscaRuaInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        buscarRuaViaCep();
+      }
+    });
+
+    function salvarDados() {
+      localStorage.setItem('notificacoes_reginopolis_v2', JSON.stringify(notificacoes));
+    }
+
+    function renderizar() {
+      countBadge.textContent = notificacoes.length;
+      clearAllBtn.style.display = notificacoes.length > 0 ? 'inline-block' : 'none';
+
+      // Atualiza lista compacta na tela
+      if (notificacoes.length === 0) {
+        queueList.innerHTML = '<div class="empty-msg">Nenhuma notificação adicionada ainda. Preencha os dados acima e clique em "Adicionar à Fila de Impressão".</div>';
+      } else {
+        queueList.innerHTML = '';
+        notificacoes.forEach((item, index) => {
+          const row = document.createElement('div');
+          row.className = 'queue-item';
+          row.innerHTML = `
+            <div class="queue-item-info">
+              <strong>${index + 1}. ${item.nome.toUpperCase()} — Vacinas: ${item.vacinas.toUpperCase()}</strong>
+              <small>${item.endereco ? 'End.: ' + item.endereco : 'Sem endereço informado'} • ${item.dias}</small>
+            </div>
+            <button type="button" class="btn-del-item" onclick="removerItem(${index})">Remover</button>
+          `;
+          queueList.appendChild(row);
+        });
+      }
+
+      // Atualiza área oculta de impressão (A4 Preto e Branco)
+      printArea.innerHTML = '';
+      notificacoes.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'print-card';
+        card.innerHTML = `
+          <div class="print-header">
+            <div class="print-header-left">
+              <!-- Ícone Seringa P&B de Alta Definição -->
+              <svg width="32" height="32" viewBox="0 0 64 64" fill="none">
+                <path d="M32 4L10 13V30C10 44.5 19.4 57.6 32 61C44.6 57.6 54 44.5 54 30V13L32 4Z" fill="#fff" stroke="#000" stroke-width="4"/>
+                <path d="M41 19L45 23M38 22L42 26M23 41L18 46M26 38L37 27L33 23L22 34L26 38Z" stroke="#000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div>
+                <div class="print-title">CENTRO DE SAÚDE III DE REGINÓPOLIS</div>
+                <div class="print-subtitle">AVISO IMPORTANTE • SALA DE VACINAÇÃO • SECRETARIA MUNICIPAL DE SAÚDE</div>
+              </div>
+            </div>
+            <div class="print-badge-sus">✚ SUS • VACINA</div>
+          </div>
+
+          <div class="print-patient-box">
+            <div class="print-patient-name">PACIENTE: ${item.nome.toUpperCase()}</div>
+            ${item.endereco ? `<div class="print-address">ENDEREÇO: ${item.endereco.toUpperCase()}</div>` : ''}
+          </div>
+
+          <div class="print-body">
+            Prezado(a) usuário(a), consta em nossos registros do Sistema Único de Saúde (SUS) que a caderneta de vacinação encontra-se com pendência(s) para:
+            <div><span class="vaccine-highlight">💉 ${item.vacinas.toUpperCase()}</span></div>
+            Solicitamos o comparecimento ao <strong>Centro de Saúde III de Reginópolis</strong> (Conj. Hab. Issa Salmen, 441) munido(a) de documento com foto, Cartão SUS/CPF e Carteira de Vacinação.
+            <div class="schedule-box">
+              ATENDIMENTO: ${item.dias.toUpperCase()} • HORÁRIO: ${item.horario.toUpperCase()}
+            </div>
+          </div>
+
+          <div class="print-footer">
+            <div>Data da entrega: ____/____/2026 &nbsp;&nbsp; Hora: ____:____</div>
+            <div>Assinatura / Ciência: <span class="sign-line"></span></div>
+          </div>
+        `;
+        printArea.appendChild(card);
+      });
+    }
+
+    window.removerItem = function(index) {
+      notificacoes.splice(index, 1);
+      salvarDados();
+      renderizar();
+    };
+
+    clearAllBtn.addEventListener('click', () => {
+      if (confirm('Deseja remover todas as notificações da fila?')) {
+        notificacoes = [];
+        salvarDados();
+        renderizar();
+      }
+    });
+
+    addBtn.addEventListener('click', () => {
+      const nome = nomeInput.value.trim();
+      const vacinas = vacinasInput.value.trim();
+      const endereco = enderecoCompletoInput.value.trim();
+      const horario = horarioInput.value.trim();
+      const dias = [...checkboxes].filter(cb => cb.checked).map(cb => cb.value).join(', ');
+
+      if (!nome || !vacinas || !dias || !horario) {
+        alert('Por favor, preencha o Nome do Paciente, as Vacinas em Atraso, o Horário e selecione pelo menos um dia da semana.');
+        return;
+      }
+
+      notificacoes.push({ nome, vacinas, endereco, dias, horario });
+      salvarDados();
+      renderizar();
+
+      // Limpa campos do paciente mantendo horário e dias padrão
+      nomeInput.value = '';
+      vacinasInput.value = '';
+      buscaRuaInput.value = '';
+      numeroCasaInput.value = '';
+      enderecoCompletoInput.value = '';
+      logradouroSelecionado = '';
+      bairroSelecionado = '';
+      cepSelecionado = '';
+      nomeInput.focus();
+    });
+
+    printBtn.addEventListener('click', () => {
+      if (notificacoes.length === 0) {
+        alert('Adicione pelo menos um paciente antes de imprimir.');
+        return;
+      }
+      window.print();
+    });
+
+    renderizar();
+  </script>
+</body>
+</html>
