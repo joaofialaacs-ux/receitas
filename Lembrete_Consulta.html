@@ -2,25 +2,298 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <title>Lembrete de Consulta</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lembrete de Consulta - Centro de Saúde III de Reginópolis</title>
   <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      height: 100%;
-      background: #f5f5f5;
+    /* ==========================================================================
+       ESTILOS EXCLUSIVOS DA TELA DE APRESENTAÇÃO (@media screen)
+       ========================================================================== */
+    @media screen {
+      * {
+        box-sizing: border-box;
+      }
+
+      html, body {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        background: linear-gradient(135deg, #063729 0%, #0d5c46 45%, #127a5d 100%);
+        color: #1e293b;
+        overflow-x: hidden;
+      }
+
+      /* Fundo animado com elementos de saúde flutuantes */
+      .bg-decorativo {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+
+      .bg-decorativo svg {
+        position: absolute;
+        opacity: 0.08;
+        fill: #fde047;
+        animation: flutuar 18s infinite ease-in-out;
+      }
+
+      .bg-decorativo svg:nth-child(1) { top: 8%; left: 5%; width: 110px; animation-delay: 0s; }
+      .bg-decorativo svg:nth-child(2) { top: 65%; left: 8%; width: 140px; animation-delay: 4s; }
+      .bg-decorativo svg:nth-child(3) { top: 15%; right: 6%; width: 130px; animation-delay: 2s; }
+      .bg-decorativo svg:nth-child(4) { bottom: 10%; right: 10%; width: 100px; animation-delay: 6s; }
+      .bg-decorativo svg:nth-child(5) { top: 45%; left: 48%; width: 180px; animation-delay: 8s; opacity: 0.04; }
+
+      @keyframes flutuar {
+        0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+        50% { transform: translateY(-22px) rotate(6deg) scale(1.05); }
+      }
+
+      /* Container Principal da Interface */
+      .interface-wrapper {
+        position: relative;
+        z-index: 1;
+        max-width: 1220px;
+        margin: 0 auto;
+        padding: 20px 20px 40px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        animation: surgirSuave 0.7s ease-out;
+      }
+
+      @keyframes surgirSuave {
+        from { opacity: 0; transform: translateY(15px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      /* Cabeçalho Institucional Moderno */
+      .header-unidade {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        border: 2px solid #eab308;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+        padding: 18px 28px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .header-info {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .brasao-saude {
+        width: 64px;
+        height: 64px;
+        background: linear-gradient(135deg, #059669, #047857);
+        border: 3px solid #eab308;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 6px 15px rgba(5, 150, 105, 0.35);
+        flex-shrink: 0;
+        animation: pulsarSuave 3s infinite ease-in-out;
+      }
+
+      @keyframes pulsarSuave {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.04); }
+      }
+
+      .brasao-saude svg {
+        width: 36px;
+        height: 36px;
+        fill: #ffffff;
+      }
+
+      .header-textos h1 {
+        margin: 0;
+        font-size: 22px;
+        font-weight: 800;
+        color: #064e3b;
+        letter-spacing: -0.3px;
+      }
+
+      .header-textos p {
+        margin: 4px 0 0 0;
+        font-size: 13.5px;
+        color: #475569;
+        font-weight: 500;
+      }
+
+      .badge-sus {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #ecfdf5;
+        color: #047857;
+        border: 1px solid #a7f3d0;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        margin-top: 6px;
+      }
+
+      /* Painel de Ações (Imprimir + Áudio) */
+      .header-controles {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .btn-audio {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #fefce8;
+        color: #854d0e;
+        border: 2px solid #eab308;
+        padding: 12px 18px;
+        border-radius: 14px;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        box-shadow: 0 4px 12px rgba(234, 179, 8, 0.2);
+      }
+
+      .btn-audio:hover {
+        background: #fef08a;
+        transform: translateY(-2px);
+      }
+
+      .btn-audio.tocando {
+        background: #ecfdf5;
+        color: #065f46;
+        border-color: #10b981;
+      }
+
+      .btn-imprimir-tela {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: linear-gradient(135deg, #059669 0%, #047857 100%);
+        color: #ffffff;
+        border: 2px solid #fde047;
+        padding: 13px 26px;
+        border-radius: 14px;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        box-shadow: 0 8px 20px rgba(4, 120, 87, 0.4);
+      }
+
+      .btn-imprimir-tela:hover {
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 12px 26px rgba(4, 120, 87, 0.55);
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      }
+
+      .btn-imprimir-tela:active {
+        transform: translateY(0);
+      }
+
+      /* Faixa de Destaques / Ilustrações Temáticas */
+      .faixa-ilustracoes {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 14px;
+      }
+
+      .card-info {
+        background: rgba(255, 255, 255, 0.14);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(253, 224, 71, 0.45);
+        border-radius: 16px;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: #ffffff;
+        transition: transform 0.25s ease, background 0.25s ease;
+      }
+
+      .card-info:hover {
+        transform: translateY(-3px);
+        background: rgba(255, 255, 255, 0.22);
+      }
+
+      .card-info-icone {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        background: rgba(253, 224, 71, 0.2);
+        border: 1px solid #fde047;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .card-info-icone svg {
+        width: 24px;
+        height: 24px;
+        fill: #fde047;
+      }
+
+      .card-info-texto strong {
+        display: block;
+        font-size: 14px;
+        color: #fef08a;
+      }
+
+      .card-info-texto span {
+        font-size: 12px;
+        color: #e2e8f0;
+      }
+
+      /* Moldura da Folha de Visualização na Tela */
+      .moldura-folha {
+        background: rgba(255, 255, 255, 0.18);
+        backdrop-filter: blur(8px);
+        padding: 18px;
+        border-radius: 22px;
+        border: 2px solid rgba(234, 179, 8, 0.6);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+        transition: transform 0.35s ease;
+        max-width: 100%;
+        overflow-x: auto;
+      }
+
+      .moldura-folha:hover {
+        transform: translateY(-4px);
+      }
+
+      .legenda-folha {
+        text-align: center;
+        color: #fef9c3;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 10px;
+        letter-spacing: 0.3px;
+      }
     }
-    body {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-family: Arial, sans-serif;
-    }
+
+    /* ==========================================================================
+       ESTILOS ORIGINAIS DO DOCUMENTO E DA IMPRESSÃO (100% INTACTOS)
+       ========================================================================== */
     .pagina {
-      width: 100vw;
-      height: 100vh;
-      max-width: 297mm; /* Limite do A4 Paisagem */
-      max-height: 210mm; /* Limite do A4 Paisagem */
+      width: 297mm;
+      height: 210mm;
       background: white;
       padding: 4mm; /* Margem reduzida para aproveitar mais o espaço */
       box-sizing: border-box;
@@ -28,6 +301,8 @@
       grid-template-columns: 1fr 1fr;
       grid-template-rows: 1fr 1fr 1fr; /* Força exatamente 3 linhas */
       gap: 0;
+      font-family: Arial, sans-serif;
+      color: #000;
     }
     .bloco {
       border: 1px solid #000;
@@ -108,33 +383,49 @@
       fill: #000;
       flex-shrink: 0;
     }
-    .btn-imprimir {
-      position: fixed;
-      top: 10px;
-      left: 10px;
-      padding: 10px 20px;
-      font-size: 16px;
-      cursor: pointer;
-      z-index: 1000;
-    }
+
     @page {
       size: A4 landscape;
       margin: 0;
     }
+
     @media print {
-      body { background: white; }
-      .btn-imprimir { display: none; }
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        height: 100% !important;
+        background: white !important;
+      }
+      body {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        font-family: Arial, sans-serif !important;
+      }
+      .bg-decorativo,
+      .header-unidade,
+      .faixa-ilustracoes,
+      .legenda-folha {
+        display: none !important;
+      }
+      .interface-wrapper,
+      .moldura-folha {
+        all: unset !important;
+        display: contents !important;
+      }
       .pagina { 
-        width: 297mm; 
-        height: 210mm; 
-        box-shadow: none; 
-        padding: 4mm;
+        width: 297mm !important; 
+        height: 210mm !important; 
+        box-shadow: none !important; 
+        padding: 4mm !important;
+        margin: 0 !important;
       }
     }
   </style>
 </head>
 <body>
-  <!-- Símbolos SVG reutilizáveis a preto -->
+
+  <!-- Símbolos SVG reutilizáveis a preto (Para Impressão) -->
   <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
     <defs>
       <!-- Lâmpada / lembrete -->
@@ -176,182 +467,397 @@
     </defs>
   </svg>
 
-  <button class="btn-imprimir" onclick="window.print()">Imprimir</button>
-  <div class="pagina">
-    <!-- Bloco 1 -->
-    <div class="bloco">
-      <div class="titulo">
-        <svg class="icone-titulo" viewBox="0 0 24 24"><use href="#icon-lampada"/></svg>
-        <span>LEMBRETE DE CONSULTA</span>
-      </div>
-      <div class="espaco">
-        <svg class="icone" viewBox="0 0 24 24"><use href="#icon-paciente"/></svg>
-        <span>Paciente: ___________________________________</span>
-      </div>
-      <div class="espaco">
-        <svg class="icone" viewBox="0 0 24 24"><use href="#icon-calendario"/></svg>
-        <span>Data da Consulta Médica: ____ / ____ / _________</span>
-      </div>
-      <div class="espaco">
-        <svg class="icone" viewBox="0 0 24 24"><use href="#icon-medico"/></svg>
-        <span>Médico (a):__________________________________</span>
-      </div>
-      <div class="espaco-especialidades">
-        <span class="opcao-esp"><svg class="icone-esp" viewBox="0 0 24 24"><use href="#icon-familia"/></svg>(&nbsp; &nbsp;) Saúde da Família</span>
-        <span class="opcao-esp"><svg class="icone-esp" viewBox="0 0 24 24"><use href="#icon-ginecologista"/></svg>(&nbsp; &nbsp;) Ginecologista</span>
-        <span class="opcao-esp"><svg class="icone-esp" viewBox="0 0 24 24"><use href="#icon-pediatra"/></svg>(&nbsp; &nbsp;) Pediatra</span>
-      </div>
-      <div class="espaco_obs">
-        <svg class="icone-alerta" viewBox="0 0 24 24"><use href="#icon-relogio"/></svg>
-        <span><strong><u>QUEM NÃO COMPARECER PARA A PRÉ CONSULTA ATÉ ÀS</u><br>
-        ______ : ______ H, <u>TERÁ A SUA CONSULTA CANCELADA</u></strong></span>
-      </div>
-    </div>
-    <!-- Bloco 2 -->
-    <div class="bloco">
-      <div class="titulo">
-        <svg class="icone-titulo" viewBox="0 0 24 24"><use href="#icon-lampada"/></svg>
-        <span>LEMBRETE DE CONSULTA</span>
-      </div>
-      <div class="espaco">
-        <svg class="icone" viewBox="0 0 24 24"><use href="#icon-paciente"/></svg>
-        <span>Paciente: ___________________________________</span>
-      </div>
-      <div class="espaco">
-        <svg class="icone" viewBox="0 0 24 24"><use href="#icon-calendario"/></svg>
-        <span>Data da Consulta Médica: ____ / ____ / _________</span>
-      </div>
-      <div class="espaco">
-        <svg class="icone" viewBox="0 0 24 24"><use href="#icon-medico"/></svg>
-        <span>Médico (a):__________________________________</span>
-      </div>
-      <div class="espaco-especialidades">
-        <span class="opcao-esp"><svg class="icone-esp" viewBox="0 0 24 24"><use href="#icon-familia"/></svg>(&nbsp; &nbsp;) Saúde da Família</span>
-        <span class="opcao-esp"><svg class="icone-esp" viewBox="0 0 24 24"><use href="#icon-ginecologista"/></svg>(&nbsp; &nbsp;) Ginecologista</span>
-        <span class="opcao-esp"><svg class="icone-esp" viewBox="0 0 24 24"><use href="#icon-pediatra"/></svg>(&nbsp; &nbsp;) Pediatra</span>
-      </div>
-      <div class="espaco_obs">
-        <svg class="icone-alerta" viewBox="0 0 24 24"><use href="#icon-relogio"/></svg>
-        <span><strong><u>QUEM NÃO COMPARECER PARA A PRÉ CONSULTA ATÉ ÀS</u><br>
-        ______ : ______ H, <u>TERÁ A SUA CONSULTA CANCELADA</u></strong></span>
-      </div>
-    </div>
-    <!-- Bloco 3 -->
-    <div class="bloco">
-      <div class="titulo">
-        <svg class="icone-titulo" viewBox="0 0 24 24"><use href="#icon-lampada"/></svg>
-        <span>LEMBRETE DE CONSULTA</span>
-      </div>
-      <div class="espaco">
-        <svg class="icone" viewBox="0 0 24 24"><use href="#icon-paciente"/></svg>
-        <span>Paciente: ___________________________________</span>
-      </div>
-      <div class="espaco">
-        <svg class="icone" viewBox="0 0 24 24"><use href="#icon-calendario"/></svg>
-        <span>Data da Consulta Médica: ____ / ____ / _________</span>
-      </div>
-      <div class="espaco">
-        <svg class="icone" viewBox="0 0 24 24"><use href="#icon-medico"/></svg>
-        <span>Médico (a):__________________________________</span>
-      </div>
-      <div class="espaco-especialidades">
-        <span class="opcao-esp"><svg class="icone-esp" viewBox="0 0 24 24"><use href="#icon-familia"/></svg>(&nbsp; &nbsp;) Saúde da Família</span>
-        <span class="opcao-esp"><svg class="icone-esp" viewBox="0 0 24 24"><use href="#icon-ginecologista"/></svg>(&nbsp; &nbsp;) Ginecologista</span>
-        <span class="opcao-esp"><svg class="icone-esp" viewBox="0 0 24 24"><use href="#icon-pediatra"/></svg>(&nbsp; &nbsp;) Pediatra</span>
-      </div>
-      <div class="espaco_obs">
-        <svg class="icone-alerta" viewBox="0 0 24 24"><use href="#icon-relogio"/></svg>
-        <span><strong><u>QUEM NÃO COMPARECER PARA A PRÉ CONSULTA ATÉ ÀS</u><br>
-        ______ : ______ H, <u>TERÁ A SUA CONSULTA CANCELADA</u></strong></span>
-      </div>
-    </div>
-    <!-- Bloco 4 -->
-    <div class="bloco">
-      <div class="titulo">
-        <svg class="icone-titulo" viewBox="0 0 24 24"><use href="#icon-lampada"/></svg>
-        <span>LEMBRETE DE CONSULTA</span>
-      </div>
-      <div class="espaco">
-        <svg class="icone" viewBox="0 0 24 24"><use href="#icon-paciente"/></svg>
-        <span>Paciente: ___________________________________</span>
-      </div>
-      <div class="espaco">
-        <svg class="icone" viewBox="0 0 24 24"><use href="#icon-calendario"/></svg>
-        <span>Data da Consulta Médica: ____ / ____ / _________</span>
-      </div>
-      <div class="espaco">
-        <svg class="icone" viewBox="0 0 24 24"><use href="#icon-medico"/></svg>
-        <span>Médico (a):__________________________________</span>
-      </div>
-      <div class="espaco-especialidades">
-        <span class="opcao-esp"><svg class="icone-esp" viewBox="0 0 24 24"><use href="#icon-familia"/></svg>(&nbsp; &nbsp;) Saúde da Família</span>
-        <span class="opcao-esp"><svg class="icone-esp" viewBox="0 0 24 24"><use href="#icon-ginecologista"/></svg>(&nbsp; &nbsp;) Ginecologista</span>
-        <span class="opcao-esp"><svg class="icone-esp" viewBox="0 0 24 24"><use href="#icon-pediatra"/></svg>(&nbsp; &nbsp;) Pediatra</span>
-      </div>
-      <div class="espaco_obs">
-        <svg class="icone-alerta" viewBox="0 0 24 24"><use href="#icon-relogio"/></svg>
-        <span><strong><u>QUEM NÃO COMPARECER PARA A PRÉ CONSULTA ATÉ ÀS</u><br>
-        ______ : ______ H, <u>TERÁ A SUA CONSULTA CANCELADA</u></strong></span>
-      </div>
-    </div>
-    <!-- Bloco 5 -->
-    <div class="bloco">
-      <div class="titulo">
-        <svg class="icone-titulo" viewBox="0 0 24 24"><use href="#icon-lampada"/></svg>
-        <span>LEMBRETE DE CONSULTA</span>
-      </div>
-      <div class="espaco">
-        <svg class="icone" viewBox="0 0 24 24"><use href="#icon-paciente"/></svg>
-        <span>Paciente: ___________________________________</span>
-      </div>
-      <div class="espaco">
-        <svg class="icone" viewBox="0 0 24 24"><use href="#icon-calendario"/></svg>
-        <span>Data da Consulta Médica: ____ / ____ / _________</span>
-      </div>
-      <div class="espaco">
-        <svg class="icone" viewBox="0 0 24 24"><use href="#icon-medico"/></svg>
-        <span>Médico (a):__________________________________</span>
-      </div>
-      <div class="espaco-especialidades">
-        <span class="opcao-esp"><svg class="icone-esp" viewBox="0 0 24 24"><use href="#icon-familia"/></svg>(&nbsp; &nbsp;) Saúde da Família</span>
-        <span class="opcao-esp"><svg class="icone-esp" viewBox="0 0 24 24"><use href="#icon-ginecologista"/></svg>(&nbsp; &nbsp;) Ginecologista</span>
-        <span class="opcao-esp"><svg class="icone-esp" viewBox="0 0 24 24"><use href="#icon-pediatra"/></svg>(&nbsp; &nbsp;) Pediatra</span>
-      </div>
-      <div class="espaco_obs">
-        <svg class="icone-alerta" viewBox="0 0 24 24"><use href="#icon-relogio"/></svg>
-        <span><strong><u>QUEM NÃO COMPARECER PARA A PRÉ CONSULTA ATÉ ÀS</u><br>
-        ______ : ______ H, <u>TERÁ A SUA CONSULTA CANCELADA</u></strong></span>
-      </div>
-    </div>
-    <!-- Bloco 6 -->
-    <div class="bloco">
-      <div class="titulo">
-        <svg class="icone-titulo" viewBox="0 0 24 24"><use href="#icon-lampada"/></svg>
-        <span>LEMBRETE DE CONSULTA</span>
-      </div>
-      <div class="espaco">
-        <svg class="icone" viewBox="0 0 24 24"><use href="#icon-paciente"/></svg>
-        <span>Paciente: ___________________________________</span>
-      </div>
-      <div class="espaco">
-        <svg class="icone" viewBox="0 0 24 24"><use href="#icon-calendario"/></svg>
-        <span>Data da Consulta Médica: ____ / ____ / _________</span>
-      </div>
-      <div class="espaco">
-        <svg class="icone" viewBox="0 0 24 24"><use href="#icon-medico"/></svg>
-        <span>Médico (a):__________________________________</span>
-      </div>
-      <div class="espaco-especialidades">
-        <span class="opcao-esp"><svg class="icone-esp" viewBox="0 0 24 24"><use href="#icon-familia"/></svg>(&nbsp; &nbsp;) Saúde da Família</span>
-        <span class="opcao-esp"><svg class="icone-esp" viewBox="0 0 24 24"><use href="#icon-ginecologista"/></svg>(&nbsp; &nbsp;) Ginecologista</span>
-        <span class="opcao-esp"><svg class="icone-esp" viewBox="0 0 24 24"><use href="#icon-pediatra"/></svg>(&nbsp; &nbsp;) Pediatra</span>
-      </div>
-      <div class="espaco_obs">
-        <svg class="icone-alerta" viewBox="0 0 24 24"><use href="#icon-relogio"/></svg>
-        <span><strong><u>QUEM NÃO COMPARECER PARA A PRÉ CONSULTA ATÉ ÀS</u><br>
-        ______ : ______ H, <u>TERÁ A SUA CONSULTA CANCELADA</u></strong></span>
-      </div>
-    </div>
+  <!-- Fundo Decorativo Animado (Apenas na Tela) -->
+  <div class="bg-decorativo" aria-hidden="true">
+    <!-- Cruz Médica -->
+    <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+    <!-- Coração Saúde -->
+    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+    <!-- Estetoscópio / Atendimento -->
+    <svg viewBox="0 0 24 24"><path d="M19 8c-1.1 0-2 .9-2 2 0 .74.4 1.38 1 1.72v.78c0 2.48-2.02 4.5-4.5 4.5S9 14.98 9 12.5v-1.68C10.72 10.36 12 8.83 12 7V3h-2v4c0 1.1-.9 2-2 2s-2-.9-2-2V3H4v4c0 1.83 1.28 3.36 3 3.82v1.68C7 16.09 9.91 19 13.5 19s6.5-2.91 6.5-6.5v-.78c.6-.34 1-.98 1-1.72 0-1.1-.9-2-2-2z"/></svg>
+    <!-- Calendário -->
+    <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10z"/></svg>
+    <!-- Cruz Central Grande -->
+    <svg viewBox="0 0 24 24"><path d="M10.5 2h3v8.5H22v3h-8.5V22h-3v-8.5H2v-3h8.5V2z"/></svg>
   </div>
+
+  <!-- Wrapper Visual da Tela -->
+  <div class="interface-wrapper">
+
+    <!-- Cabeçalho Institucional do Centro de Saúde -->
+    <header class="header-unidade">
+      <div class="header-info">
+        <div class="brasao-saude">
+          <svg viewBox="0 0 24 24">
+            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/>
+          </svg>
+        </div>
+        <div class="header-textos">
+          <h1>Centro de Saúde III de Reginópolis</h1>
+          <p>Conjunto Habitacional Issa Salmen, 441 • Reginópolis/SP • Tel: (14) 3589-9100</p>
+          <span class="badge-sus">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            Sistema Único de Saúde (SUS) — Agendamento e Recepção
+          </span>
+        </div>
+      </div>
+
+      <div class="header-controles">
+        <button type="button" id="btnAudio" class="btn-audio" onclick="alternarMusica()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" id="iconeAudio">
+            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+          </svg>
+          <span id="textoAudio">Ativar Som Ambiente</span>
+        </button>
+
+        <button type="button" class="btn-imprimir-tela" onclick="window.print()">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/>
+          </svg>
+          Imprimir Lembretes (A4 Paisagem)
+        </button>
+      </div>
+    </header>
+
+    <!-- Cards Temáticos de Saúde -->
+    <section class="faixa-ilustracoes" aria-label="Informações do formulário">
+      <div class="card-info">
+        <div class="card-info-icone">
+          <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+        </div>
+        <div class="card-info-texto">
+          <strong>Atenção Básica e Especialidades</strong>
+          <span>Saúde da Família, Ginecologia e Pediatria</span>
+        </div>
+      </div>
+
+      <div class="card-info">
+        <div class="card-info-icone">
+          <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+        </div>
+        <div class="card-info-texto">
+          <strong>6 Comprovantes por Folha</strong>
+          <span>Layout otimizado para corte rápido na recepção</span>
+        </div>
+      </div>
+
+      <div class="card-info">
+        <div class="card-info-icone">
+          <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+        </div>
+        <div class="card-info-texto">
+          <strong>Orientação de Pré-Consulta</strong>
+          <span>Aviso destacado de pontualidade ao paciente</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pré-visualização da Folha Original -->
+    <div class="moldura-folha">
+      <div class="legenda-folha">📄 Visualização Exata de Impressão — Papel A4 Orientação Paisagem (6 Lembretes)</div>
+
+      <div class="pagina">
+        <!-- Bloco 1 -->
+        <div class="bloco">
+          <div class="titulo">
+            <svg class="icone-titulo" viewBox="0 0 24 24"><use href="#icon-lampada"/></svg>
+            <span>LEMBRETE DE CONSULTA</span>
+          </div>
+          <div class="espaco">
+            <svg class="icone" viewBox="0 0 24 24"><use href="#icon-paciente"/></svg>
+            <span>Paciente: ___________________________________</span>
+          </div>
+          <div class="espaco">
+            <svg class="icone" viewBox="0 0 24 24"><use href="#icon-calendario"/></svg>
+            <span>Data da Consulta Médica: ____ / ____ / _________</span>
+          </div>
+          <div class="espaco">
+            <svg class="icone" viewBox="0 0 24 24"><use href="#icon-medico"/></svg>
+            <span>Médico (a):__________________________________</span>
+          </div>
+          <div class="espaco-especialidades">
+            <span class="opcao-esp"><svg class="icone-esp" viewBox="0 0 24 24"><use href="#icon-familia"/></svg>(&nbsp; &nbsp;) Saúde da Família</span>
+            <span class="opcao-esp"><svg class="icone-esp" viewBox="0 0 24 24"><use href="#icon-ginecologista"/></svg>(&nbsp; &nbsp;) Ginecologista</span>
+            <span class="opcao-esp"><svg class="icone-esp" viewBox="0 0 24 24"><use href="#icon-pediatra"/></svg>(&nbsp; &nbsp;) Pediatra</span>
+          </div>
+          <div class="espaco_obs">
+            <svg class="icone-alerta" viewBox="0 0 24 24"><use href="#icon-relogio"/></svg>
+            <span><strong><u>QUEM NÃO COMPARECER PARA A PRÉ CONSULTA ATÉ ÀS</u><br>
+            ______ : ______ H, <u>TERÁ A SUA CONSULTA CANCELADA</u></strong></span>
+          </div>
+        </div>
+        <!-- Bloco 2 -->
+        <div class="bloco">
+          <div class="titulo">
+            <svg class="icone-titulo" viewBox="0 0 24 24"><use href="#icon-lampada"/></svg>
+            <span>LEMBRETE DE CONSULTA</span>
+          </div>
+          <div class="espaco">
+            <svg class="icone" viewBox="0 0 24 24"><use href="#icon-paciente"/></svg>
+            <span>Paciente: ___________________________________</span>
+          </div>
+          <div class="espaco">
+            <svg class="icone" viewBox="0 0 24 24"><use href="#icon-calendario"/></svg>
+            <span>Data da Consulta Médica: ____ / ____ / _________</span>
+          </div>
+          <div class="espaco">
+            <svg class="icone" viewBox="0 0 24 24"><use href="#icon-medico"/></svg>
+            <span>Médico (a):__________________________________</span>
+          </div>
+          <div class="espaco-especialidades">
+            <span class="opcao-esp"><svg class="icone-esp" viewBox="0 0 24 24"><use href="#icon-familia"/></svg>(&nbsp; &nbsp;) Saúde da Família</span>
+            <span class="opcao-esp"><svg class="icone-esp" viewBox="0 0 24 24"><use href="#icon-ginecologista"/></svg>(&nbsp; &nbsp;) Ginecologista</span>
+            <span class="opcao-esp"><svg class="icone-esp" viewBox="0 0 24 24"><use href="#icon-pediatra"/></svg>(&nbsp; &nbsp;) Pediatra</span>
+          </div>
+          <div class="espaco_obs">
+            <svg class="icone-alerta" viewBox="0 0 24 24"><use href="#icon-relogio"/></svg>
+            <span><strong><u>QUEM NÃO COMPARECER PARA A PRÉ CONSULTA ATÉ ÀS</u><br>
+            ______ : ______ H, <u>TERÁ A SUA CONSULTA CANCELADA</u></strong></span>
+          </div>
+        </div>
+        <!-- Bloco 3 -->
+        <div class="bloco">
+          <div class="titulo">
+            <svg class="icone-titulo" viewBox="0 0 24 24"><use href="#icon-lampada"/></svg>
+            <span>LEMBRETE DE CONSULTA</span>
+          </div>
+          <div class="espaco">
+            <svg class="icone" viewBox="0 0 24 24"><use href="#icon-paciente"/></svg>
+            <span>Paciente: ___________________________________</span>
+          </div>
+          <div class="espaco">
+            <svg class="icone" viewBox="0 0 24 24"><use href="#icon-calendario"/></svg>
+            <span>Data da Consulta Médica: ____ / ____ / _________</span>
+          </div>
+          <div class="espaco">
+            <svg class="icone" viewBox="0 0 24 24"><use href="#icon-medico"/></svg>
+            <span>Médico (a):__________________________________</span>
+          </div>
+          <div class="espaco-especialidades">
+            <span class="opcao-esp"><svg class="icone-esp" viewBox="0 0 24 24"><use href="#icon-familia"/></svg>(&nbsp; &nbsp;) Saúde da Família</span>
+            <span class="opcao-esp"><svg class="icone-esp" viewBox="0 0 24 24"><use href="#icon-ginecologista"/></svg>(&nbsp; &nbsp;) Ginecologista</span>
+            <span class="opcao-esp"><svg class="icone-esp" viewBox="0 0 24 24"><use href="#icon-pediatra"/></svg>(&nbsp; &nbsp;) Pediatra</span>
+          </div>
+          <div class="espaco_obs">
+            <svg class="icone-alerta" viewBox="0 0 24 24"><use href="#icon-relogio"/></svg>
+            <span><strong><u>QUEM NÃO COMPARECER PARA A PRÉ CONSULTA ATÉ ÀS</u><br>
+            ______ : ______ H, <u>TERÁ A SUA CONSULTA CANCELADA</u></strong></span>
+          </div>
+        </div>
+        <!-- Bloco 4 -->
+        <div class="bloco">
+          <div class="titulo">
+            <svg class="icone-titulo" viewBox="0 0 24 24"><use href="#icon-lampada"/></svg>
+            <span>LEMBRETE DE CONSULTA</span>
+          </div>
+          <div class="espaco">
+            <svg class="icone" viewBox="0 0 24 24"><use href="#icon-paciente"/></svg>
+            <span>Paciente: ___________________________________</span>
+          </div>
+          <div class="espaco">
+            <svg class="icone" viewBox="0 0 24 24"><use href="#icon-calendario"/></svg>
+            <span>Data da Consulta Médica: ____ / ____ / _________</span>
+          </div>
+          <div class="espaco">
+            <svg class="icone" viewBox="0 0 24 24"><use href="#icon-medico"/></svg>
+            <span>Médico (a):__________________________________</span>
+          </div>
+          <div class="espaco-especialidades">
+            <span class="opcao-esp"><svg class="icone-esp" viewBox="0 0 24 24"><use href="#icon-familia"/></svg>(&nbsp; &nbsp;) Saúde da Família</span>
+            <span class="opcao-esp"><svg class="icone-esp" viewBox="0 0 24 24"><use href="#icon-ginecologista"/></svg>(&nbsp; &nbsp;) Ginecologista</span>
+            <span class="opcao-esp"><svg class="icone-esp" viewBox="0 0 24 24"><use href="#icon-pediatra"/></svg>(&nbsp; &nbsp;) Pediatra</span>
+          </div>
+          <div class="espaco_obs">
+            <svg class="icone-alerta" viewBox="0 0 24 24"><use href="#icon-relogio"/></svg>
+            <span><strong><u>QUEM NÃO COMPARECER PARA A PRÉ CONSULTA ATÉ ÀS</u><br>
+            ______ : ______ H, <u>TERÁ A SUA CONSULTA CANCELADA</u></strong></span>
+          </div>
+        </div>
+        <!-- Bloco 5 -->
+        <div class="bloco">
+          <div class="titulo">
+            <svg class="icone-titulo" viewBox="0 0 24 24"><use href="#icon-lampada"/></svg>
+            <span>LEMBRETE DE CONSULTA</span>
+          </div>
+          <div class="espaco">
+            <svg class="icone" viewBox="0 0 24 24"><use href="#icon-paciente"/></svg>
+            <span>Paciente: ___________________________________</span>
+          </div>
+          <div class="espaco">
+            <svg class="icone" viewBox="0 0 24 24"><use href="#icon-calendario"/></svg>
+            <span>Data da Consulta Médica: ____ / ____ / _________</span>
+          </div>
+          <div class="espaco">
+            <svg class="icone" viewBox="0 0 24 24"><use href="#icon-medico"/></svg>
+            <span>Médico (a):__________________________________</span>
+          </div>
+          <div class="espaco-especialidades">
+            <span class="opcao-esp"><svg class="icone-esp" viewBox="0 0 24 24"><use href="#icon-familia"/></svg>(&nbsp; &nbsp;) Saúde da Família</span>
+            <span class="opcao-esp"><svg class="icone-esp" viewBox="0 0 24 24"><use href="#icon-ginecologista"/></svg>(&nbsp; &nbsp;) Ginecologista</span>
+            <span class="opcao-esp"><svg class="icone-esp" viewBox="0 0 24 24"><use href="#icon-pediatra"/></svg>(&nbsp; &nbsp;) Pediatra</span>
+          </div>
+          <div class="espaco_obs">
+            <svg class="icone-alerta" viewBox="0 0 24 24"><use href="#icon-relogio"/></svg>
+            <span><strong><u>QUEM NÃO COMPARECER PARA A PRÉ CONSULTA ATÉ ÀS</u><br>
+            ______ : ______ H, <u>TERÁ A SUA CONSULTA CANCELADA</u></strong></span>
+          </div>
+        </div>
+        <!-- Bloco 6 -->
+        <div class="bloco">
+          <div class="titulo">
+            <svg class="icone-titulo" viewBox="0 0 24 24"><use href="#icon-lampada"/></svg>
+            <span>LEMBRETE DE CONSULTA</span>
+          </div>
+          <div class="espaco">
+            <svg class="icone" viewBox="0 0 24 24"><use href="#icon-paciente"/></svg>
+            <span>Paciente: ___________________________________</span>
+          </div>
+          <div class="espaco">
+            <svg class="icone" viewBox="0 0 24 24"><use href="#icon-calendario"/></svg>
+            <span>Data da Consulta Médica: ____ / ____ / _________</span>
+          </div>
+          <div class="espaco">
+            <svg class="icone" viewBox="0 0 24 24"><use href="#icon-medico"/></svg>
+            <span>Médico (a):__________________________________</span>
+          </div>
+          <div class="espaco-especialidades">
+            <span class="opcao-esp"><svg class="icone-esp" viewBox="0 0 24 24"><use href="#icon-familia"/></svg>(&nbsp; &nbsp;) Saúde da Família</span>
+            <span class="opcao-esp"><svg class="icone-esp" viewBox="0 0 24 24"><use href="#icon-ginecologista"/></svg>(&nbsp; &nbsp;) Ginecologista</span>
+            <span class="opcao-esp"><svg class="icone-esp" viewBox="0 0 24 24"><use href="#icon-pediatra"/></svg>(&nbsp; &nbsp;) Pediatra</span>
+          </div>
+          <div class="espaco_obs">
+            <svg class="icone-alerta" viewBox="0 0 24 24"><use href="#icon-relogio"/></svg>
+            <span><strong><u>QUEM NÃO COMPARECER PARA A PRÉ CONSULTA ATÉ ÀS</u><br>
+            ______ : ______ H, <u>TERÁ A SUA CONSULTA CANCELADA</u></strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Sintetizador de Música Ambiente Relaxante (Sem links externos) -->
+  <script>
+    let audioCtx = null;
+    let musicaAtiva = false;
+    let intervaloNotas = null;
+    let passoAtual = 0;
+
+    // Acordes suaves estilo sala de espera/clínica (Dó Maior 9, Lá Menor 7, Fá Maior 7, Sol 6)
+    const sequenciaNotas = [
+      261.63, 329.63, 392.00, 493.88, 587.33, // Cmaj9
+      220.00, 261.63, 329.63, 392.00, 493.88, // Am9
+      174.61, 220.00, 261.63, 329.63, 392.00, // Fmaj9
+      196.00, 246.94, 293.66, 329.63, 392.00  // G6
+    ];
+
+    function tocarNotaSuave(frequencia) {
+      if (!audioCtx || !musicaAtiva) return;
+
+      const agora = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const ganho = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(frequencia, agora);
+
+      // Envelope suave (fade-in e fade-out longo)
+      ganho.gain.setValueAtTime(0.0001, agora);
+      ganho.gain.exponentialRampToValueAtTime(0.035, agora + 0.6);
+      ganho.gain.exponentialRampToValueAtTime(0.0001, agora + 3.2);
+
+      osc.connect(ganho);
+      ganho.connect(audioCtx.destination);
+
+      osc.start(agora);
+      osc.stop(agora + 3.3);
+    }
+
+    function iniciarMusica() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      if (musicaAtiva) return;
+
+      musicaAtiva = true;
+      atualizarBotaoAudio();
+
+      tocarNotaSuave(sequenciaNotas[passoAtual % sequenciaNotas.length]);
+      passoAtual++;
+
+      intervaloNotas = setInterval(() => {
+        if (musicaAtiva) {
+          tocarNotaSuave(sequenciaNotas[passoAtual % sequenciaNotas.length]);
+          passoAtual++;
+        }
+      }, 1400);
+    }
+
+    function pararMusica() {
+      musicaAtiva = false;
+      if (intervaloNotas) {
+        clearInterval(intervaloNotas);
+        intervaloNotas = null;
+      }
+      atualizarBotaoAudio();
+    }
+
+    function alternarMusica() {
+      if (musicaAtiva) {
+        pararMusica();
+      } else {
+        iniciarMusica();
+      }
+    }
+
+    function atualizarBotaoAudio() {
+      const btn = document.getElementById('btnAudio');
+      const texto = document.getElementById('textoAudio');
+      const icone = document.getElementById('iconeAudio');
+
+      if (musicaAtiva) {
+        btn.classList.add('tocando');
+        texto.textContent = 'Som Ambiente: Ligado';
+        icone.innerHTML = '<path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>';
+      } else {
+        btn.classList.remove('tocando');
+        texto.textContent = 'Som Ambiente: Desligado';
+        icone.innerHTML = '<path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>';
+      }
+    }
+
+    // Inicia automaticamente assim que houver a primeira interação na página (regra dos navegadores)
+    function desbloquearAudioNoPrimeiroToque() {
+      if (!musicaAtiva) {
+        iniciarMusica();
+      }
+      document.removeEventListener('click', desbloquearAudioNoPrimeiroToque);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      // Tenta iniciar direto; se o navegador bloquear autoplay, ativa no primeiro clique
+      try {
+        iniciarMusica();
+        if (audioCtx && audioCtx.state === 'suspended') {
+          musicaAtiva = false;
+          atualizarBotaoAudio();
+          document.addEventListener('click', desbloquearAudioNoPrimeiroToque);
+        }
+      } catch (e) {
+        document.addEventListener('click', desbloquearAudioNoPrimeiroToque);
+      }
+    });
+
+    // Pausa o som durante a janela de impressão
+    window.addEventListener('beforeprint', () => {
+      if (musicaAtiva && audioCtx) audioCtx.suspend();
+    });
+    window.addEventListener('afterprint', () => {
+      if (musicaAtiva && audioCtx) audioCtx.resume();
+    });
+  </script>
 </body>
 </html>
