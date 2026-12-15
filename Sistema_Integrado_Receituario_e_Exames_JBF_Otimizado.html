@@ -3267,8 +3267,8 @@ button:disabled {
 
 <body>
 
-<!-- Pré-carregamento oculto dos brasões para impressão imediata -->
-<div style="display:none;" aria-hidden="true">
+<!-- Pré-carregamento real dos brasões para impressão imediata -->
+<div style="position:fixed; width:0; height:0; overflow:hidden; opacity:0; pointer-events:none;" aria-hidden="true">
   <img src="brasao.png" alt="">
   <img src="brasao_sao_paulo.png" alt="">
 </div>
@@ -6566,7 +6566,7 @@ async function gerarDeclaracaoEntrega() {
   document.body.classList.remove('imprimindo-exame');
   document.getElementById('printArea').innerHTML = htmlDeclaracao;
   fecharModalDeclaracao();
-  window.print();
+  imprimirAposImagens();
 }
 
 /* =========================================
@@ -6858,7 +6858,7 @@ function imprimirEmBranco() {
       </div>`;
   }
 
-  window.print();
+  imprimirAposImagens();
 }
 
 /* =========================================
@@ -6979,7 +6979,7 @@ async function imprimir(){
         </div>
       </div>`;
 
-    window.print();
+    imprimirAposImagens();
     return;
   }
 
@@ -7158,7 +7158,7 @@ async function imprimir(){
       </div>`;
     }
   }
-  window.print();
+  imprimirAposImagens();
 }
 
 /* =====================================================================
@@ -7736,7 +7736,7 @@ async function imprimirSolicitacaoExame() {
     `;
   });
 
-  window.print();
+  imprimirAposImagens();
 }
 
 /* =========================================
