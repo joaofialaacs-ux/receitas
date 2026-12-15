@@ -3608,7 +3608,7 @@ button:disabled {
               id="cns"
               placeholder="000.0000.0000.0000"
               maxlength="18"
-              oninput="mascaraCNS(this); verificarCamposFaltantesExame(); salvarPacienteDebounced();"
+              oninput="mascaraCNS(this); verificarCamposFaltantesExame();"
             >
           </div>
         </div>
@@ -3629,7 +3629,7 @@ button:disabled {
                 <circle cx="9" cy="7" r="4"/>
               </svg>
             </span>
-            <select id="sexo" onchange="this.classList.remove('campo-invalido'); verificarCamposFaltantesExame(); salvarPacienteDebounced();">
+            <select id="sexo" onchange="this.classList.remove('campo-invalido'); verificarCamposFaltantesExame();">
               <option value="">Selecione...</option>
               <option value="FEMININO">FEMININO</option>
               <option value="MASCULINO">MASCULINO</option>
@@ -3657,7 +3657,7 @@ button:disabled {
             <input
               type="date"
               id="nascimento"
-              onchange="verificarCamposFaltantesExame(); salvarPacienteDebounced();"
+              onchange="verificarCamposFaltantesExame();"
             >
           </div>
         </div>
@@ -3679,7 +3679,7 @@ button:disabled {
             <input
               id="mae"
               placeholder="Nome completo da mãe"
-              oninput="verificarCamposFaltantesExame(); salvarPacienteDebounced();"
+              oninput="verificarCamposFaltantesExame();"
               onblur="this.value = capitalizarTexto(this.value);"
             >
           </div>
@@ -5160,14 +5160,6 @@ function obterPacienteAtual(){
   return obterPacientes().find(p => (p.nome || '').toLowerCase() === nome);
 }
 
-let _timerDebounceSalvar = null;
-function salvarPacienteDebounced() {
-  clearTimeout(_timerDebounceSalvar);
-  _timerDebounceSalvar = setTimeout(() => {
-    salvarPaciente(false);
-  }, 600);
-}
-
 function chaveComponentesManipulados(listaComponentes) {
   return (listaComponentes || [])
     .map(c => c.trim().toLowerCase())
@@ -5735,7 +5727,6 @@ async function buscarRua(input){
           cep: item.cep || ''
         };
         atualizarEndereco();
-        salvarPacienteDebounced();
         box.innerHTML = '';
         const campoNumero = document.getElementById('numero');
         campoNumero.focus();
@@ -7749,26 +7740,15 @@ document.addEventListener('blur', function(e) {
   if (el.id === 'paciente' || el.id === 'buscaRua' || el.id === 'mae') {
     el.value = capitalizarTexto(el.value);
     if (el.id === 'buscaRua') atualizarEndereco();
-    if (el.id !== 'paciente') {
-      salvarPacienteDebounced();
-    }
   }
 }, true);
 
-document.getElementById('numero').addEventListener('input', () => {
-  atualizarEndereco();
-  salvarPacienteDebounced();
-});
-document.getElementById('uf').addEventListener('change', () => {
-  atualizarEndereco();
-  salvarPacienteDebounced();
-});
+document.getElementById('numero').addEventListener('input', atualizarEndereco);
+document.getElementById('uf').addEventListener('change', atualizarEndereco);
 document.getElementById('paciente').addEventListener('input', () => {
   atualizarBotaoMedicamentos();
   verificarCamposFaltantesExame();
 });
-document.getElementById('rg').addEventListener('input', salvarPacienteDebounced);
-document.getElementById('telefone').addEventListener('input', salvarPacienteDebounced);
 
 document.addEventListener('click', function(e){
   if(!e.target.closest('.auto-wrapper')){
