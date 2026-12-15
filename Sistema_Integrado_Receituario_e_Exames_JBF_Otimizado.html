@@ -117,6 +117,36 @@
   --panel-divider: #dcfce7;
 }
 
+[data-tema="verde-escuro"] {
+  --theme-grad: linear-gradient(90deg, #064e3b, #065f46, #047857);
+  --theme-diag: linear-gradient(135deg, #022c22 0%, #064e3b 50%, #065f46 100%);
+  --theme-soft: rgba(6, 78, 59, 0.10);
+  --theme-title-grad: linear-gradient(90deg, #022c22, #047857);
+  --theme-bg-radial: radial-gradient(at 50% 0%, rgba(6, 78, 59, 0.13) 0px, transparent 55%);
+  --brand: #065f46;
+  --brand-hover: #064e3b;
+  --brand-soft: #ecfdf5;
+  --brand-border: #a7f3d0;
+  --panel-border: #065f46;
+  --panel-glow: rgba(6, 95, 70, 0.16);
+  --panel-divider: #d1fae5;
+}
+
+[data-tema="amarelo-escuro"] {
+  --theme-grad: linear-gradient(90deg, #854d0e, #a16207, #ca8a04);
+  --theme-diag: linear-gradient(135deg, #713f12 0%, #854d0e 50%, #a16207 100%);
+  --theme-soft: rgba(161, 98, 7, 0.10);
+  --theme-title-grad: linear-gradient(90deg, #713f12, #ca8a04);
+  --theme-bg-radial: radial-gradient(at 50% 0%, rgba(161, 98, 7, 0.13) 0px, transparent 55%);
+  --brand: #854d0e;
+  --brand-hover: #713f12;
+  --brand-soft: #fefce8;
+  --brand-border: #fde047;
+  --panel-border: #a16207;
+  --panel-glow: rgba(161, 98, 7, 0.16);
+  --panel-divider: #fef08a;
+}
+
 [data-tema="vermelho"] {
   --theme-grad: linear-gradient(90deg, #dc2626, #ef4444, #e11d48);
   --theme-diag: linear-gradient(135deg, #b91c1c 0%, #dc2626 50%, #e11d48 100%);
@@ -559,6 +589,8 @@ body {
 .btn-cor-tema[data-cor="cinza-escuro"] { background: #334155; }
 .btn-cor-tema[data-cor="roxo"] { background: #7c3aed; }
 .btn-cor-tema[data-cor="preto"] { background: #000000; }
+.btn-cor-tema[data-cor="verde-escuro"] { background: #064e3b; }
+.btn-cor-tema[data-cor="amarelo-escuro"] { background: #a16207; }
 
 /* BARRA DE USUÁRIO LOGADO (ACS) + BOTÃO SAIR */
 .usuario-logado-bar {
@@ -3451,6 +3483,8 @@ button:disabled {
         <button type="button" class="btn-cor-tema" data-cor="cinza-escuro" title="Cinza Escuro" onclick="mudarTemaCor('cinza-escuro')"></button>
         <button type="button" class="btn-cor-tema" data-cor="roxo" title="Roxo" onclick="mudarTemaCor('roxo')"></button>
         <button type="button" class="btn-cor-tema" data-cor="preto" title="Preto (Fundo Escuro / Texto Branco)" onclick="mudarTemaCor('preto')"></button>
+		<button type="button" class="btn-cor-tema" data-cor="verde-escuro" title="Verde Escuro" onclick="mudarTemaCor('verde-escuro')"></button>
+		<button type="button" class="btn-cor-tema" data-cor="amarelo-escuro" title="Amarelo Escuro" onclick="mudarTemaCor('amarelo-escuro')"></button>
       </div>
     </div>
 
@@ -4465,6 +4499,8 @@ const TEMAS_DISPONIVEIS = [
   'azul-claro',
   'azul-escuro',
   'verde',
+  'verde-escuro',
+  'amarelo-escuro',
   'vermelho',
   'rosa',
   'marrom',
