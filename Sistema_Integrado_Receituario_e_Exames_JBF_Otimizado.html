@@ -3306,6 +3306,214 @@ button:disabled {
     break-after: auto;
   }
 }
+
+/* =========================================
+   CABEÇALHO COLORIDO NOS PAINÉIS E MODAIS
+========================================= */
+.painel-card {
+  overflow: hidden !important;
+}
+
+.painel-card .cabecalho-form,
+.painel-card .prescricao-topbar {
+  background: var(--theme-diag);
+  background-size: 200% 200%;
+  animation: rainbowFlow 6s ease infinite;
+  margin: -20px -20px 16px -20px;
+  padding: 13px 20px;
+  border-bottom: none;
+  color: #ffffff;
+}
+
+.painel-paciente-sticky .cabecalho-form {
+  margin: -12px -15px 10px -15px;
+  padding: 10px 15px;
+}
+
+.painel-card .cabecalho-form h3,
+.painel-card .prescricao-titulo-grupo h3 {
+  color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.painel-card .icone-cabecalho-badge {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+}
+
+.painel-card .section-tag {
+  background: rgba(0, 0, 0, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  animation: none;
+}
+
+.painel-card .btn-remover-paciente {
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--danger);
+  border-color: transparent;
+}
+
+.painel-card .btn-remover-paciente:hover {
+  background: #ffffff;
+  color: var(--danger-hover);
+}
+
+.painel-card .abas-container,
+.painel-card .opcao-tipo-prescricao {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.painel-prescricao-animado::before {
+  display: none !important;
+}
+
+/* Cabeçalho colorido nos Modais */
+.modal-content {
+  overflow-x: hidden;
+}
+
+.modal-header {
+  background: var(--theme-diag);
+  background-size: 200% 200%;
+  animation: rainbowFlow 6s ease infinite;
+  margin: -26px -26px 18px -26px;
+  padding: 16px 24px;
+  border-bottom: none;
+  border-radius: 17px 17px 0 0;
+  color: #ffffff;
+}
+
+.modal-header h2 {
+  color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.modal-header .modal-header-titulo > div > div {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.modal-header .cabecalho-med-ilustracao {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: none;
+}
+
+.modal-header .modal-close-x {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+}
+
+.modal-header .modal-close-x:hover {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #ffffff;
+}
+
+/* Botão único e Painel Completo de Criação de Receita */
+.btn-abrir-receita-painel {
+  background: var(--theme-diag);
+  background-size: 200% 200%;
+  animation: rainbowFlow 6s ease infinite;
+  color: #ffffff !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 800;
+  border-radius: 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 3px 10px var(--panel-glow);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.btn-abrir-receita-painel:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px var(--panel-glow);
+}
+
+.painel-receita-topbar-controles {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--panel-divider);
+}
+
+.painel-receita-acoes-rodape {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1.5px solid var(--panel-divider);
+}
+
+/* Botão e grid do painel de seleção rápida de Medicamento e Posologia */
+.btn-abrir-painel-selecao {
+  background: var(--brand-soft);
+  color: var(--brand);
+  border: 1.5px solid var(--brand-border);
+  padding: 4px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.18s ease;
+  animation: none !important;
+}
+
+.btn-abrir-painel-selecao:hover {
+  background: var(--brand);
+  color: #ffffff;
+  border-color: var(--brand);
+}
+
+[data-tema="preto"] .btn-abrir-painel-selecao:hover {
+  color: #000000;
+}
+
+.grid-selecao-rapida {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 8px;
+  max-height: 46vh;
+  overflow-y: auto;
+  padding: 4px;
+}
+
+.item-selecao-rapida {
+  text-align: left;
+  justify-content: flex-start;
+  background: var(--bg-subtle) !important;
+  color: var(--text-primary) !important;
+  border: 1.5px solid var(--border-light) !important;
+  padding: 9px 12px !important;
+  border-radius: 10px !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  animation: none !important;
+  line-height: 1.3;
+}
+
+.item-selecao-rapida:hover {
+  background: var(--theme-soft) !important;
+  border-color: var(--panel-border) !important;
+  color: var(--brand) !important;
+}
+
 </style>
 <style id="estiloOrientacaoImpressao">
 @page {
@@ -3949,6 +4157,14 @@ button:disabled {
           </div>
           <span class="section-tag">Prescrição</span>
           <h3 id="tituloFormulario">Gerar Receita Médica Comum</h3>
+          <button type="button" id="btnAbrirReceitaPainel" class="btn-abrir-receita-painel" onclick="abrirPainelCriacaoReceita()" title="Abrir criação completa de receita em painel">
+            <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+              <line x1="3" y1="9" x2="21" y2="9"/>
+              <line x1="9" y1="21" x2="9" y2="9"/>
+            </svg>
+            Abrir Receita em Painel
+          </button>
         </div>
 		
 		<!-- ABAS RECEITA COMUM / ESPECIAL (VISÍVEL NO MÓDULO RECEITUÁRIO) -->
@@ -4014,7 +4230,7 @@ button:disabled {
               <line x1="16" y1="3" x2="14" y2="21"/>
             </svg>
           </span>
-          <input placeholder="Qtd" id="qtdFormula" type="number">
+          <input placeholder="Qtd" id="qtdFormula" type="number" oninput="sincronizarCamposFormula('tela')">
         </div>
         <div class="input-com-icone">
           <span class="input-icone-esq" aria-hidden="true">
@@ -4022,7 +4238,7 @@ button:disabled {
               <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
             </svg>
           </span>
-          <select id="formaFormula" onchange="toggleOutroFormula(this)">
+          <select id="formaFormula" onchange="toggleOutroFormula(this); sincronizarCamposFormula('tela')">
             <option value="">Forma</option>
             <option value="cps">cps</option>
             <option value="cap">cap</option>
@@ -4035,7 +4251,7 @@ button:disabled {
           </select>
         </div>
         <div class="outro-wrapper" id="outroWrapperFormula" style="grid-column: span 3;">
-          <input placeholder="Digite a forma" id="outroFormaFormula">
+          <input placeholder="Digite a forma" id="outroFormaFormula" oninput="sincronizarCamposFormula('tela')">
         </div>
         
         <div style="grid-column: span 3; margin-top: 4px;" class="auto-wrapper">
@@ -4046,12 +4262,27 @@ button:disabled {
                 <polyline points="12 6 12 12 16 14"/>
               </svg>
             </span>
-            <input type="text" id="posologiaFormula" placeholder="Posologia Única da Fórmula" autocomplete="off" onkeyup="buscarPosologia(this)" onclick="mostrarPosologias(this)">
+            <input type="text" id="posologiaFormula" placeholder="Posologia Única da Fórmula" oninput="sincronizarCamposFormula('tela')" autocomplete="off" onkeyup="buscarPosologia(this)" onclick="mostrarPosologias(this)">
           </div>
           <div class="sugestoes"></div>
         </div>
       </div>
 
+      <div style="display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
+        <span style="font-size: 11.5px; font-weight: 600; color: var(--text-secondary);">Seleção opcional em painel:</span>
+        <button type="button" class="btn-abrir-painel-selecao" onclick="abrirPainelSelecaoRapida('medicamento')">
+          <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+          </svg>
+          Selecionar Medicamento em Painel
+        </button>
+        <button type="button" class="btn-abrir-painel-selecao" onclick="abrirPainelSelecaoRapida('posologia')">
+          <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+          Selecionar Posologia em Painel
+        </button>
+      </div>
       <div id="medContainer"></div>
 
       <button type="button" class="btn-add-medicamento" id="btnAdicionarMedLista" onclick="adicionarMedicamentoNaLista()">
@@ -4280,7 +4511,7 @@ button:disabled {
 </div>
 
 <!-- MODAL DECLARAÇÃO DE ENTREGA (ACS) -->
-<div class="modal" id="modalDeclaracao">
+<div class="modal segundo-nivel" id="modalDeclaracao">
   <div class="modal-content" style="width: 520px;">
     <div class="modal-header">
       <div class="modal-header-titulo">
@@ -4464,6 +4695,237 @@ button:disabled {
         </svg>
         Imprimir Relatório
       </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- MODAL COMPLETO DE CRIAÇÃO DE RECEITA EM PAINEL -->
+<div class="modal" id="modalCriarReceitaPainel" onclick="fecharModalSeClicarFora(event, 'modalCriarReceitaPainel')">
+  <div class="modal-content" style="width: 960px; max-height: 92vh;">
+    <div class="modal-header">
+      <div class="modal-header-titulo">
+        <div class="cabecalho-med-ilustracao" aria-hidden="true">
+          <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/>
+            <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/>
+            <circle cx="20" cy="10" r="2"/>
+          </svg>
+        </div>
+        <div>
+          <h2 id="tituloFormularioPainel">Gerar Receita Médica Comum</h2>
+          <div id="subtituloPacienteReceitaPainel" style="font-size: 12px; font-weight: 600;">Preencha os medicamentos, posologia e ações de impressão</div>
+        </div>
+      </div>
+      <button type="button" class="modal-close-x" onclick="fecharPainelCriacaoReceita()" title="Fechar">✕</button>
+    </div>
+
+    <div class="painel-receita-topbar-controles">
+      <div class="abas-container" id="abasReceituarioContainerPainel">
+        <button type="button" id="tabComumPainel" class="tab-btn active" onclick="mudarTipoReceita('comum')">
+          <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="8" y1="13" x2="16" y2="13"/>
+            <line x1="8" y1="17" x2="13" y2="17"/>
+          </svg>
+          Receita Comum
+        </button>
+        <button type="button" id="tabEspecialPainel" class="tab-btn" onclick="mudarTipoReceita('especial')">
+          <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+          Receita Especial
+        </button>
+      </div>
+
+      <div class="opcao-tipo-prescricao" id="containerOpcaoTipoPainel">
+        <label class="radio-group">
+          <input type="radio" name="tipoFormulacaoPainel" value="normal" checked onchange="alternarTipoFormulacaoPainel(this.value)">
+          <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/>
+            <path d="m8.5 8.5 7 7"/>
+          </svg>
+          Receita Normal
+        </label>
+        <label class="radio-group">
+          <input type="radio" name="tipoFormulacaoPainel" value="manipulado" onchange="alternarTipoFormulacaoPainel(this.value)">
+          <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 3h6"/>
+            <path d="M10 9h4"/>
+            <path d="M10 3v6l-4 11a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1L14 9V3"/>
+          </svg>
+          Manipulado
+        </label>
+      </div>
+    </div>
+
+    <div class="container-qtd-unica" id="containerQtdUnicaPainel">
+      <div style="display: flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 800; color: var(--brand);">
+        <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 3h6"/>
+          <path d="M10 9h4"/>
+          <path d="M10 3v6l-4 11a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1L14 9V3"/>
+        </svg>
+        Qtd Única da Fórmula:
+      </div>
+      <div class="input-com-icone">
+        <span class="input-icone-esq" aria-hidden="true">
+          <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="9" x2="20" y2="9"/>
+            <line x1="4" y1="15" x2="20" y2="15"/>
+            <line x1="10" y1="3" x2="8" y2="21"/>
+            <line x1="16" y1="3" x2="14" y2="21"/>
+          </svg>
+        </span>
+        <input placeholder="Qtd" id="qtdFormulaPainel" type="number" oninput="sincronizarCamposFormula('painel')">
+      </div>
+      <div class="input-com-icone">
+        <span class="input-icone-esq" aria-hidden="true">
+          <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+          </svg>
+        </span>
+        <select id="formaFormulaPainel" onchange="toggleOutroFormulaPainel(this); sincronizarCamposFormula('painel')">
+          <option value="">Forma</option>
+          <option value="cps">cps</option>
+          <option value="cap">cap</option>
+          <option value="frasco">frasco</option>
+          <option value="amp">amp</option>
+          <option value="tubo">tubo</option>
+          <option value="sachê">sachê</option>
+          <option value="lata">lata</option>
+          <option value="outros">outros</option>
+        </select>
+      </div>
+      <div class="outro-wrapper" id="outroWrapperFormulaPainel" style="grid-column: span 3;">
+        <input placeholder="Digite a forma" id="outroFormaFormulaPainel" oninput="sincronizarCamposFormula('painel')">
+      </div>
+      <div style="grid-column: span 3; margin-top: 4px;" class="auto-wrapper">
+        <div class="input-com-icone">
+          <span class="input-icone-esq" aria-hidden="true">
+            <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </span>
+          <input type="text" id="posologiaFormulaPainel" placeholder="Posologia Única da Fórmula" autocomplete="off" onkeyup="buscarPosologia(this); sincronizarCamposFormula('painel')" onclick="mostrarPosologias(this)" oninput="sincronizarCamposFormula('painel')">
+        </div>
+        <div class="sugestoes"></div>
+      </div>
+    </div>
+
+    <div style="display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
+      <span style="font-size: 11.5px; font-weight: 600; color: var(--text-secondary);">Seleção opcional em painel:</span>
+      <button type="button" class="btn-abrir-painel-selecao" onclick="abrirPainelSelecaoRapida('medicamento')">
+        <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+        </svg>
+        Selecionar Medicamento em Painel
+      </button>
+      <button type="button" class="btn-abrir-painel-selecao" onclick="abrirPainelSelecaoRapida('posologia')">
+        <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+        </svg>
+        Selecionar Posologia em Painel
+      </button>
+    </div>
+
+    <div id="medContainerPainel"></div>
+
+    <button type="button" class="btn-add-medicamento" id="btnAdicionarMedListaPainel" onclick="adicionarMedicamentoNaLista('painel')">
+      <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" y1="8" x2="12" y2="16"/>
+        <line x1="8" y1="12" x2="16" y2="12"/>
+      </svg>
+      <span id="textoBtnAdicionarMedPainel">Adicionar medicamento à prescrição</span>
+    </button>
+
+    <div class="lista-meds-adicionados-wrapper" id="wrapperListaMedsAdicionadosPainel">
+      <div class="lista-meds-adicionados-header">
+        <span class="lista-meds-adicionados-titulo">
+          <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="8" y1="6" x2="21" y2="6"/>
+            <line x1="8" y1="12" x2="21" y2="12"/>
+            <line x1="8" y1="18" x2="21" y2="18"/>
+            <line x1="3" y1="6" x2="3.01" y2="6"/>
+            <line x1="3" y1="12" x2="3.01" y2="12"/>
+            <line x1="3" y1="18" x2="3.01" y2="18"/>
+          </svg>
+          Medicamentos Adicionados na Prescrição
+        </span>
+        <span class="lista-meds-adicionados-contador" id="contadorMedsAdicionadosPainel">0 medicamento(s)</span>
+      </div>
+      <div id="listaMedicamentosAdicionadosPainel">
+        <div class="lista-meds-vazia">Nenhum medicamento adicionado à prescrição ainda. Preencha os campos acima e clique em <strong>Adicionar medicamento à prescrição</strong>.</div>
+      </div>
+    </div>
+
+    <div class="painel-receita-acoes-rodape">
+      <button type="button" class="btn-imprimir-principal" onclick="imprimir()">
+        <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 6 2 18 2 18 9"/>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+          <rect x="6" y="14" width="12" height="8"/>
+        </svg>
+        Gerar e Imprimir Receita
+      </button>
+
+      <button type="button" id="btnReceitaBrancoPainel" onclick="imprimirEmBranco()" class="btn-receita-branco">
+        <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+        </svg>
+        Imprimir Receita Comum em Branco
+      </button>
+
+      <button type="button" id="btnDeclaracaoEntregaPainel" class="btn-declaracao-dock" onclick="abrirModalDeclaracao()" disabled>
+        <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+          <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+          <path d="m9 14 2 2 4-4"/>
+        </svg>
+        Declaração de Entrega
+      </button>
+
+      <button type="button" class="btn-util" onclick="fecharPainelCriacaoReceita()">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DE SELEÇÃO RÁPIDA DE MEDICAMENTO OU POSOLOGIA EM PAINEL -->
+<div class="modal segundo-nivel" id="modalSelecaoRapida" onclick="fecharModalSeClicarFora(event, 'modalSelecaoRapida')">
+  <div class="modal-content" style="width: 780px;">
+    <div class="modal-header">
+      <div class="modal-header-titulo">
+        <div class="cabecalho-med-ilustracao" aria-hidden="true">
+          <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+          </svg>
+        </div>
+        <div>
+          <h2 id="tituloModalSelecaoRapida">Selecionar Medicamento</h2>
+          <div id="subtituloModalSelecaoRapida" style="font-size: 12px; font-weight: 600;">Clique em uma opção abaixo para preencher automaticamente</div>
+        </div>
+      </div>
+      <button type="button" class="modal-close-x" onclick="fecharPainelSelecaoRapida()" title="Fechar">✕</button>
+    </div>
+
+    <div class="busca-modal-wrapper">
+      <span class="busca-modal-icone" aria-hidden="true">
+        <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </span>
+      <input type="text" id="filtroSelecaoRapida" placeholder="Pesquisar na lista..." oninput="filtrarPainelSelecaoRapida(this.value)">
+    </div>
+
+    <div id="listaSelecaoRapida" class="grid-selecao-rapida"></div>
+
+    <div class="botoes-modal">
+      <button type="button" class="btn-util" onclick="fecharPainelSelecaoRapida()">Fechar</button>
     </div>
   </div>
 </div>
@@ -7979,10 +8441,693 @@ function imprimirRelatorioDiario() {
   imprimirAposImagens();
 }
 
+
+/* =====================================================================
+   PAINEL OPCIONAL DE SELEÇÃO RÁPIDA DE MEDICAMENTOS E POSOLOGIAS
+===================================================================== */
+let tipoSelecaoRapidaAtual = 'medicamento';
+
+function abrirPainelSelecaoRapida(tipo) {
+  tipoSelecaoRapidaAtual = tipo;
+  const titulo = document.getElementById('tituloModalSelecaoRapida');
+  const subtitulo = document.getElementById('subtituloModalSelecaoRapida');
+  const filtro = document.getElementById('filtroSelecaoRapida');
+
+  if (tipo === 'medicamento') {
+    titulo.textContent = 'Selecionar Medicamento Cadastrado';
+    subtitulo.textContent = 'Escolha um medicamento do catálogo para preencher o campo automaticamente';
+    filtro.placeholder = 'Pesquisar medicamento cadastrado...';
+  } else {
+    titulo.textContent = 'Selecionar Posologia';
+    subtitulo.textContent = 'Escolha uma posologia padrão para preencher o campo automaticamente';
+    filtro.placeholder = 'Pesquisar posologia...';
+  }
+
+  filtro.value = '';
+  filtrarPainelSelecaoRapida('');
+  document.getElementById('modalSelecaoRapida').style.display = 'flex';
+  setTimeout(() => filtro.focus(), 60);
+}
+
+function fecharPainelSelecaoRapida() {
+  document.getElementById('modalSelecaoRapida').style.display = 'none';
+}
+
+function filtrarPainelSelecaoRapida(termo) {
+  const container = document.getElementById('listaSelecaoRapida');
+  if (!container) return;
+  const busca = (termo || '').toLowerCase().trim();
+  const base = tipoSelecaoRapidaAtual === 'medicamento'
+    ? obterListaMedicamentosCatalogo()
+    : posologias;
+
+  const filtrados = busca
+    ? base.filter(item => String(item).toLowerCase().includes(busca))
+    : base;
+
+  container.innerHTML = '';
+
+  if (filtrados.length === 0) {
+    container.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 24px; color: var(--text-secondary); font-size: 13px;">Nenhum item encontrado para "${termo}".</div>`;
+    return;
+  }
+
+  filtrados.forEach(item => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'item-selecao-rapida';
+    btn.textContent = item;
+    btn.onclick = () => selecionarItemPainelRapido(item);
+    container.appendChild(btn);
+  });
+}
+
+function selecionarItemPainelRapido(valor) {
+  const grupo = document.getElementById('grupoFormularioMedicamento');
+  const modoManipulado = document.getElementById('medContainer')?.classList.contains('modo-manipulado') && tipoReceitaAtiva === 'especial';
+
+  if (tipoSelecaoRapidaAtual === 'medicamento') {
+    if (grupo) {
+      const inputNome = grupo.querySelector('.nome');
+      if (inputNome) {
+        inputNome.value = valor;
+        inputNome.classList.remove('campo-invalido');
+      }
+    }
+    atualizarBotaoDeclaracao();
+    fecharPainelSelecaoRapida();
+    if (!modoManipulado && grupo) {
+      const qtdInput = grupo.querySelector('.qtd');
+      if (qtdInput) {
+        qtdInput.focus();
+        qtdInput.select();
+      }
+    }
+  } else {
+    if (modoManipulado) {
+      const posFormula = document.getElementById('posologiaFormula');
+      if (posFormula) {
+        posFormula.value = valor;
+        posFormula.focus();
+      }
+    } else if (grupo) {
+      const inputPos = grupo.querySelector('.pos');
+      if (inputPos) {
+        inputPos.value = valor;
+        inputPos.focus();
+      }
+    }
+    fecharPainelSelecaoRapida();
+  }
+}
+
+/* =====================================================================
+   PAINEL COMPLETO DE CRIAÇÃO DE RECEITA (CÓPIA SINCRONIZADA)
+===================================================================== */
+function estaPainelCriacaoReceitaAberto() {
+  const modal = document.getElementById('modalCriarReceitaPainel');
+  return !!(modal && modal.style.display === 'flex');
+}
+
+function obterGrupoFormularioAtivo(origem) {
+  if (origem === 'painel') return document.getElementById('grupoFormularioMedicamentoPainel');
+  if (origem === 'tela') return document.getElementById('grupoFormularioMedicamento');
+  return estaPainelCriacaoReceitaAberto()
+    ? document.getElementById('grupoFormularioMedicamentoPainel')
+    : document.getElementById('grupoFormularioMedicamento');
+}
+
+function criarFormularioFixoMedicamentoPainel() {
+  const medContainer = document.getElementById('medContainerPainel');
+  if (!medContainer) return;
+  const idUnico = 'form_med_fixo_painel';
+  medContainer.innerHTML = `
+  <div class="grupo" id="grupoFormularioMedicamentoPainel">
+    <div class="linha-med">
+      <div class="auto-wrapper">
+        <div class="input-com-icone">
+          <span class="input-icone-esq" aria-hidden="true">
+            <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/>
+              <path d="m8.5 8.5 7 7"/>
+            </svg>
+          </span>
+          <input placeholder="Medicamento *" class="nome" autocomplete="off" onkeyup="buscarMedicamento(this)" oninput="atualizarBotaoDeclaracao()" onkeydown="avancarComEnter(event, '.qtd')">
+        </div>
+        <div class="sugestoes"></div>
+      </div>
+      <div class="input-com-icone">
+        <span class="input-icone-esq" aria-hidden="true">
+          <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="9" x2="20" y2="9"/>
+            <line x1="4" y1="15" x2="20" y2="15"/>
+            <line x1="10" y1="3" x2="8" y2="21"/>
+            <line x1="16" y1="3" x2="14" y2="21"/>
+          </svg>
+        </span>
+        <input placeholder="Qtd" class="qtd" type="number" onkeydown="avancarComEnter(event, '.forma')">
+      </div>
+      <div class="input-com-icone">
+        <span class="input-icone-esq" aria-hidden="true">
+          <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+          </svg>
+        </span>
+        <select class="forma" onchange="toggleOutro(this); atualizarVisibilidadeTipoComprimido(this);" onkeydown="avancarComEnter(event, '.pos')">
+          <option value="">Forma</option>
+          <option value="cps">cps</option>
+          <option value="cap">cap</option>
+          <option value="frasco">frasco</option>
+          <option value="amp">amp</option>
+          <option value="tubo">tubo</option>
+          <option value="sachê">sachê</option>
+          <option value="lata">lata</option>
+          <option value="outros">outros</option>
+        </select>
+      </div>
+      <button type="button" class="btn-excluir-linha" onclick="limparCamposFormularioMedicamento(true)" title="Limpar campos" tabindex="-1">✕</button>
+    </div>
+    <div class="outro-wrapper">
+      <input placeholder="Digite a forma" class="outroForma" onkeydown="avancarComEnter(event, '.pos')">
+    </div>
+    <div class="linha-posologia-split">
+      <div class="poso">
+        <div class="auto-wrapper">
+          <div class="input-com-icone">
+            <span class="input-icone-esq" aria-hidden="true">
+              <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </span>
+            <input type="text" class="pos" placeholder="Posologia" autocomplete="off" onkeyup="buscarPosologia(this)" onclick="mostrarPosologias(this)">
+          </div>
+          <div class="sugestoes"></div>
+        </div>
+      </div>
+      <div class="tipo-comprimido-wrapper">
+        <div class="input-com-icone">
+          <span class="input-icone-esq" aria-hidden="true">
+            <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <line x1="8" y1="12" x2="16" y2="12"/>
+            </svg>
+          </span>
+          <select class="tipo-comprimido" onkeydown="avancarComEnter(event, '.pos')">
+            <option value="">Selecione 1 tipo de comprimido</option>
+            <option value="Comprimido">Comprimido</option>
+            <option value="Comprimido de liberação prolongada">Comprimido de liberação prolongada</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="uso-tempo-container">
+      <label class="radio-group">
+        <input type="radio" name="uso_${idUnico}" value="continuo" checked onchange="toggleOpcaoDias(this)">
+        <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"/>
+        </svg>
+        Uso Contínuo
+      </label>
+      <label class="radio-group">
+        <input type="radio" name="uso_${idUnico}" value="determinado" onchange="toggleOpcaoDias(this)">
+        <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+          <line x1="16" y1="2" x2="16" y2="6"/>
+          <line x1="8" y1="2" x2="8" y2="6"/>
+          <line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        Tempo Determinado
+      </label>
+      <div class="tempo-determinado-input">
+        por <input type="number" class="qtd-dias" min="1" placeholder="Ex: 7"> dias
+      </div>
+    </div>
+  </div>`;
+  atualizarBotaoDeclaracao();
+}
+
+function copiarDadosGrupoFormulario(origemGrupo, destinoGrupo) {
+  if (!origemGrupo || !destinoGrupo) return;
+  destinoGrupo.querySelector('.nome').value = origemGrupo.querySelector('.nome').value || '';
+  destinoGrupo.querySelector('.nome').classList.remove('campo-invalido');
+  destinoGrupo.querySelector('.qtd').value = origemGrupo.querySelector('.qtd').value || '';
+  const selectDest = destinoGrupo.querySelector('.forma');
+  selectDest.value = origemGrupo.querySelector('.forma').value || '';
+  atualizarVisibilidadeTipoComprimido(selectDest);
+  destinoGrupo.querySelector('.outroForma').value = origemGrupo.querySelector('.outroForma').value || '';
+  destinoGrupo.querySelector('.outro-wrapper').style.display = selectDest.value === 'outros' ? 'block' : 'none';
+  if (destinoGrupo.querySelector('.tipo-comprimido') && origemGrupo.querySelector('.tipo-comprimido')) {
+    destinoGrupo.querySelector('.tipo-comprimido').value = origemGrupo.querySelector('.tipo-comprimido').value || '';
+  }
+  destinoGrupo.querySelector('.pos').value = origemGrupo.querySelector('.pos').value || '';
+
+  const rDetOrig = origemGrupo.querySelector('input[value="determinado"]');
+  if (rDetOrig && rDetOrig.checked) {
+    const rDetDest = destinoGrupo.querySelector('input[value="determinado"]');
+    if (rDetDest) {
+      rDetDest.checked = true;
+      destinoGrupo.querySelector('.tempo-determinado-input').style.display = 'flex';
+      destinoGrupo.querySelector('.qtd-dias').value = origemGrupo.querySelector('.qtd-dias').value || '';
+    }
+  } else {
+    const rContDest = destinoGrupo.querySelector('input[value="continuo"]');
+    if (rContDest) {
+      rContDest.checked = true;
+      destinoGrupo.querySelector('.tempo-determinado-input').style.display = 'none';
+      destinoGrupo.querySelector('.qtd-dias').value = '';
+    }
+  }
+}
+
+function sincronizarCamposFormula(origem) {
+  if (origem === 'painel') {
+    document.getElementById('qtdFormula').value = document.getElementById('qtdFormulaPainel').value;
+    const formaVal = document.getElementById('formaFormulaPainel').value;
+    document.getElementById('formaFormula').value = formaVal;
+    document.getElementById('outroWrapperFormula').style.display = formaVal === 'outros' ? 'block' : 'none';
+    document.getElementById('outroFormaFormula').value = document.getElementById('outroFormaFormulaPainel').value;
+    document.getElementById('posologiaFormula').value = document.getElementById('posologiaFormulaPainel').value;
+  } else {
+    document.getElementById('qtdFormulaPainel').value = document.getElementById('qtdFormula').value;
+    const formaVal = document.getElementById('formaFormula').value;
+    document.getElementById('formaFormulaPainel').value = formaVal;
+    document.getElementById('outroWrapperFormulaPainel').style.display = formaVal === 'outros' ? 'block' : 'none';
+    document.getElementById('outroFormaFormulaPainel').value = document.getElementById('outroFormaFormula').value;
+    document.getElementById('posologiaFormulaPainel').value = document.getElementById('posologiaFormula').value;
+  }
+}
+
+function toggleOutroFormulaPainel(select) {
+  const wrapper = document.getElementById('outroWrapperFormulaPainel');
+  const input = document.getElementById('outroFormaFormulaPainel');
+  if (select.value === 'outros') {
+    wrapper.style.display = 'block';
+    input.focus();
+  } else {
+    wrapper.style.display = 'none';
+    input.value = '';
+  }
+}
+
+function alternarTipoFormulacaoPainel(modo) {
+  const rTela = document.querySelector(`input[name="tipoFormulacao"][value="${modo}"]`);
+  if (rTela) rTela.checked = true;
+  alternarTipoFormulacao(modo);
+}
+
+function sincronizarEstadoVisualPainelReceita() {
+  const tabComumPainel = document.getElementById('tabComumPainel');
+  const tabEspecialPainel = document.getElementById('tabEspecialPainel');
+  const tituloPainel = document.getElementById('tituloFormularioPainel');
+  const medContainerPainel = document.getElementById('medContainerPainel');
+  const containerOpcaoTipoPainel = document.getElementById('containerOpcaoTipoPainel');
+  const containerQtdUnicaPainel = document.getElementById('containerQtdUnicaPainel');
+  const btnReceitaBrancoPainel = document.getElementById('btnReceitaBrancoPainel');
+  const textoBtnPainel = document.getElementById('textoBtnAdicionarMedPainel');
+  const subtituloPaciente = document.getElementById('subtituloPacienteReceitaPainel');
+
+  const nomePac = document.getElementById('paciente')?.value.trim();
+  if (subtituloPaciente) {
+    subtituloPaciente.textContent = nomePac
+      ? `Paciente: ${nomePac}`
+      : 'Preencha os medicamentos, posologia e ações de impressão';
+  }
+
+  if (tipoReceitaAtiva === 'comum') {
+    if (tabComumPainel) tabComumPainel.classList.add('active');
+    if (tabEspecialPainel) tabEspecialPainel.classList.remove('active');
+    if (tituloPainel) tituloPainel.textContent = 'Gerar Receita Médica Comum';
+    if (btnReceitaBrancoPainel) {
+      btnReceitaBrancoPainel.innerHTML = `<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Imprimir Receita Comum em Branco`;
+    }
+    if (medContainerPainel) {
+      medContainerPainel.classList.remove('esconder-uso-tempo');
+      medContainerPainel.classList.remove('modo-manipulado');
+    }
+    if (containerOpcaoTipoPainel) containerOpcaoTipoPainel.style.display = 'none';
+    if (containerQtdUnicaPainel) containerQtdUnicaPainel.style.display = 'none';
+    const rNormPainel = document.querySelector('input[name="tipoFormulacaoPainel"][value="normal"]');
+    if (rNormPainel) rNormPainel.checked = true;
+    if (textoBtnPainel && indiceEdicaoMedicamento === -1) {
+      textoBtnPainel.textContent = 'Adicionar medicamento à prescrição';
+    }
+  } else {
+    if (tabComumPainel) tabComumPainel.classList.remove('active');
+    if (tabEspecialPainel) tabEspecialPainel.classList.add('active');
+    if (tituloPainel) tituloPainel.textContent = 'Gerar Receita Médica Controle Especial';
+    if (btnReceitaBrancoPainel) {
+      btnReceitaBrancoPainel.innerHTML = `<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Imprimir Receita Especial em Branco`;
+    }
+    if (medContainerPainel) medContainerPainel.classList.add('esconder-uso-tempo');
+    if (containerOpcaoTipoPainel) containerOpcaoTipoPainel.style.display = 'flex';
+
+    const modoTela = document.querySelector('input[name="tipoFormulacao"]:checked')?.value || 'normal';
+    const rPainel = document.querySelector(`input[name="tipoFormulacaoPainel"][value="${modoTela}"]`);
+    if (rPainel) rPainel.checked = true;
+
+    if (modoTela === 'manipulado') {
+      if (medContainerPainel) medContainerPainel.classList.add('modo-manipulado');
+      if (containerQtdUnicaPainel) containerQtdUnicaPainel.style.display = 'grid';
+      if (textoBtnPainel && indiceEdicaoMedicamento === -1) {
+        textoBtnPainel.textContent = 'Adicionar componente à fórmula';
+      }
+    } else {
+      if (medContainerPainel) medContainerPainel.classList.remove('modo-manipulado');
+      if (containerQtdUnicaPainel) containerQtdUnicaPainel.style.display = 'none';
+      if (textoBtnPainel && indiceEdicaoMedicamento === -1) {
+        textoBtnPainel.textContent = 'Adicionar medicamento à prescrição';
+      }
+    }
+  }
+}
+
+function abrirPainelCriacaoReceita() {
+  const modal = document.getElementById('modalCriarReceitaPainel');
+  if (!modal) return;
+  sincronizarCamposFormula('tela');
+  copiarDadosGrupoFormulario(
+    document.getElementById('grupoFormularioMedicamento'),
+    document.getElementById('grupoFormularioMedicamentoPainel')
+  );
+  sincronizarEstadoVisualPainelReceita();
+  renderizarListaMedicamentosAdicionados();
+  atualizarBotaoDeclaracao();
+  modal.style.display = 'flex';
+  setTimeout(() => {
+    const inputNome = document.querySelector('#grupoFormularioMedicamentoPainel .nome');
+    if (inputNome) inputNome.focus();
+  }, 60);
+}
+
+function fecharPainelCriacaoReceita() {
+  const modal = document.getElementById('modalCriarReceitaPainel');
+  if (!modal) return;
+  sincronizarCamposFormula('painel');
+  copiarDadosGrupoFormulario(
+    document.getElementById('grupoFormularioMedicamentoPainel'),
+    document.getElementById('grupoFormularioMedicamento')
+  );
+  modal.style.display = 'none';
+  renderizarListaMedicamentosAdicionados();
+  atualizarBotaoDeclaracao();
+}
+
+// Sobrescreve funções para manter tela principal e painel 100% sincronizados
+const _mudarTipoReceitaOrig = mudarTipoReceita;
+mudarTipoReceita = function(tipo) {
+  _mudarTipoReceitaOrig(tipo);
+  sincronizarEstadoVisualPainelReceita();
+};
+
+const _alternarTipoFormulacaoOrig = alternarTipoFormulacao;
+alternarTipoFormulacao = function(modo) {
+  _alternarTipoFormulacaoOrig(modo);
+  sincronizarEstadoVisualPainelReceita();
+};
+
+const _atualizarBotaoDeclaracaoOrig = atualizarBotaoDeclaracao;
+atualizarBotaoDeclaracao = function() {
+  _atualizarBotaoDeclaracaoOrig();
+  const btnPainel = document.getElementById('btnDeclaracaoEntregaPainel');
+  if (!btnPainel) return;
+  const temNaLista = medicamentosPrescricao.some(m => (m.nome || '').trim() !== '' && m.imprimir !== false);
+  const inputFormTela = document.querySelector('#medContainer .grupo .nome');
+  const inputFormPainel = document.querySelector('#medContainerPainel .grupo .nome');
+  const temNoForm = (inputFormTela && inputFormTela.value.trim() !== '') || (inputFormPainel && inputFormPainel.value.trim() !== '');
+  btnPainel.disabled = !(temNaLista || temNoForm);
+};
+
+lerDadosFormularioMedicamento = function(origem) {
+  const g = obterGrupoFormularioAtivo(origem);
+  if (!g) return null;
+  const nome = g.querySelector('.nome').value.trim();
+  const qtd = g.querySelector('.qtd').value.trim();
+  const forma = g.querySelector('.forma').value;
+  const outroForma = g.querySelector('.outroForma').value.trim();
+  const tipoComprimido = (forma === 'cps' || forma === 'cap') ? (g.querySelector('.tipo-comprimido')?.value || '') : '';
+  const pos = g.querySelector('.pos').value.trim();
+  const rContinuo = g.querySelector('input[value="continuo"]');
+  const usoTipo = (rContinuo && rContinuo.checked) ? 'continuo' : 'determinado';
+  const dias = usoTipo === 'determinado' ? (g.querySelector('.qtd-dias')?.value.trim() || '') : '';
+
+  const imprimirAtual = (indiceEdicaoMedicamento >= 0 && medicamentosPrescricao[indiceEdicaoMedicamento])
+    ? medicamentosPrescricao[indiceEdicaoMedicamento].imprimir !== false
+    : true;
+
+  return {
+    nome,
+    qtd,
+    forma,
+    outroForma,
+    tipoComprimido,
+    pos,
+    usoTipo,
+    dias,
+    imprimir: imprimirAtual
+  };
+};
+
+limparCamposFormularioMedicamento = function(focarNome = false) {
+  ['grupoFormularioMedicamento', 'grupoFormularioMedicamentoPainel'].forEach(idGrupo => {
+    const g = document.getElementById(idGrupo);
+    if (!g) return;
+    g.querySelectorAll('input:not([type="radio"])').forEach(i => {
+      i.value = '';
+      i.classList.remove('campo-invalido');
+    });
+    g.querySelectorAll('select').forEach(s => s.selectedIndex = 0);
+    const splitRow = g.querySelector('.linha-posologia-split');
+    if (splitRow) splitRow.classList.remove('com-tipo');
+    const wrapperTipo = g.querySelector('.tipo-comprimido-wrapper');
+    if (wrapperTipo) wrapperTipo.style.display = 'none';
+    const outroWrapper = g.querySelector('.outro-wrapper');
+    if (outroWrapper) outroWrapper.style.display = 'none';
+
+    const rCont = g.querySelector('input[value="continuo"]');
+    if (rCont) {
+      rCont.checked = true;
+      toggleOpcaoDias(rCont);
+    }
+  });
+
+  indiceEdicaoMedicamento = -1;
+  const modoManipulado = document.getElementById('medContainer').classList.contains('modo-manipulado') && tipoReceitaAtiva === 'especial';
+  const labelPadrao = modoManipulado ? 'Adicionar componente à fórmula' : 'Adicionar medicamento à prescrição';
+  const textoBtn = document.getElementById('textoBtnAdicionarMed');
+  const textoBtnPainel = document.getElementById('textoBtnAdicionarMedPainel');
+  if (textoBtn) textoBtn.textContent = labelPadrao;
+  if (textoBtnPainel) textoBtnPainel.textContent = labelPadrao;
+
+  renderizarListaMedicamentosAdicionados();
+  atualizarBotaoDeclaracao();
+
+  if (focarNome) {
+    const gAtivo = obterGrupoFormularioAtivo();
+    const inputNome = gAtivo ? gAtivo.querySelector('.nome') : null;
+    if (inputNome) inputNome.focus();
+  }
+};
+
+adicionarMedicamentoNaLista = function(origem) {
+  const g = obterGrupoFormularioAtivo(origem);
+  if (!g) return;
+  const dados = lerDadosFormularioMedicamento(origem);
+  const inputNome = g.querySelector('.nome');
+
+  if (!dados || !dados.nome) {
+    inputNome.classList.add('campo-invalido');
+    alert("Por favor, informe o nome do medicamento antes de adicionar.");
+    inputNome.focus();
+    return;
+  }
+
+  dados.nome = normalizarNomeMedicamento(dados.nome);
+
+  if (indiceEdicaoMedicamento >= 0 && indiceEdicaoMedicamento < medicamentosPrescricao.length) {
+    medicamentosPrescricao[indiceEdicaoMedicamento] = dados;
+  } else {
+    medicamentosPrescricao.push(dados);
+  }
+
+  limparCamposFormularioMedicamento(true);
+};
+
+editarMedicamentoDaLista = function(index) {
+  const med = medicamentosPrescricao[index];
+  if (!med) return;
+
+  indiceEdicaoMedicamento = index;
+
+  ['grupoFormularioMedicamento', 'grupoFormularioMedicamentoPainel'].forEach(idGrupo => {
+    const g = document.getElementById(idGrupo);
+    if (!g) return;
+    g.querySelector('.nome').value = med.nome || '';
+    g.querySelector('.nome').classList.remove('campo-invalido');
+    g.querySelector('.qtd').value = med.qtd || '';
+    const selectForma = g.querySelector('.forma');
+    selectForma.value = med.forma || '';
+    atualizarVisibilidadeTipoComprimido(selectForma);
+    g.querySelector('.outroForma').value = med.outroForma || '';
+    if (g.querySelector('.tipo-comprimido')) {
+      g.querySelector('.tipo-comprimido').value = (med.forma === 'cps' || med.forma === 'cap') ? (med.tipoComprimido || '') : '';
+    }
+    g.querySelector('.pos').value = med.pos || '';
+
+    if (med.forma === 'outros') {
+      g.querySelector('.outro-wrapper').style.display = 'block';
+    } else {
+      g.querySelector('.outro-wrapper').style.display = 'none';
+    }
+
+    if (med.usoTipo === 'determinado') {
+      const rDet = g.querySelector('input[value="determinado"]');
+      if (rDet) {
+        rDet.checked = true;
+        toggleOpcaoDias(rDet);
+        g.querySelector('.qtd-dias').value = med.dias || '';
+      }
+    } else {
+      const rCont = g.querySelector('input[value="continuo"]');
+      if (rCont) {
+        rCont.checked = true;
+        toggleOpcaoDias(rCont);
+      }
+    }
+  });
+
+  const textoBtn = document.getElementById('textoBtnAdicionarMed');
+  const textoBtnPainel = document.getElementById('textoBtnAdicionarMedPainel');
+  if (textoBtn) textoBtn.textContent = 'Salvar alterações do medicamento';
+  if (textoBtnPainel) textoBtnPainel.textContent = 'Salvar alterações do medicamento';
+
+  renderizarListaMedicamentosAdicionados();
+  atualizarBotaoDeclaracao();
+  const gAtivo = obterGrupoFormularioAtivo();
+  const inputNome = gAtivo ? gAtivo.querySelector('.nome') : null;
+  if (inputNome) {
+    inputNome.focus();
+    inputNome.select();
+  }
+};
+
+const _renderizarListaMedicamentosAdicionadosOrig = renderizarListaMedicamentosAdicionados;
+renderizarListaMedicamentosAdicionados = function() {
+  _renderizarListaMedicamentosAdicionadosOrig();
+  const containerTela = document.getElementById('listaMedicamentosAdicionados');
+  const contadorTela = document.getElementById('contadorMedsAdicionados');
+  const containerPainel = document.getElementById('listaMedicamentosAdicionadosPainel');
+  const contadorPainel = document.getElementById('contadorMedsAdicionadosPainel');
+  if (containerTela && containerPainel) {
+    containerPainel.innerHTML = containerTela.innerHTML;
+  }
+  if (contadorTela && contadorPainel) {
+    contadorPainel.textContent = contadorTela.textContent;
+  }
+};
+
+const _resetarMedicamentosTelaOrig = resetarMedicamentosTela;
+resetarMedicamentosTela = function() {
+  _resetarMedicamentosTelaOrig();
+  sincronizarCamposFormula('tela');
+};
+
+const _carregarFormulaManipuladaNaTelaOrig = carregarFormulaManipuladaNaTela;
+carregarFormulaManipuladaNaTela = function(formula) {
+  _carregarFormulaManipuladaNaTelaOrig(formula);
+  sincronizarCamposFormula('tela');
+  sincronizarEstadoVisualPainelReceita();
+};
+
+const _validarCamposImpressaoOrig = validarCamposImpressao;
+validarCamposImpressao = function() {
+  if (estaPainelCriacaoReceitaAberto()) {
+    sincronizarCamposFormula('painel');
+    copiarDadosGrupoFormulario(
+      document.getElementById('grupoFormularioMedicamentoPainel'),
+      document.getElementById('grupoFormularioMedicamento')
+    );
+  }
+  const ok = _validarCamposImpressaoOrig();
+  if (!ok && estaPainelCriacaoReceitaAberto()) {
+    const inputMedPainel = document.querySelector('#grupoFormularioMedicamentoPainel .nome');
+    const inputTela = document.querySelector('#grupoFormularioMedicamento .nome');
+    if (inputTela && inputTela.classList.contains('campo-invalido') && inputMedPainel) {
+      inputMedPainel.classList.add('campo-invalido');
+      inputMedPainel.focus();
+    }
+  }
+  return ok;
+};
+
+const _garantirMedicamentoDigitadoNaListaOrig = garantirMedicamentoDigitadoNaLista;
+garantirMedicamentoDigitadoNaLista = function() {
+  if (estaPainelCriacaoReceitaAberto()) {
+    sincronizarCamposFormula('painel');
+    copiarDadosGrupoFormulario(
+      document.getElementById('grupoFormularioMedicamentoPainel'),
+      document.getElementById('grupoFormularioMedicamento')
+    );
+  }
+  _garantirMedicamentoDigitadoNaListaOrig();
+};
+
+selecionarItemPainelRapido = function(valor) {
+  const grupo = obterGrupoFormularioAtivo();
+  const modoManipulado = document.getElementById('medContainer')?.classList.contains('modo-manipulado') && tipoReceitaAtiva === 'especial';
+
+  if (tipoSelecaoRapidaAtual === 'medicamento') {
+    if (grupo) {
+      const inputNome = grupo.querySelector('.nome');
+      if (inputNome) {
+        inputNome.value = valor;
+        inputNome.classList.remove('campo-invalido');
+      }
+    }
+    atualizarBotaoDeclaracao();
+    fecharPainelSelecaoRapida();
+    if (!modoManipulado && grupo) {
+      const qtdInput = grupo.querySelector('.qtd');
+      if (qtdInput) {
+        qtdInput.focus();
+        qtdInput.select();
+      }
+    }
+  } else {
+    if (modoManipulado) {
+      const posFormula = estaPainelCriacaoReceitaAberto()
+        ? document.getElementById('posologiaFormulaPainel')
+        : document.getElementById('posologiaFormula');
+      if (posFormula) {
+        posFormula.value = valor;
+        sincronizarCamposFormula(estaPainelCriacaoReceitaAberto() ? 'painel' : 'tela');
+        posFormula.focus();
+      }
+    } else if (grupo) {
+      const inputPos = grupo.querySelector('.pos');
+      if (inputPos) {
+        inputPos.value = valor;
+        inputPos.focus();
+      }
+    }
+    fecharPainelSelecaoRapida();
+  }
+};
+
+const _fecharModalSeClicarForaOrig = fecharModalSeClicarFora;
+fecharModalSeClicarFora = function(event, idModal) {
+  if (idModal === 'modalCriarReceitaPainel' && event.target.id === 'modalCriarReceitaPainel') {
+    fecharPainelCriacaoReceita();
+    return;
+  }
+  _fecharModalSeClicarForaOrig(event, idModal);
+};
+
 /* INICIALIZA TEMA, LOGIN DO ACS E FORMULÁRIO FIXO DE MEDICAMENTO */
 inicializarTemaSalvo();
 atualizarInterfaceUsuarioLogado();
 criarFormularioFixoMedicamento();
+criarFormularioFixoMedicamentoPainel();
 renderizarListaMedicamentosAdicionados();
 </script>
 
