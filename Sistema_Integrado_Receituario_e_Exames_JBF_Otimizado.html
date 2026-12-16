@@ -1252,8 +1252,25 @@ input[readonly] {
   margin-bottom: 9px;
 }
 
-.tipo-comprimido-wrapper {
+.linha-posologia-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
   margin-bottom: 9px;
+}
+
+.linha-posologia-split.com-tipo {
+  grid-template-columns: 1fr 1fr;
+}
+
+@media (max-width: 640px) {
+  .linha-posologia-split.com-tipo {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tipo-comprimido-wrapper {
+  margin-bottom: 0;
   display: none;
 }
 
@@ -1263,6 +1280,7 @@ input[readonly] {
 .modo-manipulado .linha-med .qtd,
 .modo-manipulado .linha-med .forma,
 .modo-manipulado .linha-med .outro-wrapper,
+.modo-manipulado .linha-posologia-split,
 .modo-manipulado .tipo-comprimido-wrapper,
 .modo-manipulado .poso,
 .modo-manipulado .uso-tempo-container {
@@ -1270,7 +1288,7 @@ input[readonly] {
 }
 
 .poso {
-  margin-bottom: 9px;
+  margin-bottom: 0;
 }
 
 .outro-wrapper {
@@ -5758,6 +5776,7 @@ function avancarComEnter(e, proximoSeletor) {
 function atualizarVisibilidadeTipoComprimido(selectForma) {
   const grupo = selectForma.closest('.grupo');
   if (!grupo) return;
+  const splitRow = grupo.querySelector('.linha-posologia-split');
   const wrapper = grupo.querySelector('.tipo-comprimido-wrapper');
   const selectTipo = grupo.querySelector('.tipo-comprimido');
   if (!wrapper || !selectTipo) return;
@@ -5774,6 +5793,7 @@ function atualizarVisibilidadeTipoComprimido(selectForma) {
       selectTipo.value = valorAtual;
     }
     wrapper.style.display = 'block';
+    if (splitRow) splitRow.classList.add('com-tipo');
   } else if (selectForma.value === 'cap') {
     selectTipo.innerHTML = `
       <option value="">Selecione 1 tipo de cápsula</option>
@@ -5784,9 +5804,11 @@ function atualizarVisibilidadeTipoComprimido(selectForma) {
       selectTipo.value = valorAtual;
     }
     wrapper.style.display = 'block';
+    if (splitRow) splitRow.classList.add('com-tipo');
   } else {
     wrapper.style.display = 'none';
     selectTipo.value = '';
+    if (splitRow) splitRow.classList.remove('com-tipo');
   }
 }
 
@@ -5840,36 +5862,38 @@ function criarFormularioFixoMedicamento(){
       </div>
       <button type="button" class="btn-excluir-linha" onclick="limparCamposFormularioMedicamento(true)" title="Limpar campos" tabindex="-1">✕</button>
     </div>
-    <div class="tipo-comprimido-wrapper">
-      <div class="input-com-icone">
-        <span class="input-icone-esq" aria-hidden="true">
-          <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="9"/>
-            <line x1="8" y1="12" x2="16" y2="12"/>
-          </svg>
-        </span>
-        <select class="tipo-comprimido" onkeydown="avancarComEnter(event, '.pos')">
-          <option value="">Selecione 1 tipo de comprimido</option>
-          <option value="Comprimido">Comprimido</option>
-          <option value="Comprimido de liberação prolongada">Comprimido de liberação prolongada</option>
-        </select>
-      </div>
-    </div>
     <div class="outro-wrapper">
       <input placeholder="Digite a forma" class="outroForma" onkeydown="avancarComEnter(event, '.pos')">
     </div>
-    <div class="poso">
-      <div class="auto-wrapper">
+    <div class="linha-posologia-split">
+      <div class="poso">
+        <div class="auto-wrapper">
+          <div class="input-com-icone">
+            <span class="input-icone-esq" aria-hidden="true">
+              <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </span>
+            <input type="text" class="pos" placeholder="Posologia" autocomplete="off" onkeyup="buscarPosologia(this)" onclick="mostrarPosologias(this)">
+          </div>
+          <div class="sugestoes"></div>
+        </div>
+      </div>
+      <div class="tipo-comprimido-wrapper">
         <div class="input-com-icone">
           <span class="input-icone-esq" aria-hidden="true">
             <svg class="ico-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"/>
-              <polyline points="12 6 12 12 16 14"/>
+              <circle cx="12" cy="12" r="9"/>
+              <line x1="8" y1="12" x2="16" y2="12"/>
             </svg>
           </span>
-          <input type="text" class="pos" placeholder="Posologia" autocomplete="off" onkeyup="buscarPosologia(this)" onclick="mostrarPosologias(this)">
+          <select class="tipo-comprimido" onkeydown="avancarComEnter(event, '.pos')">
+            <option value="">Selecione 1 tipo de comprimido</option>
+            <option value="Comprimido">Comprimido</option>
+            <option value="Comprimido de liberação prolongada">Comprimido de liberação prolongada</option>
+          </select>
         </div>
-        <div class="sugestoes"></div>
       </div>
     </div>
     <div class="uso-tempo-container">
@@ -5937,6 +5961,8 @@ function limparCamposFormularioMedicamento(focarNome = false) {
     i.classList.remove('campo-invalido');
   });
   g.querySelectorAll('select').forEach(s => s.selectedIndex = 0);
+  const splitRow = g.querySelector('.linha-posologia-split');
+  if (splitRow) splitRow.classList.remove('com-tipo');
   const wrapperTipo = g.querySelector('.tipo-comprimido-wrapper');
   if (wrapperTipo) wrapperTipo.style.display = 'none';
   const outroWrapper = g.querySelector('.outro-wrapper');
