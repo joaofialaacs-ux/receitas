@@ -6247,22 +6247,24 @@ function atualizarVisibilidadeTipoComprimido(selectForma) {
 
   if (selectForma.value === 'cps') {
     selectTipo.innerHTML = `
-      <option value="">Selecione 1 tipo de comprimido</option>
+      <option value="">Selecione 1 tipo de comprimido...</option>
       <option value="Comprimido">Comprimido</option>
       <option value="Comprimido de liberação prolongada">Comprimido de liberação prolongada</option>
+	  <option value="Comprimido de liberação controlada">Comprimido de liberação controlada</option>
     `;
-    if (valorAtual === 'Comprimido' || valorAtual === 'Comprimido de liberação prolongada') {
+    if (valorAtual === 'Comprimido' || valorAtual === 'Comprimido de liberação prolongada' || valorAtual === 'Comprimido de liberação controlada') {
       selectTipo.value = valorAtual;
     }
     wrapper.style.display = 'block';
     if (splitRow) splitRow.classList.add('com-tipo');
   } else if (selectForma.value === 'cap') {
     selectTipo.innerHTML = `
-      <option value="">Selecione 1 tipo de cápsula</option>
+      <option value="">Selecione 1 tipo de cápsula...</option>
       <option value="Cápsula">Cápsula</option>
       <option value="Cápsula de liberação prolongada">Cápsula de liberação prolongada</option>
+	  <option value="Cápsula de liberação controlada">Cápsula de liberação controlada</option>
     `;
-    if (valorAtual === 'Cápsula' || valorAtual === 'Cápsula de liberação prolongada') {
+    if (valorAtual === 'Cápsula' || valorAtual === 'Cápsula de liberação prolongada' || valorAtual === 'Cápsula de liberação controlada') {
       selectTipo.value = valorAtual;
     }
     wrapper.style.display = 'block';
@@ -6354,6 +6356,7 @@ function criarFormularioFixoMedicamento(){
             <option value="">Selecione 1 tipo de comprimido</option>
             <option value="Comprimido">Comprimido</option>
             <option value="Comprimido de liberação prolongada">Comprimido de liberação prolongada</option>
+			<option value="Comprimido de liberação controlada">Comprimido de liberação controlada</option>
           </select>
         </div>
       </div>
