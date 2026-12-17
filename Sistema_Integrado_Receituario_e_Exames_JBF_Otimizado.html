@@ -9313,6 +9313,16 @@ function selecionarMedicoParaSessao(index) {
   renderizarTabelaMedicos();
 }
 
+function removerMedicoDaSessao() {
+  try {
+    localStorage.removeItem(CHAVE_MEDICO_SESSAO);
+  } catch (e) {
+    console.error('Erro ao remover médico da sessão:', e);
+  }
+  atualizarBotaoMedicoHeader();
+  renderizarTabelaMedicos();
+}
+
 function renderizarTabelaMedicos() {
   const corpo = document.getElementById('corpoTabelaMedicos');
   if (!corpo) return;
@@ -9331,9 +9341,10 @@ function renderizarTabelaMedicos() {
         <td>${m.registro || '-'}</td>
         <td>${m.especialidade || '-'}</td>
         <td style="text-align: right; white-space: nowrap;">
-          <button type="button" class="${isSel ? 'btn-util' : ''}" style="padding: 5px 10px; font-size: 11.5px;" onclick="selecionarMedicoParaSessao(${idx})">
-            ${isSel ? '✓ Selecionado' : 'Selecionar Médico'}
-          </button>
+          ${isSel
+            ? `<button type="button" class="btn-remover-med" style="padding: 5px 10px; font-size: 11.5px;" onclick="removerMedicoDaSessao()">Remover da Sessão</button>`
+            : `<button type="button" style="padding: 5px 10px; font-size: 11.5px;" onclick="selecionarMedicoParaSessao(${idx})">Selecionar Médico</button>`
+          }
         </td>
       </tr>
     `;
@@ -9358,7 +9369,18 @@ function renderizarTabelaMedicos() {
    e o carimbo/assinatura (nome + RMS em negrito, especialidade normal) */
 function injetarDadosMedicoNaImpressao() {
   const med = obterMedicoSelecionado();
-  if (!med) return;
+
+  // Se NÃO houver médico selecionado:
+  // não injeta o bloco EMITENTE e garante o texto padrão no carimbo em ambas as receitas
+  if (!med) {
+    document.querySelectorAll('#printArea .receita.comum .linha-assinatura-comum').forEach(ass => {
+      ass.innerHTML = 'Assinatura e Carimbo do Médico';
+    });
+    document.querySelectorAll('#printArea .receita.especial .linha-carimbo-assinatura').forEach(ass => {
+      ass.innerHTML = 'Assinatura e Carimbo do Médico';
+    });
+    return;
+  }
 
   const blocoEmitente = `
     <div style="font-size: 11px; line-height: 1.3; margin-bottom: 6px; padding-bottom: 5px; border-bottom: 1px solid #000;">
@@ -9397,24 +9419,14 @@ function injetarDadosMedicoNaImpressao() {
   });
 }
 
-/* Validação obrigatória antes de imprimir Receita Comum / Especial */
+/* Removida a validação obrigatória de médico antes de imprimir */
 const _imprimirOrigSemMedico = imprimir;
 imprimir = async function() {
-  if (!obterMedicoSelecionado()) {
-    alert('Por favor, selecione um médico antes de imprimir a receita.');
-    abrirModalMedicos();
-    return;
-  }
   await _imprimirOrigSemMedico();
 };
 
 const _imprimirEmBrancoOrigSemMedico = imprimirEmBranco;
 imprimirEmBranco = function() {
-  if (!obterMedicoSelecionado()) {
-    alert('Por favor, selecione um médico antes de imprimir a receita.');
-    abrirModalMedicos();
-    return;
-  }
   _imprimirEmBrancoOrigSemMedico();
 };
 
