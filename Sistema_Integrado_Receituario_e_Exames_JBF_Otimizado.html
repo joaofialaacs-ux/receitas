@@ -1829,26 +1829,64 @@ button:disabled {
   border-color: var(--danger);
 }
 
-/* DOCK FLUTUANTE DE IMPRESSÃO */
+/* DOCK FLUTUANTE DE IMPRESSÃO (COMPACTO E ARRASTÁVEL) */
 .botoes-principais-impressao {
   position: fixed;
   bottom: 14px;
   left: 50%;
   transform: translateX(-50%);
-  width: calc(100% - 32px);
-  max-width: 940px;
+  width: calc(100% - 24px);
+  max-width: 470px;
   z-index: 950;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 5px;
   margin: 0;
-  padding: 9px 11px;
+  padding: 5px 7px;
   background: rgba(15, 23, 42, 0.94);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 2px solid var(--panel-border);
-  border-radius: 16px;
-  box-shadow: 0 18px 36px -8px rgba(15, 23, 42, 0.48);
+  border: 1.5px solid var(--panel-border);
+  border-radius: 12px;
+  box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.48);
+  touch-action: none;
+  user-select: none;
+}
+
+.botoes-principais-impressao.dock-arrastando {
+  cursor: grabbing !important;
+  box-shadow: 0 18px 34px -6px rgba(15, 23, 42, 0.65);
+  opacity: 0.95;
+}
+
+.dock-drag-handle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 18px;
+  height: 28px;
+  cursor: grab;
+  color: rgba(255, 255, 255, 0.6);
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.dock-drag-handle:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.dock-drag-handle:active {
+  cursor: grabbing;
+}
+
+.botoes-principais-impressao .ico-svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
 }
 
 [data-tema="preto"] .botoes-principais-impressao {
@@ -1860,14 +1898,15 @@ button:disabled {
   background-size: 200% 200% !important;
   animation: rainbowFlow 5s ease infinite !important;
   color: #fff !important;
-  font-size: 14px !important;
+  font-size: 10.5px !important;
   font-weight: 800 !important;
-  flex: 1.4;
-  padding: 11px 16px !important;
-  border-radius: 11px !important;
+  flex: 1.3;
+  padding: 6px 8px !important;
+  border-radius: 8px !important;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
-  box-shadow: 0 4px 16px var(--panel-glow);
+  box-shadow: 0 3px 10px var(--panel-glow);
   border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  line-height: 1.2 !important;
 }
 
 .btn-imprimir-principal:hover {
@@ -1878,11 +1917,12 @@ button:disabled {
   background: rgba(255, 255, 255, 0.1) !important;
   color: #f8fafc !important;
   border: 1px solid rgba(255, 255, 255, 0.25) !important;
-  font-size: 12.5px !important;
+  font-size: 10px !important;
   font-weight: 600 !important;
   flex: 1;
-  padding: 11px 14px !important;
-  border-radius: 11px !important;
+  padding: 6px 7px !important;
+  border-radius: 8px !important;
+  line-height: 1.2 !important;
 }
 
 .btn-receita-branco:hover {
@@ -1892,12 +1932,13 @@ button:disabled {
 .btn-declaracao-dock {
   background: var(--theme-diag) !important;
   color: #fff !important;
-  font-size: 12.5px !important;
+  font-size: 10px !important;
   font-weight: 700 !important;
   flex: 1;
-  padding: 11px 14px !important;
-  border-radius: 11px !important;
+  padding: 6px 7px !important;
+  border-radius: 8px !important;
   opacity: 0.92;
+  line-height: 1.2 !important;
 }
 
 .btn-declaracao-dock:disabled {
@@ -1908,15 +1949,16 @@ button:disabled {
 
 @media (max-width: 720px) {
   body {
-    padding-bottom: 185px;
+    padding-bottom: 140px;
   }
   .botoes-principais-impressao {
-    flex-direction: column;
+    max-width: calc(100% - 16px);
+    flex-wrap: wrap;
     bottom: 10px;
-    padding: 10px;
+    padding: 6px;
   }
   .botoes-principais-impressao button {
-    width: 100%;
+    flex: 1 1 30%;
   }
 }
 
@@ -4418,6 +4460,7 @@ button:disabled {
 
   <!-- DOCK FLUTUANTE DE AÇÕES DE IMPRESSÃO - RECEITUÁRIO -->
   <div class="botoes-principais-impressao" id="dockBotoesReceituario">
+    <div class="dock-drag-handle" title="Arrastar barra de botões" aria-label="Arrastar barra de botões">⋮⋮</div>
     <button type="button" class="btn-imprimir-principal" onclick="imprimir()">
       <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <polyline points="6 9 6 2 18 2 18 9"/>
@@ -4447,6 +4490,7 @@ button:disabled {
 
   <!-- DOCK FLUTUANTE DE AÇÕES DE IMPRESSÃO - SOLICITAÇÃO DE EXAMES -->
   <div class="botoes-principais-impressao" id="dockBotoesExames" style="display: none;">
+    <div class="dock-drag-handle" title="Arrastar barra de botões" aria-label="Arrastar barra de botões">⋮⋮</div>
     <button type="button" class="btn-imprimir-principal" onclick="imprimirSolicitacaoExame()">
       <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <polyline points="6 9 6 2 18 2 18 9"/>
@@ -9411,5 +9455,97 @@ imprimirAposImagens = function() {
 atualizarBotaoMedicoHeader();
 </script>
 
+
+<script>
+/* ARRASTAR DOCK DE BOTÕES FLUTUANTES (COM MEMÓRIA NO LOCALSTORAGE) */
+(function() {
+  const STORAGE_KEY = 'jbf_dock_botoes_pos';
+  const docks = document.querySelectorAll('.botoes-principais-impressao');
+
+  function limitarNaTela(left, top, el) {
+    const rect = el.getBoundingClientRect();
+    const maxLeft = Math.max(4, window.innerWidth - rect.width - 4);
+    const maxTop = Math.max(4, window.innerHeight - rect.height - 4);
+    return {
+      left: Math.min(Math.max(4, left), maxLeft),
+      top: Math.min(Math.max(4, top), maxTop)
+    };
+  }
+
+  function aplicarPosicao(el, left, top) {
+    el.style.left = left + 'px';
+    el.style.top = top + 'px';
+    el.style.bottom = 'auto';
+    el.style.transform = 'none';
+  }
+
+  function restaurarPosicao(el) {
+    try {
+      const salvo = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (salvo && typeof salvo.left === 'number' && typeof salvo.top === 'number') {
+        const pos = limitarNaTela(salvo.left, salvo.top, el);
+        aplicarPosicao(el, pos.left, pos.top);
+      }
+    } catch (e) {}
+  }
+
+  docks.forEach(dock => {
+    restaurarPosicao(dock);
+
+    let arrastando = false;
+    let offsetX = 0;
+    let offsetY = 0;
+    let moveu = false;
+
+    dock.addEventListener('pointerdown', (e) => {
+      // Permite arrastar pela alça ou pela área livre do card (não interfere nos botões)
+      const ehHandle = e.target.closest('.dock-drag-handle');
+      const ehBotao = e.target.closest('button');
+      if (!ehHandle && ehBotao) return;
+
+      arrastando = true;
+      moveu = false;
+      const rect = dock.getBoundingClientRect();
+      offsetX = e.clientX - rect.left;
+      offsetY = e.clientY - rect.top;
+      dock.classList.add('dock-arrastando');
+      try { dock.setPointerCapture(e.pointerId); } catch (err) {}
+      e.preventDefault();
+    });
+
+    dock.addEventListener('pointermove', (e) => {
+      if (!arrastando) return;
+      moveu = true;
+      const pos = limitarNaTela(e.clientX - offsetX, e.clientY - offsetY, dock);
+      docks.forEach(d => aplicarPosicao(d, pos.left, pos.top));
+    });
+
+    const finalizarArraste = (e) => {
+      if (!arrastando) return;
+      arrastando = false;
+      dock.classList.remove('dock-arrastando');
+      if (moveu) {
+        const rect = dock.getBoundingClientRect();
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ left: rect.left, top: rect.top }));
+        } catch (err) {}
+      }
+    };
+
+    dock.addEventListener('pointerup', finalizarArraste);
+    dock.addEventListener('pointercancel', finalizarArraste);
+  });
+
+  window.addEventListener('resize', () => {
+    docks.forEach(dock => {
+      if (dock.style.top && dock.style.top !== 'auto') {
+        const rect = dock.getBoundingClientRect();
+        const pos = limitarNaTela(rect.left, rect.top, dock);
+        aplicarPosicao(dock, pos.left, pos.top);
+      }
+    });
+  });
+})();
+</script>
 </body>
 </html>
