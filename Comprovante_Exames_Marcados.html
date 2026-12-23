@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Comanda de Exames</title>
+<style>
+  @page {
+    size: A4 landscape;
+    margin: 5mm;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    font-size: 3.6mm;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #eef3f8;
+    min-height: 100vh;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Botão imprimir: Azul Royal e borda dourada */
+  .print-btn {
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 2.5mm;
+    padding: 2.5mm 5mm;
+    background: #4169E1; /* Azul Royal */
+    color: #fff;
+    border: 2px solid #D4AF37; /* Borda Dourada */
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+  }
+  .print-btn:hover {
+    background: #3154c2;
+  }
+
+  @media print {
+    .print-btn {
+      display: none !important;
+    }
+    html, body {
+      width: 287mm;
+      height: 198mm;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #fff;
+      min-height: auto !important;
+      overflow: hidden;
+    }
+    .page {
+      box-shadow: none;
+      padding: 0 !important;
+      margin: 0 !important;
+      width: 287mm !important;
+      height: 194mm !important;
+      gap: 4mm !important;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .card {
+      height: 93mm !important;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+  }
+
+  .page {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 6mm;
+    padding: 6mm;
+    width: 297mm; /* Largura A4 landscape */
+    height: 198mm; /* Altura A4 landscape com folga */
+    background: #fff;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+  }
+
+  .card {
+    border: 0.45mm solid #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    height: 89mm;
+    width: 100%;
+    background: #fff;
+    font-size: 3.6mm;
+    overflow: hidden;
+  }
+
+  /* Cabeçalho pequeno azul escuro e dourado */
+  .card-header {
+    background: #0B1F3A; /* Azul escuro */
+    color: #F5D061;      /* Dourado */
+    border-bottom: 0.8mm solid #D4AF37;
+    height: 10.5mm;
+    padding: 0 3mm;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 3.3mm;
+    font-weight: bold;
+    letter-spacing: 0.3px;
+  }
+
+  .brasao-img {
+    height: 100%;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+
+  .card-header .header-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.5mm;
+  }
+
+  .card-body {
+    padding: 2.2mm 3.5mm 2.5mm 3.5mm;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .titulo-card {
+    text-align: center;
+    font-weight: bold;
+    font-size: 4.5mm;
+    margin-bottom: 1.5mm;
+    text-transform: uppercase;
+    text-decoration: underline;
+    color: #000;
+  }
+
+  .line {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.4mm;
+    gap: 1.5mm;
+    color: #000;
+  }
+
+  .line label {
+    font-weight: bold;
+    margin-right: 0.5mm;
+  }
+
+  .icon {
+    width: 4.2mm;
+    height: 4.2mm;
+    flex-shrink: 0;
+    vertical-align: middle;
+  }
+
+  .jejum {
+    margin-left: 5mm;
+  }
+
+  .exame-row {
+    display: flex;
+    align-items: flex-start;
+    margin-top: 1mm;
+  }
+
+  .exame-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.5mm;
+    font-weight: bold;
+    white-space: nowrap;
+    margin-right: 2mm;
+  }
+
+  /* Ajustes na tabela de exames */
+  .exame-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .exame-table td:first-child {
+    text-align: right;      /* exame alinhado à direita */
+    padding-right: 3mm;     /* espaço antes do ( ) */
+  }
+
+  .exame-table td:last-child {
+    text-align: center;     /* parênteses alinhados */
+    width: 13mm;            /* largura fixa da coluna */
+  }
+
+  .exame-table td {
+    line-height: 4.8mm;
+    font-size: 4.2mm;
+    vertical-align: middle;
+  }
+
+  .exame-label-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1.8mm;
+  }
+
+  .obs {
+    margin-top: auto;
+    font-size: 3.7mm;
+    line-height: 4.5mm;
+    color: #000;
+    border-top: 0.25mm dashed #888;
+    padding-top: 1.3mm;
+  }
+
+  .obs-line {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5mm;
+    margin-bottom: 0.8mm;
+  }
+
+  .underline {
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+
+<button class="print-btn" onclick="imprimirComSeguranca()">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="6 9 6 2 18 2 18 9"></polyline>
+    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+    <rect x="6" y="14" width="12" height="8"></rect>
+  </svg>
+  Imprimir
+</button>
+
+<div class="page">
+  <!-- CARD 1 -->
+  <div class="card">
+    <div class="card-header">
+      <span class="header-left">
+        CENTRO DE SAÚDE III DE REGINÓPOLIS
+      </span>
+      <img src="brasao.png" alt="Brasão" class="brasao-img">
+    </div>
+    <div class="card-body">
+      <div class="titulo-card">EXAMES</div>
+      <div class="line">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        <label>NOME:</label> ______________________________________________________
+      </div><br>
+      <div class="line">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        <label>DIA:</label> ____ / ____ / _______ &nbsp; ÀS 07:00 H ( &nbsp;) &nbsp; ÀS 07:30 H ( &nbsp;)
+      </div>
+      <div class="line">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        <label>JEJUM:</label> SIM ( &nbsp; ) <span class="jejum">NÃO ( &nbsp; ) &nbsp;&nbsp; <strong>12h (&nbsp;&nbsp;) &nbsp;&nbsp; 8h (&nbsp;&nbsp;)</strong></span>
+      </div>
+
+      <div class="exame-row">
+        <div class="exame-left">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l1 9-4 9-4-9 1-9z"></path></svg>
+          <strong>EXAME:</strong>
+        </div>
+        <table class="exame-table">
+          <tr>
+            <td><span class="exame-label-wrap"><svg class="icon" viewBox="0 0 24 24" fill="#c0392b" stroke="#7b241c" stroke-width="1.5"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg> SANGUE</span></td>
+            <td>( &nbsp; )</td>
+          </tr>
+          <tr>
+            <td><span class="exame-label-wrap"><svg class="icon" viewBox="0 0 24 24" fill="#f4d03f" stroke="#9a7d0a" stroke-width="1.5"><path d="M6 3h12l-1 16a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 3z"></path><line x1="6" y1="8" x2="18" y2="8"></line></svg> URINA</span></td>
+            <td>( &nbsp; )</td>
+          </tr>
+          <tr>
+            <td><span class="exame-label-wrap"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#5d4037" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="7" width="12" height="14" rx="2"></rect><path d="M8 7V4h8v3"></path><line x1="6" y1="12" x2="18" y2="12"></line></svg> FEZES</span></td>
+            <td>( &nbsp; )</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="line" style="margin-top:2mm;">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-7 4 14 3-7h6"></path></svg>
+        <strong>PROLACTINA</strong> - repouso 30 minutos ( &nbsp; )
+      </div>
+
+      <div class="obs">
+        <div class="obs-line">
+          <svg class="icon" viewBox="0 0 24 24" fill="#5dade2" stroke="#1b4f72" stroke-width="1.5"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+          <span>Tomar bastante água nos 3 dias antes do exame</span>
+        </div>
+        <div class="obs-line">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+          <span>Obs.: <span class="underline">é necessário apresentar esta comanda para retirar os resultados dos exames</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 2 -->
+  <div class="card">
+    <div class="card-header">
+      <span class="header-left">
+        CENTRO DE SAÚDE III DE REGINÓPOLIS
+      </span>
+      <img src="brasao.png" alt="Brasão" class="brasao-img">
+    </div>
+    <div class="card-body">
+      <div class="titulo-card">EXAMES</div>
+      <div class="line">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        <label>NOME:</label> ______________________________________________________
+      </div><br>
+      <div class="line">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        <label>DIA:</label> ____ / ____ / _______ &nbsp; ÀS 07:00 H ( &nbsp;) &nbsp; ÀS 07:30 H ( &nbsp;)
+      </div>
+      <div class="line">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        <label>JEJUM:</label> SIM ( &nbsp; ) <span class="jejum">NÃO ( &nbsp; ) &nbsp;&nbsp; <strong>12h (&nbsp;&nbsp;) &nbsp;&nbsp; 8h (&nbsp;&nbsp;)</strong></span>
+      </div>
+
+      <div class="exame-row">
+        <div class="exame-left">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l1 9-4 9-4-9 1-9z"></path></svg>
+          <strong>EXAME:</strong>
+        </div>
+        <table class="exame-table">
+          <tr>
+            <td><span class="exame-label-wrap"><svg class="icon" viewBox="0 0 24 24" fill="#c0392b" stroke="#7b241c" stroke-width="1.5"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg> SANGUE</span></td>
+            <td>( &nbsp; )</td>
+          </tr>
+          <tr>
+            <td><span class="exame-label-wrap"><svg class="icon" viewBox="0 0 24 24" fill="#f4d03f" stroke="#9a7d0a" stroke-width="1.5"><path d="M6 3h12l-1 16a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 3z"></path><line x1="6" y1="8" x2="18" y2="8"></line></svg> URINA</span></td>
+            <td>( &nbsp; )</td>
+          </tr>
+          <tr>
+            <td><span class="exame-label-wrap"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#5d4037" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="7" width="12" height="14" rx="2"></rect><path d="M8 7V4h8v3"></path><line x1="6" y1="12" x2="18" y2="12"></line></svg> FEZES</span></td>
+            <td>( &nbsp; )</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="line" style="margin-top:2mm;">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-7 4 14 3-7h6"></path></svg>
+        <strong>PROLACTINA</strong> - repouso 30 minutos ( &nbsp; )
+      </div>
+
+      <div class="obs">
+        <div class="obs-line">
+          <svg class="icon" viewBox="0 0 24 24" fill="#5dade2" stroke="#1b4f72" stroke-width="1.5"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+          <span>Tomar bastante água nos 3 dias antes do exame</span>
+        </div>
+        <div class="obs-line">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+          <span>Obs.: <span class="underline">é necessário apresentar esta comanda para retirar os resultados dos exames</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 3 -->
+  <div class="card">
+    <div class="card-header">
+      <span class="header-left">
+        CENTRO DE SAÚDE III DE REGINÓPOLIS
+      </span>
+      <img src="brasao.png" alt="Brasão" class="brasao-img">
+    </div>
+    <div class="card-body">
+      <div class="titulo-card">EXAMES</div>
+      <div class="line">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        <label>NOME:</label> ______________________________________________________
+      </div><br>
+      <div class="line">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        <label>DIA:</label> ____ / ____ / _______ &nbsp; ÀS 07:00 H ( &nbsp;) &nbsp; ÀS 07:30 H ( &nbsp;)
+      </div>
+      <div class="line">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        <label>JEJUM:</label> SIM ( &nbsp; ) <span class="jejum">NÃO ( &nbsp; ) &nbsp;&nbsp; <strong>12h (&nbsp;&nbsp;) &nbsp;&nbsp; 8h (&nbsp;&nbsp;)</strong></span>
+      </div>
+
+      <div class="exame-row">
+        <div class="exame-left">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l1 9-4 9-4-9 1-9z"></path></svg>
+          <strong>EXAME:</strong>
+        </div>
+        <table class="exame-table">
+          <tr>
+            <td><span class="exame-label-wrap"><svg class="icon" viewBox="0 0 24 24" fill="#c0392b" stroke="#7b241c" stroke-width="1.5"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg> SANGUE</span></td>
+            <td>( &nbsp; )</td>
+          </tr>
+          <tr>
+            <td><span class="exame-label-wrap"><svg class="icon" viewBox="0 0 24 24" fill="#f4d03f" stroke="#9a7d0a" stroke-width="1.5"><path d="M6 3h12l-1 16a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 3z"></path><line x1="6" y1="8" x2="18" y2="8"></line></svg> URINA</span></td>
+            <td>( &nbsp; )</td>
+          </tr>
+          <tr>
+            <td><span class="exame-label-wrap"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#5d4037" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="7" width="12" height="14" rx="2"></rect><path d="M8 7V4h8v3"></path><line x1="6" y1="12" x2="18" y2="12"></line></svg> FEZES</span></td>
+            <td>( &nbsp; )</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="line" style="margin-top:2mm;">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-7 4 14 3-7h6"></path></svg>
+        <strong>PROLACTINA</strong> - repouso 30 minutos ( &nbsp; )
+      </div>
+
+      <div class="obs">
+        <div class="obs-line">
+          <svg class="icon" viewBox="0 0 24 24" fill="#5dade2" stroke="#1b4f72" stroke-width="1.5"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+          <span>Tomar bastante água nos 3 dias antes do exame</span>
+        </div>
+        <div class="obs-line">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+          <span>Obs.: <span class="underline">é necessário apresentar esta comanda para retirar os resultados dos exames</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 4 -->
+  <div class="card">
+    <div class="card-header">
+      <span class="header-left">
+        CENTRO DE SAÚDE III DE REGINÓPOLIS
+      </span>
+      <img src="brasao.png" alt="Brasão" class="brasao-img">
+    </div>
+    <div class="card-body">
+      <div class="titulo-card">EXAMES</div>
+      <div class="line">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        <label>NOME:</label> ______________________________________________________
+      </div><br>
+      <div class="line">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        <label>DIA:</label> ____ / ____ / _______ &nbsp; ÀS 07:00 H ( &nbsp;) &nbsp; ÀS 07:30 H ( &nbsp;)
+      </div>
+      <div class="line">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        <label>JEJUM:</label> SIM ( &nbsp; ) <span class="jejum">NÃO ( &nbsp; ) &nbsp;&nbsp; <strong>12h (&nbsp;&nbsp;) &nbsp;&nbsp; 8h (&nbsp;&nbsp;)</strong></span>
+      </div>
+
+      <div class="exame-row">
+        <div class="exame-left">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l1 9-4 9-4-9 1-9z"></path></svg>
+          <strong>EXAME:</strong>
+        </div>
+        <table class="exame-table">
+          <tr>
+            <td><span class="exame-label-wrap"><svg class="icon" viewBox="0 0 24 24" fill="#c0392b" stroke="#7b241c" stroke-width="1.5"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg> SANGUE</span></td>
+            <td>( &nbsp; )</td>
+          </tr>
+          <tr>
+            <td><span class="exame-label-wrap"><svg class="icon" viewBox="0 0 24 24" fill="#f4d03f" stroke="#9a7d0a" stroke-width="1.5"><path d="M6 3h12l-1 16a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 3z"></path><line x1="6" y1="8" x2="18" y2="8"></line></svg> URINA</span></td>
+            <td>( &nbsp; )</td>
+          </tr>
+          <tr>
+            <td><span class="exame-label-wrap"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#5d4037" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="7" width="12" height="14" rx="2"></rect><path d="M8 7V4h8v3"></path><line x1="6" y1="12" x2="18" y2="12"></line></svg> FEZES</span></td>
+            <td>( &nbsp; )</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="line" style="margin-top:2mm;">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-7 4 14 3-7h6"></path></svg>
+        <strong>PROLACTINA</strong> - repouso 30 minutos ( &nbsp; )
+      </div>
+
+      <div class="obs">
+        <div class="obs-line">
+          <svg class="icon" viewBox="0 0 24 24" fill="#5dade2" stroke="#1b4f72" stroke-width="1.5"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+          <span>Tomar bastante água nos 3 dias antes do exame</span>
+        </div>
+        <div class="obs-line">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+          <span>Obs.: <span class="underline">é necessário apresentar esta comanda para retirar os resultados dos exames</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+  function imprimirComSeguranca() {
+    const imagens = Array.from(document.querySelectorAll('img.brasao-img'));
+
+    const todasCarregadas = imagens.every(img => img.complete && img.naturalWidth > 0);
+    if (todasCarregadas) {
+      window.print();
+      return;
+    }
+
+    const promessas = imagens.map(img => {
+      return new Promise(resolve => {
+        if (img.complete) {
+          resolve();
+        } else {
+          img.addEventListener('load', resolve, { once: true });
+          img.addEventListener('error', resolve, { once: true });
+        }
+      });
+    });
+
+    Promise.all(promessas).then(() => {
+      // Pequena pausa para garantir renderização da imagem antes da caixa de impressão
+      setTimeout(() => {
+        window.print();
+      }, 150);
+    });
+  }
+</script>
+</body>
+</html>
