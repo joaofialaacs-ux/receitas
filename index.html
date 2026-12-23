@@ -147,7 +147,6 @@
             position: relative;
         }
 
-        /* Caixinha elegante ao redor de cada ícone */
         .icon-box {
             width: 30px;
             height: 30px;
@@ -270,7 +269,6 @@
             min-width: 0;
         }
 
-        /* Barra superior mobile */
         .mobile-header {
             display: none;
             background: linear-gradient(90deg, var(--roxo-escuro), var(--roxo-profundo));
@@ -291,44 +289,249 @@
             cursor: pointer;
         }
 
-        /* Tela inicial de boas-vindas */
+        /* ================= TELA DINÂMICA DE SAÚDE DA FAMÍLIA (TELA CHEIA) ================= */
         .welcome-screen {
             flex: 1;
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
+            background: linear-gradient(-45deg, #240b4c, #4c1d95, #312e81, #5b21b6);
+            background-size: 400% 400%;
+            animation: gradienteVivo 16s ease infinite;
+        }
+
+        @keyframes gradienteVivo {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Feixe de brilho que se movimenta por toda a área */
+        .shimmer-overlay {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                115deg,
+                transparent 35%,
+                rgba(255, 255, 255, 0.04) 44%,
+                rgba(253, 224, 71, 0.14) 50%,
+                rgba(255, 255, 255, 0.04) 56%,
+                transparent 65%
+            );
+            animation: brilhoDeslizando 7s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        @keyframes brilhoDeslizando {
+            0% { transform: translateX(-35%) translateY(-10%) rotate(0deg); }
+            50% { transform: translateX(35%) translateY(10%) rotate(0deg); }
+            100% { transform: translateX(-35%) translateY(-10%) rotate(0deg); }
+        }
+
+        /* Brilhos circulares suaves ao fundo */
+        .glow-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(70px);
+            pointer-events: none;
+            z-index: 1;
+            animation: flutuarOrbe 10s ease-in-out infinite alternate;
+        }
+
+        .glow-orb.orb-1 {
+            width: 420px;
+            height: 420px;
+            background: rgba(167, 139, 250, 0.28);
+            top: -80px;
+            right: -60px;
+        }
+
+        .glow-orb.orb-2 {
+            width: 360px;
+            height: 360px;
+            background: rgba(234, 179, 8, 0.18);
+            bottom: 80px;
+            left: -60px;
+            animation-delay: -4s;
+        }
+
+        @keyframes flutuarOrbe {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(40px, 30px) scale(1.12); }
+        }
+
+        /* Partículas flutuantes */
+        .particles {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(253, 224, 71, 0.55);
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(253, 224, 71, 0.8);
+            animation: subirParticula linear infinite;
+        }
+
+        .particle:nth-child(1) { width: 6px; height: 6px; left: 12%; animation-duration: 11s; animation-delay: 0s; }
+        .particle:nth-child(2) { width: 4px; height: 4px; left: 25%; animation-duration: 14s; animation-delay: 2s; }
+        .particle:nth-child(3) { width: 8px; height: 8px; left: 40%; animation-duration: 16s; animation-delay: 4s; }
+        .particle:nth-child(4) { width: 5px; height: 5px; left: 60%; animation-duration: 12s; animation-delay: 1s; }
+        .particle:nth-child(5) { width: 7px; height: 7px; left: 78%; animation-duration: 15s; animation-delay: 3s; }
+        .particle:nth-child(6) { width: 4px; height: 4px; left: 88%; animation-duration: 10s; animation-delay: 5s; }
+
+        @keyframes subirParticula {
+            0% { transform: translateY(105vh) scale(0.5); opacity: 0; }
+            20% { opacity: 0.8; }
+            80% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+
+        /* Conteúdo Central (Saúde da Família) */
+        .hero-scene {
+            position: relative;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
             text-align: center;
-            padding: 25px;
-            background: radial-gradient(circle at center, #ffffff 0%, #ede9fe 100%);
+            padding: 20px;
+            margin-bottom: 60px;
         }
 
-        .welcome-card {
-            max-width: 500px;
-            background: #fff;
-            padding: 36px 28px;
-            border-radius: 16px;
-            border-top: 5px solid var(--roxo-medio);
-            border-bottom: 4px solid var(--dourado);
-            box-shadow: 0 10px 30px rgba(59, 18, 120, 0.1);
+        .family-graphic {
+            width: clamp(220px, 32vw, 340px);
+            height: clamp(220px, 32vw, 340px);
+            filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.35));
+            animation: flutuarSuave 5s ease-in-out infinite;
         }
 
-        .welcome-card i {
-            font-size: 3rem;
-            color: var(--roxo-medio);
-            margin-bottom: 14px;
+        @keyframes flutuarSuave {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
         }
 
-        .welcome-card h2 {
-            color: var(--roxo-profundo);
-            font-size: 1.35rem;
-            margin-bottom: 8px;
+        /* Pulso no coração */
+        .pulse-heart {
+            transform-origin: 200px 145px;
+            animation: batimento 2.2s ease-in-out infinite;
         }
 
-        .welcome-card p {
-            color: #555;
-            font-size: 0.95rem;
-            line-height: 1.5;
+        @keyframes batimento {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.06); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.04); }
+            70% { transform: scale(1); }
+        }
+
+        /* Linha de batimento cardíaco desenhando */
+        .heartbeat-line {
+            stroke-dasharray: 220;
+            stroke-dashoffset: 220;
+            animation: desenharPulso 3.5s linear infinite;
+        }
+
+        @keyframes desenharPulso {
+            0% { stroke-dashoffset: 220; opacity: 0.2; }
+            50% { stroke-dashoffset: 0; opacity: 1; }
+            85% { stroke-dashoffset: 0; opacity: 1; }
+            100% { stroke-dashoffset: -220; opacity: 0; }
+        }
+
+        /* Anéis de energia ao redor */
+        .energy-ring {
+            transform-origin: 200px 200px;
+            animation: expandirAnel 4s ease-out infinite;
+        }
+
+        .energy-ring.ring-2 {
+            animation-delay: 2s;
+        }
+
+        @keyframes expandirAnel {
+            0% { transform: scale(0.85); opacity: 0.55; }
+            100% { transform: scale(1.3); opacity: 0; }
+        }
+
+        .hero-title {
+            margin-top: 12px;
+            color: #ffffff;
+            font-size: clamp(1.35rem, 2.5vw, 2.15rem);
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+        }
+
+        .hero-title span {
+            color: var(--dourado-brilho);
+        }
+
+        .hero-subtitle {
+            margin-top: 8px;
+            color: var(--lilas-suave);
+            font-size: clamp(0.9rem, 1.3vw, 1.1rem);
+            font-weight: 400;
+            max-width: 560px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+        }
+
+        /* ================= ONDAS ANIMADAS NA BASE ================= */
+        .waves-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            line-height: 0;
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 200%;
+            height: 100%;
+        }
+
+        .wave-svg-1 {
+            animation: moverOnda 18s linear infinite;
+            opacity: 0.35;
+        }
+
+        .wave-svg-2 {
+            animation: moverOndaReverso 13s linear infinite;
+            opacity: 0.5;
+        }
+
+        .wave-svg-3 {
+            animation: moverOnda 9s linear infinite;
+            opacity: 0.85;
+        }
+
+        @keyframes moverOnda {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @keyframes moverOndaReverso {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
         }
 
         /* Iframe onde as páginas abrem */
@@ -388,7 +591,6 @@
 
     <!-- MENU LATERAL ESQUERDO -->
     <aside class="sidebar" id="sidebar">
-        <!-- Botão para recuar/expandir o menu no computador -->
         <button class="collapse-btn" onclick="recuarMenu()" title="Recuar / Expandir Menu">
             <i class="fa-solid fa-angles-left"></i>
         </button>
@@ -401,22 +603,16 @@
             <p>Reginópolis - SP • SUS</p>
         </div>
 
-        <!-- =====================================================================
-             LINKS DO SISTEMA
-        ====================================================================== -->
         <nav class="nav-menu">
-            
-            <!-- 1. Receituário Médico e Solicitações de Exames -->
             <a href="https://joaofialaacs-ux.github.io/receitas/Sistema_Integrado_Receituario_e_Exames_JBF_Otimizado" 
                class="nav-btn" 
                target="painel_principal" 
-               title="Receituário Médico e Solicitações de Exames"
+               title="Receituário e Exames"
                onclick="abrirPagina(this)">
                 <div class="icon-box"><i class="fa-solid fa-file-prescription"></i></div>
-                <span>Receituário Médico e Solicitações de Exames</span>
+                <span>Receituário e Exames</span>
             </a>
 
-            <!-- 2. Requisição de Mamografia -->
             <a href="https://joaofialaacs-ux.github.io/receitas/RequisicaoMamografia" 
                class="nav-btn" 
                target="painel_principal" 
@@ -426,7 +622,6 @@
                 <span>Requisição de Mamografia</span>
             </a>
 
-            <!-- 3. Encaminhamentos -->
             <a href="https://joaofialaacs-ux.github.io/receitas/Encaminhamento" 
                class="nav-btn" 
                target="painel_principal" 
@@ -436,7 +631,6 @@
                 <span>Encaminhamentos</span>
             </a>
 
-            <!-- 4. Declaração de Comparecimento -->
             <a href="https://joaofialaacs-ux.github.io/receitas/DeclaracaodeComparecimento" 
                class="nav-btn" 
                target="painel_principal" 
@@ -446,7 +640,6 @@
                 <span>Declaração de Comparecimento</span>
             </a>
 
-            <!-- 5. Lembrete de Consulta -->
             <a href="https://joaofialaacs-ux.github.io/receitas/Lembrete_Consulta" 
                class="nav-btn" 
                target="painel_principal" 
@@ -456,7 +649,6 @@
                 <span>Lembrete de Consulta</span>
             </a>
 			
-			<!-- 6. Notificação de Vacinas Atrasadas -->
             <a href="https://joaofialaacs-ux.github.io/receitas/VacinasAtrasadas" 
                class="nav-btn" 
                target="painel_principal" 
@@ -466,7 +658,6 @@
                 <span>Notificação de Vacinas Atrasadas</span>
             </a>
 
-            <!-- 7. Comprovante de Exames Marcados -->
             <a href="https://joaofialaacs-ux.github.io/receitas/Comprovante_Exames_Marcados" 
                class="nav-btn" 
                target="painel_principal" 
@@ -475,7 +666,6 @@
                 <div class="icon-box"><i class="fa-solid fa-vial-circle-check"></i></div>
                 <span>Comprovante de Exames Marcados</span>
             </a>
-
         </nav>
 
         <div class="sidebar-footer">
@@ -496,11 +686,86 @@
             </button>
         </div>
 
+        <!-- FUNDO DINÂMICO E ANIMADO DE SAÚDE DA FAMÍLIA -->
         <div class="welcome-screen" id="welcome-screen">
-            <div class="welcome-card">
-                <i class="fa-solid fa-notes-medical"></i>
-                <h2>Bem-vindo ao Painel Integrado</h2>
-                <p>Selecione uma das opções no menu lateral esquerdo para iniciar o atendimento no <strong>Centro de Saúde III de Reginópolis</strong>.</p>
+            <div class="glow-orb orb-1"></div>
+            <div class="glow-orb orb-2"></div>
+            <div class="shimmer-overlay"></div>
+
+            <div class="particles">
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+            </div>
+
+            <div class="hero-scene">
+                <!-- Ilustração Vetorial Dinâmica: Saúde da Família -->
+                <svg class="family-graphic" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#fde047"/>
+                            <stop offset="50%" stop-color="#eab308"/>
+                            <stop offset="100%" stop-color="#ca8a04"/>
+                        </linearGradient>
+                        <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+                            <stop offset="100%" stop-color="#e9d5ff" stop-opacity="0.06"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Anéis pulsantes de energia -->
+                    <circle class="energy-ring" cx="200" cy="200" r="145" fill="none" stroke="#fde047" stroke-width="2" opacity="0.4"/>
+                    <circle class="energy-ring ring-2" cx="200" cy="200" r="145" fill="none" stroke="#e9d5ff" stroke-width="2" opacity="0.35"/>
+
+                    <!-- Círculo de proteção translúcido -->
+                    <circle cx="200" cy="200" r="155" fill="url(#shieldGrad)" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+
+                    <!-- Coração acolhendo a família -->
+                    <g class="pulse-heart">
+                        <path d="M200 102 C185 80, 148 80, 148 112 C148 136, 200 166, 200 166 C200 166, 252 136, 252 112 C252 80, 215 80, 200 102 Z"
+                              fill="url(#heartGrad)" opacity="0.95"/>
+                        <!-- Cruz da Saúde dentro do coração -->
+                        <path d="M194 108 H206 V119 H217 V131 H206 V142 H194 V131 H183 V119 H194 Z"
+                              fill="#240b4c" opacity="0.9"/>
+                    </g>
+
+                    <!-- Silhueta da Família Unida (Pai, Mãe e Criança) -->
+                    <!-- Pai / Adulto Esquerda -->
+                    <circle cx="145" cy="202" r="22" fill="#f5f3ff"/>
+                    <path d="M110 290 C110 250, 126 232, 145 232 C164 232, 180 250, 180 290 Z" fill="#f5f3ff"/>
+
+                    <!-- Mãe / Adulto Direita -->
+                    <circle cx="255" cy="202" r="22" fill="#e9d5ff"/>
+                    <path d="M220 290 C220 250, 236 232, 255 232 C274 232, 290 250, 290 290 Z" fill="#e9d5ff"/>
+
+                    <!-- Criança no Centro -->
+                    <circle cx="200" cy="226" r="17" fill="#fde047"/>
+                    <path d="M172 295 C172 264, 184 249, 200 249 C216 249, 228 264, 228 295 Z" fill="#fde047"/>
+
+                    <!-- Linha de batimento cardíaco (ECG) animada na base -->
+                    <path class="heartbeat-line"
+                          d="M75 315 L145 315 L162 288 L178 338 L195 275 L212 332 L226 306 L238 315 L325 315"
+                          fill="none" stroke="#fde047" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+
+                <h1 class="hero-title">Saúde da Família • <span>CS III Reginópolis</span></h1>
+                <p class="hero-subtitle">Cuidado contínuo, acolhimento e atenção integrada para todas as gerações.</p>
+            </div>
+
+            <!-- Camadas de Ondas em Movimento -->
+            <div class="waves-container">
+                <svg class="wave wave-svg-1" viewBox="0 0 1440 200" preserveAspectRatio="none">
+                    <path fill="#a78bfa" d="M0,100 C240,180 480,20 720,100 C960,180 1200,20 1440,100 L1440,200 L0,200 Z"/>
+                </svg>
+                <svg class="wave wave-svg-2" viewBox="0 0 1440 200" preserveAspectRatio="none">
+                    <path fill="#fde047" d="M0,130 C300,60 600,190 900,120 C1150,60 1300,160 1440,130 L1440,200 L0,200 Z"/>
+                </svg>
+                <svg class="wave wave-svg-3" viewBox="0 0 1440 200" preserveAspectRatio="none">
+                    <path fill="#5b21b6" d="M0,145 C260,195 520,95 780,145 C1040,195 1240,105 1440,145 L1440,200 L0,200 Z"/>
+                </svg>
             </div>
         </div>
 
