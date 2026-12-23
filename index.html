@@ -35,7 +35,16 @@
             background-color: var(--fundo-conteudo);
         }
 
-        /* ================= MENU LATERAL ESQUERDO ROXINHO ================= */
+        /* ================= POSIÇÕES DO MENU ================= */
+        body[data-menu-pos="right"] {
+            flex-direction: row-reverse;
+        }
+
+        body[data-menu-pos="bottom"] {
+            flex-direction: column;
+        }
+
+        /* ================= MENU LATERAL ROXINHO ================= */
         .sidebar {
             width: var(--largura-menu);
             background: linear-gradient(180deg, var(--roxo-escuro) 0%, var(--roxo-profundo) 100%);
@@ -47,6 +56,25 @@
             transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s ease;
             z-index: 1000;
             position: relative;
+        }
+
+        body[data-menu-pos="right"] .sidebar {
+            border-right: none;
+            border-left: 3px solid var(--dourado);
+            box-shadow: -4px 0 18px rgba(36, 11, 76, 0.25);
+        }
+
+        body[data-menu-pos="right"] .collapse-btn {
+            right: auto;
+            left: -13px;
+        }
+
+        body[data-menu-pos="right"] .sidebar:not(.collapsed) .collapse-btn i {
+            transform: rotate(180deg);
+        }
+
+        body[data-menu-pos="right"] .sidebar.collapsed .collapse-btn i {
+            transform: rotate(0deg);
         }
 
         /* Botão de Recuar/Expandir Menu (Desktop) */
@@ -116,13 +144,13 @@
             transition: opacity 0.2s ease;
         }
 
-        /* Lista de Botões Elegantes */
+        /* Lista de Botões Elegantes (Laterais com fonte mais compacta) */
         .nav-menu {
             flex: 1;
-            padding: 14px 10px;
+            padding: 12px 8px;
             display: flex;
             flex-direction: column;
-            gap: 9px;
+            gap: 8px;
             justify-content: flex-start;
             overflow-y: auto;
             overflow-x: hidden;
@@ -131,26 +159,26 @@
         .nav-btn {
             display: flex;
             align-items: center;
-            gap: 11px;
-            padding: 9px 10px;
+            gap: 9px;
+            padding: 7px 9px;
             text-decoration: none;
             color: var(--texto-claro);
             background: rgba(255, 255, 255, 0.06);
             backdrop-filter: blur(4px);
             border: 1px solid rgba(233, 213, 255, 0.16);
-            border-radius: 11px;
-            font-size: 0.81rem;
+            border-radius: 10px;
+            font-size: 0.75rem;
             font-weight: 500;
-            line-height: 1.25;
+            line-height: 1.2;
             transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
             cursor: pointer;
             position: relative;
         }
 
         .icon-box {
-            width: 30px;
-            height: 30px;
-            border-radius: 8px;
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
             background: rgba(233, 213, 255, 0.12);
             display: flex;
             align-items: center;
@@ -160,7 +188,7 @@
         }
 
         .nav-btn i {
-            font-size: 0.98rem;
+            font-size: 0.9rem;
             color: var(--dourado-brilho);
             transition: transform 0.25s ease, color 0.25s ease;
         }
@@ -174,6 +202,10 @@
             border-color: rgba(253, 224, 71, 0.55);
             transform: translateX(3px);
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+        }
+
+        body[data-menu-pos="right"] .nav-btn:hover {
+            transform: translateX(-3px);
         }
 
         .nav-btn:hover .icon-box {
@@ -192,6 +224,10 @@
             box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3), inset 3px 0 0 var(--dourado-brilho);
         }
 
+        body[data-menu-pos="right"] .nav-btn.active {
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3), inset -3px 0 0 var(--dourado-brilho);
+        }
+
         .nav-btn.active .icon-box {
             background: linear-gradient(135deg, var(--dourado), var(--dourado-brilho));
         }
@@ -200,11 +236,63 @@
             color: var(--roxo-profundo);
         }
 
+        /* ================= SELETOR DE POSIÇÃO DO MENU (COMPACTO) ================= */
+        .menu-pos-bar {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            padding: 4px 5px;
+            border-radius: 9px;
+            background: rgba(0, 0, 0, 0.32);
+            border: 1px solid rgba(253, 224, 71, 0.45);
+            flex-shrink: 0;
+        }
+
+        .menu-pos-label {
+            font-size: 0.62rem;
+            font-weight: 700;
+            color: var(--dourado-brilho);
+            margin-right: 1px;
+            white-space: nowrap;
+        }
+
+        .menu-pos-btn {
+            border: 1px solid rgba(233, 213, 255, 0.2);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--lilas-suave);
+            padding: 3px 5px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.63rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+
+        .menu-pos-btn:hover {
+            border-color: var(--dourado-brilho);
+            color: #fff;
+        }
+
+        .menu-pos-btn.active {
+            background: var(--dourado-brilho);
+            color: var(--roxo-profundo);
+            border-color: var(--dourado-brilho);
+        }
+
+        .sidebar .menu-pos-bar {
+            margin: 0 8px 8px;
+            justify-content: center;
+        }
+
         /* Rodapé do Menu */
         .sidebar-footer {
-            padding: 10px 8px;
+            padding: 9px 8px;
             text-align: center;
-            font-size: 0.68rem;
+            font-size: 0.66rem;
             line-height: 1.3;
             color: var(--lilas-suave);
             border-top: 1px solid rgba(233, 213, 255, 0.2);
@@ -215,6 +303,82 @@
 
         .sidebar-footer strong {
             color: var(--dourado-brilho);
+        }
+
+        /* ================= MODO RODAPÉ HORIZONTAL (SEM SCROLL) ================= */
+        body[data-menu-pos="bottom"] .sidebar {
+            order: 2;
+            width: 100% !important;
+            height: auto;
+            flex-direction: row;
+            align-items: center;
+            border-right: none;
+            border-left: none;
+            border-top: 3px solid var(--dourado);
+            box-shadow: 0 -4px 18px rgba(36, 11, 76, 0.25);
+            padding: 5px 6px;
+            gap: 6px;
+        }
+
+        body[data-menu-pos="bottom"] .collapse-btn,
+        body[data-menu-pos="bottom"] .sidebar-header,
+        body[data-menu-pos="bottom"] .sidebar-footer {
+            display: none;
+        }
+
+        body[data-menu-pos="bottom"] .nav-menu {
+            flex: 1;
+            min-width: 0;
+            flex-direction: row;
+            align-items: stretch;
+            justify-content: space-between;
+            padding: 0;
+            gap: 4px;
+            overflow: hidden;
+        }
+
+        body[data-menu-pos="bottom"] .nav-btn {
+            flex: 1 1 0;
+            min-width: 0;
+            padding: 4px 5px;
+            gap: 5px;
+            font-size: 0.65rem;
+            line-height: 1.1;
+            justify-content: center;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        body[data-menu-pos="bottom"] .nav-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        body[data-menu-pos="bottom"] .nav-btn.active {
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3), inset 0 -3px 0 var(--dourado-brilho);
+        }
+
+        body[data-menu-pos="bottom"] .nav-btn .icon-box {
+            width: 22px;
+            height: 22px;
+            border-radius: 5px;
+        }
+
+        body[data-menu-pos="bottom"] .nav-btn i {
+            font-size: 0.76rem;
+        }
+
+        body[data-menu-pos="bottom"] .nav-btn span {
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            word-break: break-word;
+        }
+
+        body[data-menu-pos="bottom"] .sidebar .menu-pos-bar {
+            margin: 0;
+            padding: 3px 5px;
+            flex-direction: row;
         }
 
         /* ================= ESTADO RECUADO (RECOLHIDO) ================= */
@@ -236,8 +400,15 @@
         .sidebar.collapsed .sidebar-header h1,
         .sidebar.collapsed .sidebar-header p,
         .sidebar.collapsed .nav-btn span,
-        .sidebar.collapsed .sidebar-footer .footer-full {
+        .sidebar.collapsed .sidebar-footer .footer-full,
+        .sidebar.collapsed .menu-pos-label,
+        .sidebar.collapsed .menu-pos-btn span {
             display: none;
+        }
+
+        .sidebar.collapsed .menu-pos-bar {
+            flex-direction: column;
+            margin: 0 6px 8px;
         }
 
         .sidebar.collapsed .sidebar-footer .footer-mini {
@@ -259,7 +430,7 @@
             transform: scale(1.05);
         }
 
-        /* ================= ÁREA PRINCIPAL (DIREITA) ================= */
+        /* ================= ÁREA PRINCIPAL ================= */
         .main-content {
             flex: 1;
             display: flex;
@@ -267,6 +438,7 @@
             height: 100vh;
             position: relative;
             min-width: 0;
+            min-height: 0;
         }
 
         .mobile-header {
@@ -311,7 +483,6 @@
             100% { background-position: 0% 50%; }
         }
 
-        /* Feixe de brilho que se movimenta por toda a área */
         .shimmer-overlay {
             position: absolute;
             top: -50%;
@@ -337,7 +508,6 @@
             100% { transform: translateX(-35%) translateY(-10%) rotate(0deg); }
         }
 
-        /* Brilhos circulares suaves ao fundo */
         .glow-orb {
             position: absolute;
             border-radius: 50%;
@@ -369,7 +539,6 @@
             100% { transform: translate(40px, 30px) scale(1.12); }
         }
 
-        /* Partículas flutuantes */
         .particles {
             position: absolute;
             inset: 0;
@@ -399,7 +568,6 @@
             100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
         }
 
-        /* Conteúdo Central (Saúde da Família) */
         .hero-scene {
             position: relative;
             z-index: 5;
@@ -423,7 +591,6 @@
             50% { transform: translateY(-10px); }
         }
 
-        /* Pulso no coração */
         .pulse-heart {
             transform-origin: 200px 145px;
             animation: batimento 2.2s ease-in-out infinite;
@@ -437,7 +604,6 @@
             70% { transform: scale(1); }
         }
 
-        /* Linha de batimento cardíaco desenhando */
         .heartbeat-line {
             stroke-dasharray: 220;
             stroke-dashoffset: 220;
@@ -451,7 +617,6 @@
             100% { stroke-dashoffset: -220; opacity: 0; }
         }
 
-        /* Anéis de energia ao redor */
         .energy-ring {
             transform-origin: 200px 200px;
             animation: expandirAnel 4s ease-out infinite;
@@ -488,7 +653,6 @@
             text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
         }
 
-        /* ================= ONDAS ANIMADAS NA BASE ================= */
         .waves-container {
             position: absolute;
             bottom: 0;
@@ -534,7 +698,6 @@
             100% { transform: translateX(0); }
         }
 
-        /* Iframe onde as páginas abrem */
         #content-frame {
             flex: 1;
             width: 100%;
@@ -544,10 +707,39 @@
             background-color: #fff;
         }
 
-        /* Responsividade para telas menores */
         @media (max-width: 768px) {
-            body {
+            body, body[data-menu-pos="right"], body[data-menu-pos="bottom"] {
                 flex-direction: column;
+            }
+
+            body[data-menu-pos="bottom"] .sidebar {
+                order: initial;
+                flex-direction: column;
+                width: var(--largura-menu) !important;
+                height: 100vh;
+                padding: 0;
+                border-top: none;
+                border-right: 3px solid var(--dourado);
+            }
+
+            body[data-menu-pos="bottom"] .sidebar-header,
+            body[data-menu-pos="bottom"] .sidebar-footer {
+                display: block;
+            }
+
+            body[data-menu-pos="bottom"] .nav-menu {
+                flex-direction: column;
+                overflow-y: auto;
+                padding: 12px 8px;
+                gap: 8px;
+            }
+
+            body[data-menu-pos="bottom"] .nav-btn {
+                flex: initial;
+                justify-content: flex-start;
+                text-align: left;
+                padding: 7px 9px;
+                font-size: 0.75rem;
             }
 
             .mobile-header {
@@ -585,11 +777,11 @@
         }
     </style>
 </head>
-<body>
+<body data-menu-pos="left">
 
     <div class="overlay" id="overlay" onclick="toggleMobileMenu()"></div>
 
-    <!-- MENU LATERAL ESQUERDO -->
+    <!-- MENU LATERAL / RODAPÉ -->
     <aside class="sidebar" id="sidebar">
         <button class="collapse-btn" onclick="recuarMenu()" title="Recuar / Expandir Menu">
             <i class="fa-solid fa-angles-left"></i>
@@ -668,6 +860,19 @@
             </a>
         </nav>
 
+        <div class="menu-pos-bar" aria-label="Posição do menu">
+            <span class="menu-pos-label"><i class="fa-solid fa-up-down-left-right"></i> Menu:</span>
+            <button type="button" class="menu-pos-btn active" data-pos="left" title="Menu à esquerda" onclick="definirPosicaoMenu('left')">
+                <i class="fa-solid fa-align-left"></i> <span>Esq</span>
+            </button>
+            <button type="button" class="menu-pos-btn" data-pos="right" title="Menu à direita" onclick="definirPosicaoMenu('right')">
+                <i class="fa-solid fa-align-right"></i> <span>Dir</span>
+            </button>
+            <button type="button" class="menu-pos-btn" data-pos="bottom" title="Menu no rodapé (horizontal)" onclick="definirPosicaoMenu('bottom')">
+                <i class="fa-solid fa-grip-lines"></i> <span>Rodapé</span>
+            </button>
+        </div>
+
         <div class="sidebar-footer">
             <div class="footer-full">
                 <strong>SUS - Reginópolis/SP</strong><br>
@@ -677,7 +882,7 @@
         </div>
     </aside>
 
-    <!-- ÁREA DE CONTEÚDO À DIREITA -->
+    <!-- ÁREA DE CONTEÚDO -->
     <main class="main-content">
         <div class="mobile-header">
             <span><strong>CS III Reginópolis</strong></span>
@@ -702,7 +907,6 @@
             </div>
 
             <div class="hero-scene">
-                <!-- Ilustração Vetorial Dinâmica: Saúde da Família -->
                 <svg class="family-graphic" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
                     <defs>
                         <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -716,36 +920,27 @@
                         </linearGradient>
                     </defs>
 
-                    <!-- Anéis pulsantes de energia -->
                     <circle class="energy-ring" cx="200" cy="200" r="145" fill="none" stroke="#fde047" stroke-width="2" opacity="0.4"/>
                     <circle class="energy-ring ring-2" cx="200" cy="200" r="145" fill="none" stroke="#e9d5ff" stroke-width="2" opacity="0.35"/>
 
-                    <!-- Círculo de proteção translúcido -->
                     <circle cx="200" cy="200" r="155" fill="url(#shieldGrad)" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
 
-                    <!-- Coração acolhendo a família -->
                     <g class="pulse-heart">
                         <path d="M200 102 C185 80, 148 80, 148 112 C148 136, 200 166, 200 166 C200 166, 252 136, 252 112 C252 80, 215 80, 200 102 Z"
                               fill="url(#heartGrad)" opacity="0.95"/>
-                        <!-- Cruz da Saúde dentro do coração -->
                         <path d="M194 108 H206 V119 H217 V131 H206 V142 H194 V131 H183 V119 H194 Z"
                               fill="#240b4c" opacity="0.9"/>
                     </g>
 
-                    <!-- Silhueta da Família Unida (Pai, Mãe e Criança) -->
-                    <!-- Pai / Adulto Esquerda -->
                     <circle cx="145" cy="202" r="22" fill="#f5f3ff"/>
                     <path d="M110 290 C110 250, 126 232, 145 232 C164 232, 180 250, 180 290 Z" fill="#f5f3ff"/>
 
-                    <!-- Mãe / Adulto Direita -->
                     <circle cx="255" cy="202" r="22" fill="#e9d5ff"/>
                     <path d="M220 290 C220 250, 236 232, 255 232 C274 232, 290 250, 290 290 Z" fill="#e9d5ff"/>
 
-                    <!-- Criança no Centro -->
                     <circle cx="200" cy="226" r="17" fill="#fde047"/>
                     <path d="M172 295 C172 264, 184 249, 200 249 C216 249, 228 264, 228 295 Z" fill="#fde047"/>
 
-                    <!-- Linha de batimento cardíaco (ECG) animada na base -->
                     <path class="heartbeat-line"
                           d="M75 315 L145 315 L162 288 L178 338 L195 275 L212 332 L226 306 L238 315 L325 315"
                           fill="none" stroke="#fde047" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -755,7 +950,6 @@
                 <p class="hero-subtitle">Cuidado contínuo, acolhimento e atenção integrada para todas as gerações.</p>
             </div>
 
-            <!-- Camadas de Ondas em Movimento -->
             <div class="waves-container">
                 <svg class="wave wave-svg-1" viewBox="0 0 1440 200" preserveAspectRatio="none">
                     <path fill="#a78bfa" d="M0,100 C240,180 480,20 720,100 C960,180 1200,20 1440,100 L1440,200 L0,200 Z"/>
@@ -773,6 +967,19 @@
     </main>
 
     <script>
+        const CHAVE_POSICAO_MENU = 'cs3_menu_posicao_v1';
+
+        function definirPosicaoMenu(pos) {
+            const validas = ['left', 'right', 'bottom'];
+            const escolhida = validas.includes(pos) ? pos : 'left';
+            document.body.setAttribute('data-menu-pos', escolhida);
+            localStorage.setItem(CHAVE_POSICAO_MENU, escolhida);
+
+            document.querySelectorAll('.menu-pos-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.pos === escolhida);
+            });
+        }
+
         function abrirPagina(elemento) {
             const botoes = document.querySelectorAll('.nav-btn');
             botoes.forEach(btn => btn.classList.remove('active'));
@@ -794,6 +1001,8 @@
             document.getElementById('sidebar').classList.toggle('open');
             document.getElementById('overlay').classList.toggle('active');
         }
+
+        definirPosicaoMenu(localStorage.getItem(CHAVE_POSICAO_MENU) || 'left');
     </script>
 
 </body>
