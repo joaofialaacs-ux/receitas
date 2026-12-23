@@ -86,30 +86,154 @@
 
   .page-wrapper {
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
+    gap: 20px;
     flex: 1;
     width: 100%;
     padding-bottom: 16px;
   }
 
+  /* Esconde os clones na tela normal para não travar */
+  .pagina-clone {
+    display: none !important;
+  }
+
+  /* Painel (Modal) estilizado */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(11, 31, 58, 0.65);
+    backdrop-filter: blur(2px);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .modal-overlay.active {
+    display: flex;
+  }
+
+  .modal-box {
+    background: #fff;
+    width: 100%;
+    max-width: 360px;
+    border-radius: 10px;
+    border: 2px solid #D4AF37;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+    animation: modalFadeIn 0.2s ease-out;
+  }
+
+  @keyframes modalFadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .modal-header {
+    background: #0B1F3A;
+    color: #F5D061;
+    padding: 12px 16px;
+    font-size: 15px;
+    font-weight: bold;
+    border-bottom: 2px solid #D4AF37;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .modal-body {
+    padding: 18px 16px;
+    color: #1f2937;
+    font-size: 14px;
+    text-align: center;
+  }
+
+  .modal-body label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #0B1F3A;
+  }
+
+  .modal-input {
+    width: 110px;
+    padding: 8px 12px;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    border: 2px solid #cbd5e1;
+    border-radius: 6px;
+    outline: none;
+    color: #0B1F3A;
+  }
+
+  .modal-input:focus {
+    border-color: #4169E1;
+  }
+
+  .modal-info {
+    margin-top: 8px;
+    font-size: 12px;
+    color: #64748b;
+  }
+
+  .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 12px 16px;
+    background: #f1f5f9;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .modal-btn {
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+  }
+
+  .modal-btn-cancel {
+    background: #cbd5e1;
+    color: #1e293b;
+  }
+  .modal-btn-cancel:hover {
+    background: #94a3b8;
+  }
+
+  .modal-btn-confirm {
+    background: #4169E1;
+    color: #fff;
+    border: 2px solid #D4AF37;
+  }
+  .modal-btn-confirm:hover {
+    background: #3154c2;
+  }
+
   @media print {
     .page-header,
-    .print-btn {
+    .print-btn,
+    .modal-overlay {
       display: none !important;
     }
     html, body {
       width: 287mm;
-      height: 198mm;
+      height: auto !important;
       margin: 0 !important;
       padding: 0 !important;
       background: #fff;
       min-height: auto !important;
-      overflow: hidden;
+      overflow: visible !important;
     }
     .page-wrapper {
       padding: 0 !important;
-      display: block;
+      display: block !important;
+      gap: 0 !important;
     }
     .page {
       box-shadow: none;
@@ -120,6 +244,16 @@
       gap: 4mm !important;
       page-break-inside: avoid;
       break-inside: avoid;
+      page-break-after: always;
+      break-after: page;
+    }
+    /* Mostra os clones apenas na hora de imprimir */
+    .pagina-clone {
+      display: grid !important;
+    }
+    .page:last-child {
+      page-break-after: auto;
+      break-after: auto;
     }
     .card {
       height: 93mm !important;
@@ -296,7 +430,7 @@
     <img src="brasao.png" alt="Brasão" class="page-header-brasao">
     <span class="page-header-title">CENTRO DE SAÚDE III DE REGINÓPOLIS - COMANDA DE EXAMES</span>
   </div>
-  <button class="print-btn" onclick="imprimirComSeguranca()">
+  <button class="print-btn" onclick="abrirModalImpressao()">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <polyline points="6 9 6 2 18 2 18 9"></polyline>
       <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
@@ -306,8 +440,31 @@
   </button>
 </header>
 
-<div class="page-wrapper">
-  <div class="page">
+<!-- Painel estilizado de quantidade de páginas -->
+<div id="printModal" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+        <rect x="6" y="14" width="12" height="8"></rect>
+      </svg>
+      Opções de Impressão
+    </div>
+    <div class="modal-body">
+      <label for="qtdPaginas">Quantas páginas deseja imprimir?</label>
+      <input type="number" id="qtdPaginas" class="modal-input" min="1" max="100" value="1">
+      <div class="modal-info">Cada página contém 4 comandas (total: <strong id="totalComandas">4</strong> comandas).</div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="modal-btn modal-btn-cancel" onclick="fecharModalImpressao()">Cancelar</button>
+      <button type="button" class="modal-btn modal-btn-confirm" onclick="confirmarImpressao()">Imprimir</button>
+    </div>
+  </div>
+</div>
+
+<div class="page-wrapper" id="pageWrapper">
+  <div class="page" id="paginaModelo">
     <!-- CARD 1 -->
     <div class="card">
       <div class="card-header">
@@ -559,33 +716,78 @@
 </div>
 
 <script>
-  function imprimirComSeguranca() {
-    const imagens = Array.from(document.querySelectorAll('img.brasao-img'));
+  const printModal = document.getElementById('printModal');
+  const qtdInput = document.getElementById('qtdPaginas');
+  const totalComandas = document.getElementById('totalComandas');
+  const pageWrapper = document.getElementById('pageWrapper');
+  const paginaModelo = document.getElementById('paginaModelo');
 
-    const todasCarregadas = imagens.every(img => img.complete && img.naturalWidth > 0);
-    if (todasCarregadas) {
-      window.print();
-      return;
-    }
-
-    const promessas = imagens.map(img => {
-      return new Promise(resolve => {
-        if (img.complete) {
-          resolve();
-        } else {
-          img.addEventListener('load', resolve, { once: true });
-          img.addEventListener('error', resolve, { once: true });
-        }
-      });
-    });
-
-    Promise.all(promessas).then(() => {
-      // Pequena pausa para garantir renderização da imagem antes da caixa de impressão
-      setTimeout(() => {
-        window.print();
-      }, 150);
-    });
+  function abrirModalImpressao() {
+    qtdInput.value = 1;
+    totalComandas.textContent = '4';
+    printModal.classList.add('active');
+    setTimeout(() => {
+      qtdInput.focus();
+      qtdInput.select();
+    }, 50);
   }
+
+  function fecharModalImpressao() {
+    printModal.classList.remove('active');
+  }
+
+  // Atualiza o total de comandas em tempo real (4 por página)
+  qtdInput.addEventListener('input', () => {
+    const val = parseInt(qtdInput.value, 10);
+    totalComandas.textContent = (!isNaN(val) && val > 0) ? val * 4 : 0;
+  });
+
+  // Permite confirmar com a tecla Enter e fechar com Esc
+  qtdInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') confirmarImpressao();
+    if (e.key === 'Escape') fecharModalImpressao();
+  });
+
+  // Fecha o modal se clicar fora da caixa
+  printModal.addEventListener('click', (e) => {
+    if (e.target === printModal) fecharModalImpressao();
+  });
+
+  function confirmarImpressao() {
+    let qtd = parseInt(qtdInput.value, 10);
+    if (isNaN(qtd) || qtd < 1) qtd = 1;
+    else if (qtd > 100) qtd = 100;
+
+    fecharModalImpressao();
+    limparPaginasExtras();
+
+    // DocumentFragment monta tudo na memória e joga no DOM de uma só vez (sem travar)
+    const fragmento = document.createDocumentFragment();
+    for (let i = 1; i < qtd; i++) {
+      const clone = paginaModelo.cloneNode(true);
+      clone.removeAttribute('id');
+      clone.classList.add('pagina-clone');
+      fragmento.appendChild(clone);
+    }
+    pageWrapper.appendChild(fragmento);
+
+    // Como a imagem brasao.png já está na memória pela 1ª página, abre direto
+    const imgModelo = paginaModelo.querySelector('img.brasao-img');
+    if (imgModelo && (!imgModelo.complete || imgModelo.naturalWidth === 0)) {
+      imgModelo.addEventListener('load', () => window.print(), { once: true });
+      imgModelo.addEventListener('error', () => window.print(), { once: true });
+    } else {
+      requestAnimationFrame(() => window.print());
+    }
+  }
+
+  function limparPaginasExtras() {
+    const clones = pageWrapper.querySelectorAll('.pagina-clone');
+    clones.forEach(clone => clone.remove());
+  }
+
+  // Restaura a tela para apenas 1 página após fechar a janela de impressão
+  window.addEventListener('afterprint', limparPaginasExtras);
 </script>
 </body>
 </html>
