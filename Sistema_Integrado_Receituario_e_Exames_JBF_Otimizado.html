@@ -992,9 +992,13 @@ input[readonly] {
   border-top: 1px solid var(--panel-divider);
 }
 
-#btnMedicamentos,
 #btnHistoricoExamesPaciente {
   grid-column: span 2;
+}
+
+#btnMedicamentos,
+#btnHistoricoGeralMedicamentos {
+  grid-column: span 1;
   background: var(--theme-diag);
   background-size: 200% 200%;
   animation: rainbowFlow 6s ease infinite;
@@ -1012,6 +1016,7 @@ input[readonly] {
 }
 
 #btnMedicamentos:hover:not(:disabled),
+#btnHistoricoGeralMedicamentos:hover:not(:disabled),
 #btnHistoricoExamesPaciente:hover:not(:disabled) {
   filter: brightness(1.06);
   box-shadow: 0 5px 14px var(--panel-glow);
@@ -4145,7 +4150,21 @@ button:disabled {
             <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/>
             <path d="m8.5 8.5 7 7"/>
           </svg>
-          Histórico de Medicamentos do Paciente
+          Última Solicitação
+        </button>
+
+        <button
+          id="btnHistoricoGeralMedicamentos"
+          onclick="abrirModalHistoricoGeralMedicamentos()"
+          disabled
+        >
+          <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          Histórico Geral Medicamentos
         </button>
 
         <button
@@ -4511,6 +4530,37 @@ button:disabled {
 
 </div>
 
+<!-- MODAL HISTÓRICO GERAL DE MEDICAMENTOS DO PACIENTE -->
+<div class="modal" id="modalHistoricoGeralMedicamentos" onclick="fecharModalSeClicarFora(event, 'modalHistoricoGeralMedicamentos')">
+  <div class="modal-content" style="width: 1080px;">
+    <div class="modal-header">
+      <div class="modal-header-titulo">
+        <div class="cabecalho-med-ilustracao" aria-hidden="true">
+          <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+        </div>
+        <div>
+          <h2>Histórico Geral de Medicamentos</h2>
+          <div id="subtituloPacienteHistoricoGeral" style="font-size: 13px; font-weight: 700; color: var(--text-secondary);">Paciente: ---</div>
+        </div>
+      </div>
+      <button type="button" class="modal-close-x" onclick="fecharModalHistoricoGeralMedicamentos()" title="Fechar">✕</button>
+    </div>
+
+    <div id="corpoHistoricoGeralMedicamentos" style="max-height: 58vh; overflow-y: auto; border: 1px solid var(--border-light); border-radius: 10px;">
+      <div style="padding: 28px; text-align: center; color: var(--text-secondary);">Clique no botão para carregar o histórico.</div>
+    </div>
+
+    <div class="botoes-modal">
+      <button type="button" class="btn-util" onclick="fecharModalHistoricoGeralMedicamentos()">Fechar</button>
+    </div>
+  </div>
+</div>
+
 <!-- MODAL MEDICAMENTOS SALVOS -->
 <div class="modal" id="modalMedicamentos">
   <div class="modal-content">
@@ -4524,7 +4574,7 @@ button:disabled {
         </div>
         <div>
           <h2>Medicamentos Salvos do Paciente</h2>
-          <div style="font-size: 12px; font-weight: 600; color: var(--text-secondary);">Selecione os itens do histórico para inserir na receita atual</div>
+          <div id="subtituloPacienteMedicamentos" style="font-size: 13px; font-weight: 700; color: var(--text-secondary);">Paciente: ---</div>
         </div>
       </div>
       <button type="button" class="modal-close-x" onclick="fecharModalMedicamentos()" title="Fechar">✕</button>
@@ -5385,6 +5435,7 @@ function alternarModuloSistema(modulo) {
   const dockRec = document.getElementById('dockBotoesReceituario');
   const dockExa = document.getElementById('dockBotoesExames');
   const btnMeds = document.getElementById('btnMedicamentos');
+  const btnHistGeral = document.getElementById('btnHistoricoGeralMedicamentos');
   const btnHistExa = document.getElementById('btnHistoricoExamesPaciente');
 
   if (modulo === 'receituario') {
@@ -5397,6 +5448,7 @@ function alternarModuloSistema(modulo) {
     dockRec.style.display = 'flex';
     dockExa.style.display = 'none';
     btnMeds.style.display = 'inline-flex';
+    if (btnHistGeral) btnHistGeral.style.display = 'inline-flex';
     btnHistExa.style.display = 'none';
     definirOrientacaoImpressao('landscape');
   } else {
@@ -5409,6 +5461,7 @@ function alternarModuloSistema(modulo) {
     dockRec.style.display = 'none';
     dockExa.style.display = 'flex';
     btnMeds.style.display = 'none';
+    if (btnHistGeral) btnHistGeral.style.display = 'none';
     btnHistExa.style.display = 'inline-flex';
     definirOrientacaoImpressao('portrait');
     verificarCamposFaltantesExame();
@@ -5746,6 +5799,11 @@ async function salvarPaciente(registrarPrescricaoMedicamentos = true){
   const estaEmModoManipulado = document.getElementById('medContainer').classList.contains('modo-manipulado') && tipoReceitaAtiva === 'especial';
 
   let medicamentosFinal = (existe && Array.isArray(existe.medicamentos)) ? JSON.parse(JSON.stringify(existe.medicamentos)) : [];
+  let historicoMedicamentosFinal = (existe && Array.isArray(existe.historicoMedicamentos))
+    ? JSON.parse(JSON.stringify(existe.historicoMedicamentos))
+    : [];
+  const agora = new Date();
+  const dataHoraSolicitacao = `${agora.toLocaleDateString('pt-BR')} ${agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
 
   if (registrarPrescricaoMedicamentos && moduloAtivo === 'receituario') {
     if (estaEmModoManipulado) {
@@ -5777,6 +5835,19 @@ async function salvarPaciente(registrarPrescricaoMedicamentos = true){
         } else {
           medicamentosFinal.push(formulaSalva);
         }
+
+        historicoMedicamentosFinal.unshift({
+          dataHora: dataHoraSolicitacao,
+          timestamp: agora.getTime(),
+          medicamento: `Fórmula Manipulada: ${componentesTela.join(' + ')}`,
+          quantidade: document.getElementById('qtdFormula').value.trim() || '-',
+          tipo: document.getElementById('formaFormula').value === 'outros'
+            ? (document.getElementById('outroFormaFormula').value.trim() || 'Manipulado')
+            : (document.getElementById('formaFormula').value || 'Manipulado'),
+          posologia: document.getElementById('posologiaFormula').value.trim() || '-',
+          tipoComprimido: '-',
+          acsNome: acsNome || 'Não identificado'
+        });
       }
     } else {
       let medicamentosTela = medicamentosPrescricao
@@ -5806,6 +5877,22 @@ async function salvarPaciente(registrarPrescricaoMedicamentos = true){
           jaExiste.prescritoPorNome = acsNome;
           jaExiste.prescritoPorCpf = acsCpf;
         }
+
+        const formaBase = novoMed.forma === 'outros'
+          ? (novoMed.outroForma || '-')
+          : (novoMed.forma || '-');
+        historicoMedicamentosFinal.unshift({
+          dataHora: dataHoraSolicitacao,
+          timestamp: agora.getTime(),
+          medicamento: novoMed.nome || '-',
+          quantidade: novoMed.qtd || '-',
+          tipo: formaBase,
+          posologia: novoMed.pos || '-',
+          tipoComprimido: ((novoMed.forma === 'cps' || novoMed.forma === 'cap') && novoMed.tipoComprimido)
+            ? novoMed.tipoComprimido
+            : '-',
+          acsNome: acsNome || 'Não identificado'
+        });
       });
     }
   }
@@ -5813,6 +5900,7 @@ async function salvarPaciente(registrarPrescricaoMedicamentos = true){
   let temMedPrescritoHoje = medicamentosFinal.some(m => m && m.dataSolicitacao === dataHojeISO);
   let dadosPaciente = {
     nome: nome,
+    historicoMedicamentos: historicoMedicamentosFinal,
     cpf: document.getElementById('rg').value,
     cns: document.getElementById('cns').value,
     sexo: document.getElementById('sexo').value,
@@ -6815,7 +6903,12 @@ function atualizarEndereco(){
 function atualizarBotaoMedicamentos(){
   let paciente = obterPacienteAtual();
   let btn = document.getElementById('btnMedicamentos');
+  let btnGeral = document.getElementById('btnHistoricoGeralMedicamentos');
+  const temNome = document.getElementById('paciente').value.trim() !== '';
   btn.disabled = !(paciente && paciente.medicamentos && paciente.medicamentos.length);
+  if (btnGeral) {
+    btnGeral.disabled = !(paciente && ((paciente.historicoMedicamentos && paciente.historicoMedicamentos.length) || (paciente.medicamentos && paciente.medicamentos.length))) && !temNome;
+  }
 }
 
 /* =========================================
@@ -6832,6 +6925,15 @@ function filtrarMedicamentosModal(termo) {
 function abrirModalMedicamentos(){
   let paciente = obterPacienteAtual();
   if(!paciente) return;
+
+  const nomePacienteCampo = document.getElementById('paciente').value.trim() || paciente.nome || '';
+  const subtituloEl = document.getElementById('subtituloPacienteMedicamentos');
+  if (subtituloEl) {
+    subtituloEl.textContent = nomePacienteCampo
+      ? `Paciente: ${nomePacienteCampo}`
+      : 'Selecione os itens do histórico para inserir na receita atual';
+  }
+
   const filtroInput = document.getElementById('filtroModalMed');
   if (filtroInput) filtroInput.value = '';
 
@@ -9546,6 +9648,93 @@ atualizarBotaoMedicoHeader();
     });
   });
 })();
+
+async function abrirModalHistoricoGeralMedicamentos() {
+  const nomePacienteCampo = document.getElementById('paciente').value.trim();
+  const pacienteAtual = obterPacienteAtual();
+  const subtituloEl = document.getElementById('subtituloPacienteHistoricoGeral');
+  const corpoEl = document.getElementById('corpoHistoricoGeralMedicamentos');
+  const modalEl = document.getElementById('modalHistoricoGeralMedicamentos');
+
+  if (!nomePacienteCampo && !pacienteAtual) {
+    alert('Selecione ou digite o nome de um paciente primeiro.');
+    return;
+  }
+
+  const nomeExibicao = nomePacienteCampo || (pacienteAtual ? pacienteAtual.nome : '---');
+  if (subtituloEl) subtituloEl.textContent = `Paciente: ${nomeExibicao}`;
+  if (corpoEl) {
+    corpoEl.innerHTML = '<div style="padding: 28px; text-align: center; color: var(--text-secondary);">Carregando histórico geral...</div>';
+  }
+  if (modalEl) modalEl.style.display = 'flex';
+
+  let listaHistorico = [];
+
+  if (firebaseAtivo && db) {
+    try {
+      const docId = (pacienteAtual && pacienteAtual._docId) ? pacienteAtual._docId : gerarIdDocumento(nomeExibicao);
+      const docSnap = await db.collection('pacientes').doc(docId).get();
+      if (docSnap.exists) {
+        const dados = docSnap.data();
+        if (Array.isArray(dados.historicoMedicamentos)) {
+          listaHistorico = [...dados.historicoMedicamentos];
+        }
+        const idx = cachePacientes.findIndex(p => p._docId === docId);
+        if (idx >= 0) cachePacientes[idx] = { _docId: docId, ...dados };
+        else cachePacientes.push({ _docId: docId, ...dados });
+      }
+    } catch (e) {
+      console.error('Erro ao carregar histórico geral de medicamentos:', e);
+    }
+  } else if (pacienteAtual && Array.isArray(pacienteAtual.historicoMedicamentos)) {
+    listaHistorico = [...pacienteAtual.historicoMedicamentos];
+  }
+
+  if (listaHistorico.length === 0) {
+    corpoEl.innerHTML = `<div style="padding: 32px 16px; text-align: center; color: var(--text-secondary); font-size: 13.5px;">
+      Nenhuma solicitação registrada no histórico geral para <strong>${nomeExibicao}</strong> ainda.
+    </div>`;
+    return;
+  }
+
+  listaHistorico.sort((a, b) => Number(b.timestamp || 0) - Number(a.timestamp || 0));
+
+  const linhasHtml = listaHistorico.map(item => `
+    <tr>
+      <td style="white-space: nowrap;"><strong>${item.dataHora || '-'}</strong></td>
+      <td>${item.medicamento || '-'}</td>
+      <td style="text-align: center;">${item.quantidade || '-'}</td>
+      <td>${item.tipo || '-'}</td>
+      <td>${item.posologia || '-'}</td>
+      <td>${item.tipoComprimido || '-'}</td>
+      <td>${item.acsNome || 'Não identificado'}</td>
+    </tr>
+  `).join('');
+
+  corpoEl.innerHTML = `
+    <table class="tabela-historico">
+      <thead>
+        <tr>
+          <th>Data e Hora</th>
+          <th>Medicamento</th>
+          <th style="text-align: center;">Quantidade</th>
+          <th>Tipo</th>
+          <th>Posologia</th>
+          <th>Tipo de Comprimido</th>
+          <th>ACS</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${linhasHtml}
+      </tbody>
+    </table>
+  `;
+}
+
+function fecharModalHistoricoGeralMedicamentos() {
+  const modalEl = document.getElementById('modalHistoricoGeralMedicamentos');
+  if (modalEl) modalEl.style.display = 'none';
+}
 </script>
 </body>
 </html>
